@@ -28,7 +28,7 @@ import {
   AnimatedCounter,
 } from "@/components/motion";
 
-const EASE_V22 = [0.22, 1, 0.36, 1] as const;
+const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
 export default function CitizensRegistryPage() {
   const [citizens, setCitizens] = useState<CitizenLookup[]>([]);
@@ -156,7 +156,7 @@ export default function CitizensRegistryPage() {
             onClick={loadData}
             disabled={loading}
             title="تحديث البيانات"
-            className="v22-pill-btn px-4 py-2.5 disabled:opacity-60"
+            className="hw-pill-btn px-4 py-2.5 disabled:opacity-60"
           >
             <RefreshCw className={`w-4 h-4 text-[#0C4A4E] dark:text-[#BFE5DF] ${loading ? "animate-spin" : ""}`} />
             <span>تحديث السجل</span>
@@ -191,7 +191,7 @@ export default function CitizensRegistryPage() {
           <button
             type="button"
             onClick={loadData}
-            className="v22-coral-btn mt-2"
+            className="hw-coral-btn mt-2"
           >
             <RefreshCw className="w-4 h-4" />
             <span>إعادة المحاولة</span>
@@ -276,7 +276,7 @@ export default function CitizensRegistryPage() {
                     أرقام وطنية فريدة ومحققة
                   </div>
                 </div>
-                <div className="w-11 h-11 rounded-2xl bg-[#FFF1E7] dark:bg-[#F97316]/15 text-[#EA580C] dark:text-[#FDBA74] flex items-center justify-center">
+                <div className="w-11 h-11 rounded-2xl bg-[#F1F6F4] dark:bg-[#147A77]/15 text-[#0C4A4E] dark:text-[#BFE5DF] flex items-center justify-center">
                   <Shield className="w-6 h-6" />
                 </div>
               </BentoCard>
@@ -292,7 +292,7 @@ export default function CitizensRegistryPage() {
                 placeholder="بحث بالاسم الرباعي، الرقم الوطني، أو المحافظة..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full v22-glass-subtle pr-10 pl-4 py-2.5 text-xs rounded-xl text-[#163D42] dark:text-[#F1F6F4] focus:outline-hidden focus:border-[#147A77] transition-all"
+                className="w-full hw-glass-subtle pr-10 pl-4 py-2.5 text-xs rounded-xl text-[#163D42] dark:text-[#F1F6F4] focus:outline-hidden focus:border-[#147A77] transition-all"
               />
             </div>
 
@@ -305,7 +305,7 @@ export default function CitizensRegistryPage() {
                 <select
                   value={governorateFilter}
                   onChange={(e) => setGovernorateFilter(e.target.value)}
-                  className="v22-glass-subtle text-xs py-2 px-3 rounded-xl focus:outline-hidden text-[#163D42] dark:text-[#F1F6F4]"
+                  className="hw-glass-subtle text-xs py-2 px-3 rounded-xl focus:outline-hidden text-[#163D42] dark:text-[#F1F6F4]"
                 >
                   <option value="all">كافة المحافظات</option>
                   {governorates.map((gov) => (
@@ -324,7 +324,7 @@ export default function CitizensRegistryPage() {
                 <select
                   value={genderFilter}
                   onChange={(e) => setGenderFilter(e.target.value)}
-                  className="v22-glass-subtle text-xs py-2 px-3 rounded-xl focus:outline-hidden text-[#163D42] dark:text-[#F1F6F4]"
+                  className="hw-glass-subtle text-xs py-2 px-3 rounded-xl focus:outline-hidden text-[#163D42] dark:text-[#F1F6F4]"
                 >
                   <option value="all">الكل</option>
                   <option value="ذكر">ذكر</option>
@@ -340,7 +340,7 @@ export default function CitizensRegistryPage() {
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  className="v22-glass-subtle text-xs py-2 px-3 rounded-xl focus:outline-hidden text-[#163D42] dark:text-[#F1F6F4]"
+                  className="hw-glass-subtle text-xs py-2 px-3 rounded-xl focus:outline-hidden text-[#163D42] dark:text-[#F1F6F4]"
                 >
                   <option value="all">الكل</option>
                   <option value="نشط">نشط</option>
@@ -352,7 +352,7 @@ export default function CitizensRegistryPage() {
           </BentoCard>
 
           {/* Citizens Table */}
-          <div className="v22-table-wrap rounded-3xl">
+          <div className="hw-table-wrap rounded-3xl">
             {filteredCitizens.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-20 text-[#6D898A] dark:text-[#93B4B1]">
                 <Users className="w-12 h-12 text-slate-300 dark:text-[#BFE5DF]/30 mb-3" />
@@ -506,7 +506,7 @@ export default function CitizensRegistryPage() {
                             <button
                               type="button"
                               onClick={() => setSelectedCitizen(citizen)}
-                              className="v22-pill-btn px-3 py-1.5 text-[11px]"
+                              className="hw-pill-btn px-3 py-1.5 text-[11px]"
                             >
                               <Eye className="w-3.5 h-3.5" />
                               <span>عرض السجل</span>
@@ -537,8 +537,8 @@ export default function CitizensRegistryPage() {
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
-              transition={{ duration: 0.22, ease: EASE_V22 }}
-              className="v22-glass-card bg-white/95 dark:bg-[#052F31]/95 w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl"
+              transition={{ duration: 0.22, ease: EASE_SMOOTH }}
+              className="hw-glass-card bg-white/95 dark:bg-[#052F31]/95 w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl"
             >
               {/* Modal Header */}
               <div className="bg-[#052F31] text-white p-5 flex items-center justify-between border-b border-[#BFE5DF]/15">
@@ -564,7 +564,7 @@ export default function CitizensRegistryPage() {
 
               {/* ID Card Visual */}
               <div className="p-6 space-y-6">
-                <div className="v22-hero-card p-6 rounded-2xl">
+                <div className="hw-hero-card p-6 rounded-2xl">
                   <div className="flex justify-between items-start mb-6">
                     <div>
                       <div className="text-[10px] text-[#BFE5DF] tracking-wider">الجمهورية اليمنية</div>
@@ -646,7 +646,7 @@ export default function CitizensRegistryPage() {
                   <h4 className="font-bold text-[#052F31] dark:text-[#F1F6F4] mb-2">
                     تفاصيل السجل الديموغرافي
                   </h4>
-                  <div className="v22-glass-subtle grid grid-cols-2 gap-3 p-4 rounded-2xl">
+                  <div className="hw-glass-subtle grid grid-cols-2 gap-3 p-4 rounded-2xl">
                     <div>
                       <span className="text-[#6D898A] dark:text-[#93B4B1] block text-[10px]">
                         الاسم الأول:
@@ -710,7 +710,7 @@ export default function CitizensRegistryPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedCitizen(null)}
-                    className="v22-pill-btn px-5 py-2 text-xs"
+                    className="hw-pill-btn px-5 py-2 text-xs"
                   >
                     إغلاق
                   </button>

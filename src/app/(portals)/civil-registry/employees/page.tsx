@@ -29,7 +29,7 @@ import {
   AnimatedCounter,
 } from "@/components/motion";
 
-const EASE_V22 = [0.22, 1, 0.36, 1] as const;
+const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
 export default function CivilRegistryEmployeesPage() {
   const { user } = useAuth();
@@ -213,12 +213,12 @@ export default function CivilRegistryEmployeesPage() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-6">
-      {/* V22 Hero Header */}
+      {/* Hero Header */}
       <BentoCard variant="hero" className="rounded-3xl p-6 md:p-7">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#BFE5DF]/25 text-[#BFE5DF] text-xs font-bold">
-              <span className="w-2 h-2 rounded-full bg-[#FF6B35]" />
+              <span className="w-2 h-2 rounded-full bg-[#147A77]" />
               <span>صلاحيات مدير المؤسسة / مدير الفرع (مستوى 2)</span>
             </div>
             <h1 className="text-2xl md:text-3xl font-extrabold text-white">
@@ -247,7 +247,7 @@ export default function CivilRegistryEmployeesPage() {
                 setModalError(null);
                 setAddModalOpen(true);
               }}
-              className="v22-coral-btn !px-5 !py-2.5"
+              className="hw-coral-btn !px-5 !py-2.5"
             >
               <UserPlus className="w-4 h-4" />
               <span>إضافة موظف جديد للفرع</span>
@@ -372,7 +372,7 @@ export default function CivilRegistryEmployeesPage() {
             type="button"
             onClick={() => setStatusFilter("all")}
             data-active={statusFilter === "all"}
-            className="v22-pill-btn !px-3.5 !py-1.5 text-xs"
+            className="hw-pill-btn !px-3.5 !py-1.5 text-xs"
           >
             كافة الموظفين ({employees.length})
           </button>
@@ -380,7 +380,7 @@ export default function CivilRegistryEmployeesPage() {
             type="button"
             onClick={() => setStatusFilter("active")}
             data-active={statusFilter === "active"}
-            className="v22-pill-btn !px-3.5 !py-1.5 text-xs"
+            className="hw-pill-btn !px-3.5 !py-1.5 text-xs"
           >
             النشطون ({activeCount})
           </button>
@@ -388,7 +388,7 @@ export default function CivilRegistryEmployeesPage() {
             type="button"
             onClick={() => setStatusFilter("suspended")}
             data-active={statusFilter === "suspended"}
-            className="v22-pill-btn !px-3.5 !py-1.5 text-xs"
+            className="hw-pill-btn !px-3.5 !py-1.5 text-xs"
           >
             الموقوفون ({suspendedCount})
           </button>
@@ -396,7 +396,7 @@ export default function CivilRegistryEmployeesPage() {
       </BentoCard>
 
       {/* Employees Table */}
-      <div className="v22-table-wrap">
+      <div className="hw-table-wrap">
         <div className="overflow-x-auto">
           <table className="w-full text-right text-xs">
             <thead>
@@ -491,7 +491,7 @@ export default function CivilRegistryEmployeesPage() {
                         <button
                           type="button"
                           onClick={() => openDetailsModal(emp)}
-                          className="v22-pill-btn !p-1.5 !rounded-xl"
+                          className="hw-pill-btn !p-1.5 !rounded-xl"
                           title="عرض ملف وبيانات الموظف المعتمدة"
                         >
                           <Eye className="w-3.5 h-3.5" />
@@ -525,9 +525,9 @@ export default function CivilRegistryEmployeesPage() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 10 }}
-              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_V22 }}
+              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_SMOOTH }}
               onClick={(e) => e.stopPropagation()}
-              className="v22-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl p-6 max-w-lg w-full space-y-4 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20"
+              className="hw-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl p-6 max-w-lg w-full space-y-4 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20"
             >
               <div className="flex items-center justify-between border-b border-[#E7EEEB] dark:border-[#BFE5DF]/15 pb-3">
                 <h3 className="text-sm font-bold text-[#052F31] dark:text-white flex items-center gap-2">
@@ -592,14 +592,14 @@ export default function CivilRegistryEmployeesPage() {
                       setNationalNumber("");
                       setModalError(null);
                     }}
-                    className="v22-pill-btn !px-4 !py-2 text-xs"
+                    className="hw-pill-btn !px-4 !py-2 text-xs"
                   >
                     إلغاء
                   </button>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="v22-coral-btn !px-5 !py-2"
+                    className="hw-coral-btn !px-5 !py-2"
                   >
                     {submitting && <RefreshCw className="w-3.5 h-3.5 animate-spin" />}
                     <span>{submitting ? "جاري التحقق والتكليف..." : "تأكيد التكليف وإصدار الرقم الوظيفي"}</span>
@@ -626,9 +626,9 @@ export default function CivilRegistryEmployeesPage() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 10 }}
-              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_V22 }}
+              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_SMOOTH }}
               onClick={(e) => e.stopPropagation()}
-              className="v22-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl p-6 max-w-lg w-full space-y-4 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 text-xs"
+              className="hw-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl p-6 max-w-lg w-full space-y-4 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 text-xs"
             >
               <div className="flex items-center justify-between border-b border-[#E7EEEB] dark:border-[#BFE5DF]/15 pb-3">
                 <div className="flex items-center gap-2.5">
@@ -654,7 +654,7 @@ export default function CivilRegistryEmployeesPage() {
               </div>
 
               {/* Employee Main Card */}
-              <div className="v22-glass-subtle p-4 flex items-center gap-3">
+              <div className="hw-glass-subtle p-4 flex items-center gap-3">
                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0C4A4E] to-[#052F31] text-white flex items-center justify-center font-bold text-base shadow-sm shrink-0">
                   {selectedEmployee.fullName.slice(0, 2)}
                 </div>
@@ -687,7 +687,7 @@ export default function CivilRegistryEmployeesPage() {
 
               {/* Info Grid */}
               <div className="grid grid-cols-2 gap-3">
-                <div className="v22-glass-subtle p-3 space-y-1">
+                <div className="hw-glass-subtle p-3 space-y-1">
                   <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/65 font-semibold block">
                     الرقم الوطني الموحد
                   </span>
@@ -695,7 +695,7 @@ export default function CivilRegistryEmployeesPage() {
                     {selectedEmployee.nationalNumber}
                   </span>
                 </div>
-                <div className="v22-glass-subtle p-3 space-y-1">
+                <div className="hw-glass-subtle p-3 space-y-1">
                   <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/65 font-semibold block">
                     الفرع الملحق به
                   </span>
@@ -703,7 +703,7 @@ export default function CivilRegistryEmployeesPage() {
                     {selectedEmployee.branchName || branchName}
                   </span>
                 </div>
-                <div className="v22-glass-subtle p-3 space-y-1">
+                <div className="hw-glass-subtle p-3 space-y-1">
                   <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/65 font-semibold block">
                     رقم الهاتف
                   </span>
@@ -712,7 +712,7 @@ export default function CivilRegistryEmployeesPage() {
                     <span>{selectedEmployee.phoneNumber || "غير مسجل"}</span>
                   </div>
                 </div>
-                <div className="v22-glass-subtle p-3 space-y-1">
+                <div className="hw-glass-subtle p-3 space-y-1">
                   <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/65 font-semibold block">
                     البريد الإلكتروني
                   </span>
@@ -721,7 +721,7 @@ export default function CivilRegistryEmployeesPage() {
                     <span className="truncate">{selectedEmployee.email || "غير مسجل"}</span>
                   </div>
                 </div>
-                <div className="v22-glass-subtle p-3 space-y-1">
+                <div className="hw-glass-subtle p-3 space-y-1">
                   <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/65 font-semibold block">
                     المؤسسة التابعة
                   </span>
@@ -729,7 +729,7 @@ export default function CivilRegistryEmployeesPage() {
                     {selectedEmployee.organizationName || "مصلحة الأحوال المدنية"}
                   </span>
                 </div>
-                <div className="v22-glass-subtle p-3 space-y-1">
+                <div className="hw-glass-subtle p-3 space-y-1">
                   <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/65 font-semibold block">
                     تاريخ الالتحاق والتكليف
                   </span>
@@ -765,7 +765,7 @@ export default function CivilRegistryEmployeesPage() {
                 <button
                   type="button"
                   onClick={() => setDetailsModalOpen(false)}
-                  className="v22-pill-btn !px-5 !py-2 text-xs"
+                  className="hw-pill-btn !px-5 !py-2 text-xs"
                 >
                   إغلاق
                 </button>

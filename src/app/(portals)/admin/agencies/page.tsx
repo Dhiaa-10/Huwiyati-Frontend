@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect, useMemo, Suspense } from "react";
 import Link from "next/link";
@@ -58,7 +58,7 @@ const EMPTY_EDIT_FORM: UpdateBranchDto = {
   phoneNumber: "",
 };
 
-const EASE_V22 = [0.22, 1, 0.36, 1] as const;
+const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
 function AgenciesAndBranchesContent() {
   const searchParams = useSearchParams();
@@ -381,14 +381,14 @@ function AgenciesAndBranchesContent() {
             onClick={loadData}
             disabled={loading}
             title="تحديث البيانات"
-            className="v22-pill-btn p-2.5 w-10 h-10 justify-center disabled:opacity-60"
+            className="hw-pill-btn p-2.5 w-10 h-10 justify-center disabled:opacity-60"
           >
             <RefreshCw className={`w-4 h-4 text-[#0C4A4E] dark:text-[#BFE5DF] ${loading ? "animate-spin" : ""}`} />
           </button>
           <button
             type="button"
             onClick={openAddModal}
-            className="v22-coral-btn"
+            className="hw-coral-btn"
           >
             <Plus className="w-4 h-4" />
             <span>إضافة فرع جديد</span>
@@ -426,7 +426,7 @@ function AgenciesAndBranchesContent() {
               </div>
               <span className="text-[11px] text-[#6D898A] dark:text-[#93B4B1]">في عموم المحافظات</span>
             </div>
-            <div className="w-11 h-11 rounded-2xl bg-[#FFF1E7] dark:bg-[#F97316]/15 text-[#EA580C] dark:text-[#FDBA74] flex items-center justify-center">
+            <div className="w-11 h-11 rounded-2xl bg-[#F1F6F4] dark:bg-[#147A77]/15 text-[#0C4A4E] dark:text-[#BFE5DF] flex items-center justify-center">
               <Building2 className="w-5 h-5" />
             </div>
           </BentoCard>
@@ -474,7 +474,7 @@ function AgenciesAndBranchesContent() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2, ease: EASE_V22 }}
+            transition={{ duration: 0.2, ease: EASE_SMOOTH }}
             className={`p-4 rounded-2xl flex items-center justify-between text-xs font-semibold backdrop-blur-md border ${
               notification.type === "success"
                 ? "bg-emerald-500/10 text-emerald-800 dark:text-emerald-200 border-emerald-500/25"
@@ -506,7 +506,7 @@ function AgenciesAndBranchesContent() {
           type="button"
           onClick={() => setSelectedOrgFilter("all")}
           data-active={selectedOrgFilter === "all"}
-          className="v22-pill-btn rounded-2xl p-3 flex-col items-center justify-center gap-0.5 h-auto"
+          className="hw-pill-btn rounded-2xl p-3 flex-col items-center justify-center gap-0.5 h-auto"
         >
           <p className="text-xs font-bold">كافة القطاعات</p>
           <p
@@ -529,7 +529,7 @@ function AgenciesAndBranchesContent() {
               key={org.id}
               onClick={() => setSelectedOrgFilter(org.id)}
               data-active={isSelected}
-              className="v22-pill-btn rounded-2xl p-3 flex-col items-center justify-center gap-0.5 h-auto min-w-0"
+              className="hw-pill-btn rounded-2xl p-3 flex-col items-center justify-center gap-0.5 h-auto min-w-0"
             >
               <p className="text-xs font-bold truncate max-w-full">{org.name}</p>
               <p
@@ -555,7 +555,7 @@ function AgenciesAndBranchesContent() {
             placeholder="البحث باسم الفرع، مدير الفرع، المحافظة، المديرية..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full v22-glass-subtle rounded-xl py-2.5 ps-10 pe-4 text-xs text-[#163D42] dark:text-[#F1F6F4] focus:border-[#147A77] focus:outline-hidden"
+            className="w-full hw-glass-subtle rounded-xl py-2.5 ps-10 pe-4 text-xs text-[#163D42] dark:text-[#F1F6F4] focus:border-[#147A77] focus:outline-hidden"
           />
         </div>
 
@@ -564,7 +564,7 @@ function AgenciesAndBranchesContent() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="v22-glass-subtle rounded-xl py-2 px-3 text-xs text-[#163D42] dark:text-[#F1F6F4] focus:outline-hidden"
+            className="hw-glass-subtle rounded-xl py-2 px-3 text-xs text-[#163D42] dark:text-[#F1F6F4] focus:outline-hidden"
           >
             <option value="all">كافة الحالات</option>
             <option value="active">الفروع النشطة فقط</option>
@@ -574,7 +574,7 @@ function AgenciesAndBranchesContent() {
       </BentoCard>
 
       {/* Branches Table */}
-      <div className="v22-table-wrap rounded-3xl">
+      <div className="hw-table-wrap rounded-3xl">
         <div className="p-4 sm:px-6 border-b border-[#E7EEEB]/70 dark:border-[#BFE5DF]/12 flex items-center justify-between bg-white/40 dark:bg-[#042426]/40">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-[#0C4A4E]/10 dark:bg-[#BFE5DF]/12 text-[#052F31] dark:text-[#BFE5DF] flex items-center justify-center">
@@ -663,7 +663,7 @@ function AgenciesAndBranchesContent() {
                         <Link
                           href="/admin/admins"
                           title="الانتقال لتكليف مدير لهذا الفرع"
-                          className="v22-pill-btn py-1 px-2.5 text-[11px]"
+                          className="hw-pill-btn py-1 px-2.5 text-[11px]"
                         >
                           <User className="w-3 h-3" />
                           <span>غير مكلّف</span>
@@ -734,8 +734,8 @@ function AgenciesAndBranchesContent() {
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
-              transition={{ duration: 0.22, ease: EASE_V22 }}
-              className="v22-glass-card bg-white/95 dark:bg-[#052F31]/95 rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl"
+              transition={{ duration: 0.22, ease: EASE_SMOOTH }}
+              className="hw-glass-card bg-white/95 dark:bg-[#052F31]/95 rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl"
             >
               <div className="p-5 border-b border-[#E7EEEB]/70 dark:border-[#BFE5DF]/15 flex items-center justify-between bg-[#F1F6F4]/60 dark:bg-[#07383B]/60">
                 <div className="flex items-center gap-2.5">
@@ -914,14 +914,14 @@ function AgenciesAndBranchesContent() {
                   <button
                     type="button"
                     onClick={closeAddModal}
-                    className="v22-pill-btn px-4 py-2"
+                    className="hw-pill-btn px-4 py-2"
                   >
                     إلغاء
                   </button>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="v22-coral-btn"
+                    className="hw-coral-btn"
                   >
                     {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                     <span>حفظ وإضافة الفرع</span>
@@ -947,8 +947,8 @@ function AgenciesAndBranchesContent() {
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
-              transition={{ duration: 0.22, ease: EASE_V22 }}
-              className="v22-glass-card bg-white/95 dark:bg-[#052F31]/95 rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl"
+              transition={{ duration: 0.22, ease: EASE_SMOOTH }}
+              className="hw-glass-card bg-white/95 dark:bg-[#052F31]/95 rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl"
             >
               <div className="p-5 border-b border-[#E7EEEB]/70 dark:border-[#BFE5DF]/15 flex items-center justify-between bg-[#F1F6F4]/60 dark:bg-[#07383B]/60">
                 <div className="flex items-center gap-2.5">
@@ -1022,14 +1022,14 @@ function AgenciesAndBranchesContent() {
                   <button
                     type="button"
                     onClick={closeEditModal}
-                    className="v22-pill-btn px-4 py-2"
+                    className="hw-pill-btn px-4 py-2"
                   >
                     إلغاء
                   </button>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="v22-coral-btn"
+                    className="hw-coral-btn"
                   >
                     {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                     <span>حفظ التعديلات</span>

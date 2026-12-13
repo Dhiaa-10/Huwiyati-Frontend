@@ -40,7 +40,7 @@ import {
   AnimatedCounter,
 } from "@/components/motion";
 
-const EASE_V22 = [0.22, 1, 0.36, 1] as const;
+const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
 const createEmptyBirthForm = () => ({
   firstName: "",
@@ -351,12 +351,12 @@ function VitalEventsContent() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-6">
-      {/* V22 Hero Header */}
+      {/* Hero Header */}
       <BentoCard variant="hero" className="rounded-3xl p-6 md:p-7">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#BFE5DF]/25 text-[#BFE5DF] text-xs font-bold">
-              <span className="w-2 h-2 rounded-full bg-[#FF6B35] animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#147A77] animate-pulse" />
               <span>مصلحة الأحوال المدنية والسجل المدني • {user?.branchName || "الفرع المركزي"}</span>
             </div>
             <h1 className="text-2xl md:text-3xl font-extrabold text-white">
@@ -420,7 +420,7 @@ function VitalEventsContent() {
               <button
                 type="button"
                 onClick={openBirthModal}
-                className="v22-coral-btn !px-5 !py-2.5"
+                className="hw-coral-btn !px-5 !py-2.5"
               >
                 <Plus className="w-4 h-4" />
                 <span>إصدار شهادة ميلاد رسمية</span>
@@ -429,7 +429,7 @@ function VitalEventsContent() {
               <button
                 type="button"
                 onClick={openDeathModal}
-                className="v22-coral-btn !px-5 !py-2.5"
+                className="hw-coral-btn !px-5 !py-2.5"
               >
                 <Plus className="w-4 h-4" />
                 <span>قيد واقعة وفاة رسمية</span>
@@ -497,7 +497,7 @@ function VitalEventsContent() {
             type="button"
             onClick={() => setActiveTab("birth")}
             data-active={activeTab === "birth"}
-            className="v22-pill-btn !px-4 !py-2 text-xs"
+            className="hw-pill-btn !px-4 !py-2 text-xs"
           >
             <Baby className="w-4 h-4" />
             <span>شهادات الميلاد المسجلة ({branchBirths.length})</span>
@@ -507,7 +507,7 @@ function VitalEventsContent() {
             type="button"
             onClick={() => setActiveTab("death")}
             data-active={activeTab === "death"}
-            className="v22-pill-btn !px-4 !py-2 text-xs"
+            className="hw-pill-btn !px-4 !py-2 text-xs"
           >
             <HeartCrack className="w-4 h-4" />
             <span>شهادات الوفاة المسجلة ({branchDeaths.length})</span>
@@ -532,7 +532,7 @@ function VitalEventsContent() {
 
       {/* Tab 1: Birth Certificates Table */}
       {activeTab === "birth" && (
-        <div className="v22-table-wrap">
+        <div className="hw-table-wrap">
           {loading ? (
             <div className="py-20 flex flex-col items-center justify-center gap-3 text-[#6D898A] dark:text-[#BFE5DF]/70">
               <Loader2 className="w-8 h-8 animate-spin text-[#147A77]" />
@@ -604,7 +604,7 @@ function VitalEventsContent() {
                         <button
                           type="button"
                           onClick={() => setSelectedBirth(b)}
-                          className="v22-pill-btn !px-3.5 !py-1.5 text-xs mx-auto"
+                          className="hw-pill-btn !px-3.5 !py-1.5 text-xs mx-auto"
                         >
                           <Eye className="w-3.5 h-3.5" />
                           <span>عرض الشهادة</span>
@@ -621,7 +621,7 @@ function VitalEventsContent() {
 
       {/* Tab 2: Death Certificates Table */}
       {activeTab === "death" && (
-        <div className="v22-table-wrap">
+        <div className="hw-table-wrap">
           {loading ? (
             <div className="py-20 flex flex-col items-center justify-center gap-3 text-[#6D898A] dark:text-[#BFE5DF]/70">
               <Loader2 className="w-8 h-8 animate-spin text-rose-600" />
@@ -682,7 +682,7 @@ function VitalEventsContent() {
                         <button
                           type="button"
                           onClick={() => setSelectedDeath(d)}
-                          className="v22-pill-btn !px-3.5 !py-1.5 text-xs mx-auto"
+                          className="hw-pill-btn !px-3.5 !py-1.5 text-xs mx-auto"
                         >
                           <Eye className="w-3.5 h-3.5" />
                           <span>عرض الشهادة</span>
@@ -712,9 +712,9 @@ function VitalEventsContent() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 10 }}
-              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_V22 }}
+              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_SMOOTH }}
               onClick={(e) => e.stopPropagation()}
-              className="v22-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 max-h-[90vh] overflow-y-auto"
+              className="hw-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 max-h-[90vh] overflow-y-auto"
             >
               <div className="flex justify-between items-center pb-4 border-b border-[#E7EEEB] dark:border-[#BFE5DF]/15">
                 <div className="flex items-center gap-2.5">
@@ -916,14 +916,14 @@ function VitalEventsContent() {
                   <button
                     type="button"
                     onClick={closeBirthModal}
-                    className="v22-pill-btn !px-4 !py-2 text-xs"
+                    className="hw-pill-btn !px-4 !py-2 text-xs"
                   >
                     إلغاء
                   </button>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="v22-coral-btn !px-5 !py-2"
+                    className="hw-coral-btn !px-5 !py-2"
                   >
                     {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                     <span>حفظ وإصدار الوثيقة</span>
@@ -950,9 +950,9 @@ function VitalEventsContent() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 10 }}
-              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_V22 }}
+              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_SMOOTH }}
               onClick={(e) => e.stopPropagation()}
-              className="v22-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20"
+              className="hw-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20"
             >
               <div className="flex justify-between items-center pb-4 border-b border-[#E7EEEB] dark:border-[#BFE5DF]/15">
                 <div className="flex items-center gap-2.5">
@@ -1040,7 +1040,7 @@ function VitalEventsContent() {
                   <button
                     type="button"
                     onClick={closeDeathModal}
-                    className="v22-pill-btn !px-4 !py-2 text-xs"
+                    className="hw-pill-btn !px-4 !py-2 text-xs"
                   >
                     إلغاء
                   </button>
@@ -1074,9 +1074,9 @@ function VitalEventsContent() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 10 }}
-              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_V22 }}
+              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_SMOOTH }}
               onClick={(e) => e.stopPropagation()}
-              className="v22-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 max-h-[90vh] overflow-y-auto"
+              className="hw-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 max-h-[90vh] overflow-y-auto"
             >
               <div className="flex justify-between items-center pb-4 border-b border-[#E7EEEB] dark:border-[#BFE5DF]/15">
                 <h3 className="font-extrabold text-[#052F31] dark:text-white text-base flex items-center gap-2">
@@ -1110,7 +1110,7 @@ function VitalEventsContent() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs pt-2">
-                  <div className="v22-glass-subtle p-3">
+                  <div className="hw-glass-subtle p-3">
                     <span className="text-[#6D898A] dark:text-[#BFE5DF]/65 block text-[10px]">
                       اسم المولود بالكامل:
                     </span>
@@ -1118,7 +1118,7 @@ function VitalEventsContent() {
                       {selectedBirth.childFullName}
                     </span>
                   </div>
-                  <div className="v22-glass-subtle p-3">
+                  <div className="hw-glass-subtle p-3">
                     <span className="text-[#6D898A] dark:text-[#BFE5DF]/65 block text-[10px]">
                       الرقم الوطني الدائم:
                     </span>
@@ -1126,7 +1126,7 @@ function VitalEventsContent() {
                       {selectedBirth.childNationalNumber}
                     </span>
                   </div>
-                  <div className="v22-glass-subtle p-3">
+                  <div className="hw-glass-subtle p-3">
                     <span className="text-[#6D898A] dark:text-[#BFE5DF]/65 block text-[10px]">
                       اسم الأب ورقم هويته:
                     </span>
@@ -1134,7 +1134,7 @@ function VitalEventsContent() {
                       {selectedBirth.fatherFullName} ({selectedBirth.fatherNationalNumber})
                     </span>
                   </div>
-                  <div className="v22-glass-subtle p-3">
+                  <div className="hw-glass-subtle p-3">
                     <span className="text-[#6D898A] dark:text-[#BFE5DF]/65 block text-[10px]">
                       اسم الأم ورقم هويتها:
                     </span>
@@ -1142,7 +1142,7 @@ function VitalEventsContent() {
                       {selectedBirth.motherFullName} ({selectedBirth.motherNationalNumber})
                     </span>
                   </div>
-                  <div className="v22-glass-subtle p-3">
+                  <div className="hw-glass-subtle p-3">
                     <span className="text-[#6D898A] dark:text-[#BFE5DF]/65 block text-[10px]">
                       تاريخ ومكان الميلاد:
                     </span>
@@ -1153,7 +1153,7 @@ function VitalEventsContent() {
                       - {selectedBirth.placeOfBirth}
                     </span>
                   </div>
-                  <div className="v22-glass-subtle p-3">
+                  <div className="hw-glass-subtle p-3">
                     <span className="text-[#6D898A] dark:text-[#BFE5DF]/65 block text-[10px]">
                       المستشفى المُبلغ:
                     </span>
@@ -1178,7 +1178,7 @@ function VitalEventsContent() {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="v22-coral-btn !px-5 !py-2.5"
+                  className="hw-coral-btn !px-5 !py-2.5"
                 >
                   <Printer className="w-4 h-4" />
                   <span>طباعة الشهادة</span>
@@ -1186,7 +1186,7 @@ function VitalEventsContent() {
                 <button
                   type="button"
                   onClick={() => setSelectedBirth(null)}
-                  className="v22-pill-btn !px-4 !py-2.5 text-xs"
+                  className="hw-pill-btn !px-4 !py-2.5 text-xs"
                 >
                   إغلاق
                 </button>
@@ -1211,9 +1211,9 @@ function VitalEventsContent() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 10 }}
-              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_V22 }}
+              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_SMOOTH }}
               onClick={(e) => e.stopPropagation()}
-              className="v22-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 max-h-[90vh] overflow-y-auto"
+              className="hw-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 max-h-[90vh] overflow-y-auto"
             >
               <div className="flex justify-between items-center pb-4 border-b border-[#E7EEEB] dark:border-[#BFE5DF]/15">
                 <h3 className="font-extrabold text-rose-800 dark:text-rose-300 text-base flex items-center gap-2">
@@ -1247,7 +1247,7 @@ function VitalEventsContent() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs pt-2">
-                  <div className="v22-glass-subtle p-3">
+                  <div className="hw-glass-subtle p-3">
                     <span className="text-[#6D898A] dark:text-[#BFE5DF]/65 block text-[10px]">
                       اسم المتوفى بالكامل:
                     </span>
@@ -1255,7 +1255,7 @@ function VitalEventsContent() {
                       {selectedDeath.fullName}
                     </span>
                   </div>
-                  <div className="v22-glass-subtle p-3">
+                  <div className="hw-glass-subtle p-3">
                     <span className="text-[#6D898A] dark:text-[#BFE5DF]/65 block text-[10px]">
                       الرقم الوطني:
                     </span>
@@ -1263,7 +1263,7 @@ function VitalEventsContent() {
                       {selectedDeath.nationalNumber}
                     </span>
                   </div>
-                  <div className="v22-glass-subtle p-3">
+                  <div className="hw-glass-subtle p-3">
                     <span className="text-[#6D898A] dark:text-[#BFE5DF]/65 block text-[10px]">
                       تاريخ الوفاة:
                     </span>
@@ -1271,7 +1271,7 @@ function VitalEventsContent() {
                       {formatDate(selectedDeath.deathDate)}
                     </span>
                   </div>
-                  <div className="v22-glass-subtle p-3">
+                  <div className="hw-glass-subtle p-3">
                     <span className="text-[#6D898A] dark:text-[#BFE5DF]/65 block text-[10px]">
                       مكان الوفاة:
                     </span>
@@ -1279,7 +1279,7 @@ function VitalEventsContent() {
                       {selectedDeath.placeOfDeath || "غير محدد"}
                     </span>
                   </div>
-                  <div className="v22-glass-subtle p-3 sm:col-span-2">
+                  <div className="hw-glass-subtle p-3 sm:col-span-2">
                     <span className="text-[#6D898A] dark:text-[#BFE5DF]/65 block text-[10px]">
                       سبب الوفاة:
                     </span>
@@ -1304,7 +1304,7 @@ function VitalEventsContent() {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="v22-coral-btn !px-5 !py-2.5"
+                  className="hw-coral-btn !px-5 !py-2.5"
                 >
                   <Printer className="w-4 h-4" />
                   <span>طباعة الشهادة</span>
@@ -1312,7 +1312,7 @@ function VitalEventsContent() {
                 <button
                   type="button"
                   onClick={() => setSelectedDeath(null)}
-                  className="v22-pill-btn !px-4 !py-2.5 text-xs"
+                  className="hw-pill-btn !px-4 !py-2.5 text-xs"
                 >
                   إغلاق
                 </button>

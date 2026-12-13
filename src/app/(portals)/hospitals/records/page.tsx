@@ -41,7 +41,7 @@ import {
   AnimatedCounter,
 } from "@/components/motion";
 
-const EASE_V22 = [0.22, 1, 0.36, 1] as const;
+const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
 interface DiagnosisFormState {
   diagnosisName: string;
@@ -366,7 +366,7 @@ export default function MedicalRecordsPage() {
                 className="w-full pl-4 pr-10 py-2.5 bg-white/10 border border-white/20 rounded-full text-white text-xs placeholder:text-[#BFE5DF]/65 focus:outline-none focus:border-[#BFE5DF]/60 focus:bg-white/15 transition font-mono"
               />
             </div>
-            <button type="submit" className="v22-coral-btn shrink-0 py-2.5 px-5">
+            <button type="submit" className="hw-coral-btn shrink-0 py-2.5 px-5">
               <span>بحث</span>
             </button>
             <button
@@ -384,7 +384,7 @@ export default function MedicalRecordsPage() {
 
         {/* Quick Patient Switcher Pills */}
         {allRecords.length > 0 && (
-          <div className="mt-5 pt-4 border-t border-white/15 flex items-center gap-2 overflow-x-auto v22-no-scrollbar text-xs pb-1">
+          <div className="mt-5 pt-4 border-t border-white/15 flex items-center gap-2 overflow-x-auto hw-no-scrollbar text-xs pb-1">
             <span className="text-[#BFE5DF] font-bold shrink-0 flex items-center gap-1.5">
               <User className="w-3.5 h-3.5 text-emerald-300" />
               سجلات للمعاينة السريعة:
@@ -402,7 +402,7 @@ export default function MedicalRecordsPage() {
                       : "bg-white/10 text-white/90 border-white/15 hover:bg-white/20"
                   }`}
                 >
-                  <span className="w-2 h-2 rounded-full bg-[#FF6B35]" />
+                  <span className="w-2 h-2 rounded-full bg-[#147A77]" />
                   <span>{name}</span>
                   <span className="opacity-80 font-mono" dir="ltr">
                     ({rec.bloodGroup})
@@ -421,7 +421,7 @@ export default function MedicalRecordsPage() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: EASE_V22 }}
+            transition={{ duration: 0.25, ease: EASE_SMOOTH }}
           >
             <BentoCard className="rounded-2xl p-5 border-amber-500/30 bg-amber-50/80 dark:bg-amber-950/30 flex items-start gap-4">
               <div className="p-2.5 bg-amber-500/15 rounded-xl text-amber-700 dark:text-amber-300 shrink-0">
@@ -503,7 +503,7 @@ export default function MedicalRecordsPage() {
                     <AnimatedCounter value={(selectedRecord.allergies || []).length} />
                   </div>
                 </div>
-                <div className="w-10 h-10 rounded-xl bg-orange-500/12 text-[#EA580C] dark:text-orange-300 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-[#147A77]/12 text-[#0C4A4E] dark:text-[#BFE5DF] flex items-center justify-center">
                   <AlertTriangle className="w-5 h-5" />
                 </div>
               </BentoCard>
@@ -577,7 +577,7 @@ export default function MedicalRecordsPage() {
                   <div className="text-[#6D898A] dark:text-[#93B4B1] font-semibold">
                     جهة الاتصال في الطوارئ:
                   </div>
-                  <div className="v22-glass-subtle p-3 rounded-2xl space-y-1">
+                  <div className="hw-glass-subtle p-3 rounded-2xl space-y-1">
                     <div className="text-[#163D42] dark:text-white font-bold">
                       {selectedRecord.emergencyContactName || "غير محدد"}
                     </div>
@@ -633,7 +633,7 @@ export default function MedicalRecordsPage() {
                 <div className="mt-3">
                   <button
                     onClick={() => setShowPrintModal(true)}
-                    className="v22-pill-btn w-full justify-center py-2.5"
+                    className="hw-pill-btn w-full justify-center py-2.5"
                   >
                     <Printer className="w-4 h-4 text-[#147A77] dark:text-[#BFE5DF]" />
                     <span>طباعة تقرير طبي معتمد</span>
@@ -650,7 +650,7 @@ export default function MedicalRecordsPage() {
                   <button
                     onClick={() => setActiveTab("diagnoses")}
                     data-active={activeTab === "diagnoses"}
-                    className="v22-pill-btn text-xs"
+                    className="hw-pill-btn text-xs"
                   >
                     <Activity className="w-4 h-4" />
                     <span>التشخيصات والزيارات ({selectedRecord.diagnoses.length})</span>
@@ -659,7 +659,7 @@ export default function MedicalRecordsPage() {
                   <button
                     onClick={() => setActiveTab("operations")}
                     data-active={activeTab === "operations"}
-                    className="v22-pill-btn text-xs"
+                    className="hw-pill-btn text-xs"
                   >
                     <Crosshair className="w-4 h-4" />
                     <span>العمليات الجراحية ({selectedRecord.operations.length})</span>
@@ -668,7 +668,7 @@ export default function MedicalRecordsPage() {
                   <button
                     onClick={() => setActiveTab("chronic")}
                     data-active={activeTab === "chronic"}
-                    className="v22-pill-btn text-xs"
+                    className="hw-pill-btn text-xs"
                   >
                     <Heart className="w-4 h-4" />
                     <span>الأمراض المزمنة ({selectedRecord.chronicDiseases.length})</span>
@@ -678,19 +678,19 @@ export default function MedicalRecordsPage() {
                 {/* Action Buttons */}
                 <div className="flex items-center gap-2">
                   {activeTab === "diagnoses" && (
-                    <button onClick={openAddDiagnosisModal} className="v22-coral-btn py-2 px-4 text-xs">
+                    <button onClick={openAddDiagnosisModal} className="hw-coral-btn py-2 px-4 text-xs">
                       <Plus className="w-4 h-4" />
                       <span>إضافة تشخيص طبي</span>
                     </button>
                   )}
                   {activeTab === "operations" && (
-                    <button onClick={openAddOperationModal} className="v22-coral-btn py-2 px-4 text-xs">
+                    <button onClick={openAddOperationModal} className="hw-coral-btn py-2 px-4 text-xs">
                       <Plus className="w-4 h-4" />
                       <span>تسجيل عملية جراحية</span>
                     </button>
                   )}
                   {activeTab === "chronic" && (
-                    <button onClick={openAddChronicModal} className="v22-coral-btn py-2 px-4 text-xs">
+                    <button onClick={openAddChronicModal} className="hw-coral-btn py-2 px-4 text-xs">
                       <Plus className="w-4 h-4" />
                       <span>قيد مرض مزمن</span>
                     </button>
@@ -706,7 +706,7 @@ export default function MedicalRecordsPage() {
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.22, ease: EASE_V22 }}
+                    transition={{ duration: 0.22, ease: EASE_SMOOTH }}
                     className="space-y-3"
                   >
                     {selectedRecord.diagnoses.length > 0 ? (
@@ -759,7 +759,7 @@ export default function MedicalRecordsPage() {
                             </div>
                           </div>
 
-                          <div className="v22-glass-subtle p-3.5 rounded-xl space-y-2 text-xs">
+                          <div className="hw-glass-subtle p-3.5 rounded-xl space-y-2 text-xs">
                             <div>
                               <span className="text-[#6D898A] dark:text-[#93B4B1] font-bold">
                                 التفاصيل السريرية:{" "}
@@ -799,7 +799,7 @@ export default function MedicalRecordsPage() {
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.22, ease: EASE_V22 }}
+                    transition={{ duration: 0.22, ease: EASE_SMOOTH }}
                     className="space-y-3"
                   >
                     {selectedRecord.operations.length > 0 ? (
@@ -834,7 +834,7 @@ export default function MedicalRecordsPage() {
                           </div>
 
                           {(op.complications || op.notes) && (
-                            <div className="v22-glass-subtle p-3.5 rounded-xl space-y-2 text-xs">
+                            <div className="hw-glass-subtle p-3.5 rounded-xl space-y-2 text-xs">
                               {op.complications && (
                                 <div>
                                   <span className="text-[#6D898A] dark:text-[#93B4B1] font-bold">
@@ -877,7 +877,7 @@ export default function MedicalRecordsPage() {
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.22, ease: EASE_V22 }}
+                    transition={{ duration: 0.22, ease: EASE_SMOOTH }}
                     className="space-y-3"
                   >
                     {selectedRecord.chronicDiseases.length > 0 ? (
@@ -941,7 +941,7 @@ export default function MedicalRecordsPage() {
                           </div>
 
                           {cd.medications && cd.medications.length > 0 && (
-                            <div className="v22-glass-subtle p-3.5 rounded-xl space-y-2 text-xs">
+                            <div className="hw-glass-subtle p-3.5 rounded-xl space-y-2 text-xs">
                               <span className="text-amber-800 dark:text-amber-300 font-bold">
                                 الأدوية المداومة والجرعات:
                               </span>
@@ -1018,10 +1018,10 @@ export default function MedicalRecordsPage() {
               initial={{ opacity: 0, scale: 0.96, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
-              transition={{ duration: 0.24, ease: EASE_V22 }}
-              className="v22-glass-card bg-white/95 dark:bg-[#052F31]/95 rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden text-xs"
+              transition={{ duration: 0.24, ease: EASE_SMOOTH }}
+              className="hw-glass-card bg-white/95 dark:bg-[#052F31]/95 rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden text-xs"
             >
-              <div className="v22-hero-card rounded-none border-0 p-5 flex items-center justify-between">
+              <div className="hw-hero-card rounded-none border-0 p-5 flex items-center justify-between">
                 <h3 className="font-bold text-sm flex items-center gap-2 text-white">
                   <Activity className="w-5 h-5 text-emerald-300" />
                   <span>إضافة تشخيص سريري جديد</span>
@@ -1152,11 +1152,11 @@ export default function MedicalRecordsPage() {
                   <button
                     type="button"
                     onClick={closeAddDiagnosisModal}
-                    className="v22-pill-btn text-xs"
+                    className="hw-pill-btn text-xs"
                   >
                     إلغاء
                   </button>
-                  <button type="submit" className="v22-coral-btn text-xs">
+                  <button type="submit" className="hw-coral-btn text-xs">
                     <Check className="w-4 h-4" />
                     <span>حفظ وإدراج في السجل</span>
                   </button>
@@ -1181,10 +1181,10 @@ export default function MedicalRecordsPage() {
               initial={{ opacity: 0, scale: 0.96, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
-              transition={{ duration: 0.24, ease: EASE_V22 }}
-              className="v22-glass-card bg-white/95 dark:bg-[#052F31]/95 rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden text-xs"
+              transition={{ duration: 0.24, ease: EASE_SMOOTH }}
+              className="hw-glass-card bg-white/95 dark:bg-[#052F31]/95 rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden text-xs"
             >
-              <div className="v22-hero-card rounded-none border-0 p-5 flex items-center justify-between">
+              <div className="hw-hero-card rounded-none border-0 p-5 flex items-center justify-between">
                 <h3 className="font-bold text-sm flex items-center gap-2 text-white">
                   <Crosshair className="w-5 h-5 text-rose-300" />
                   <span>تسجيل عملية جراحية أو تداخل طبي</span>
@@ -1306,11 +1306,11 @@ export default function MedicalRecordsPage() {
                   <button
                     type="button"
                     onClick={closeAddOperationModal}
-                    className="v22-pill-btn text-xs"
+                    className="hw-pill-btn text-xs"
                   >
                     إلغاء
                   </button>
-                  <button type="submit" className="v22-coral-btn text-xs">
+                  <button type="submit" className="hw-coral-btn text-xs">
                     <Check className="w-4 h-4" />
                     <span>توثيق العملية في السجل</span>
                   </button>
@@ -1335,10 +1335,10 @@ export default function MedicalRecordsPage() {
               initial={{ opacity: 0, scale: 0.96, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
-              transition={{ duration: 0.24, ease: EASE_V22 }}
-              className="v22-glass-card bg-white/95 dark:bg-[#052F31]/95 rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden text-xs"
+              transition={{ duration: 0.24, ease: EASE_SMOOTH }}
+              className="hw-glass-card bg-white/95 dark:bg-[#052F31]/95 rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden text-xs"
             >
-              <div className="v22-hero-card rounded-none border-0 p-5 flex items-center justify-between">
+              <div className="hw-hero-card rounded-none border-0 p-5 flex items-center justify-between">
                 <h3 className="font-bold text-sm flex items-center gap-2 text-white">
                   <Heart className="w-5 h-5 text-amber-300" />
                   <span>قيد مرض مزمن ومتابعة علاجية</span>
@@ -1460,11 +1460,11 @@ export default function MedicalRecordsPage() {
                   <button
                     type="button"
                     onClick={closeAddChronicModal}
-                    className="v22-pill-btn text-xs"
+                    className="hw-pill-btn text-xs"
                   >
                     إلغاء
                   </button>
-                  <button type="submit" className="v22-coral-btn text-xs">
+                  <button type="submit" className="hw-coral-btn text-xs">
                     <Check className="w-4 h-4" />
                     <span>حفظ وتثبيت في السجل</span>
                   </button>
@@ -1489,10 +1489,10 @@ export default function MedicalRecordsPage() {
               initial={{ opacity: 0, scale: 0.96, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
-              transition={{ duration: 0.24, ease: EASE_V22 }}
-              className="v22-glass-card bg-white/95 dark:bg-[#052F31]/95 rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
+              transition={{ duration: 0.24, ease: EASE_SMOOTH }}
+              className="hw-glass-card bg-white/95 dark:bg-[#052F31]/95 rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
             >
-              <div className="v22-hero-card rounded-none border-0 p-5 flex items-center justify-between shrink-0">
+              <div className="hw-hero-card rounded-none border-0 p-5 flex items-center justify-between shrink-0">
                 <h3 className="font-bold text-sm flex items-center gap-2 text-white">
                   <Printer className="w-4 h-4 text-emerald-300" />
                   <span>معاينة تقرير السجل الطبي الإلكتروني المعتمد</span>
@@ -1531,7 +1531,7 @@ export default function MedicalRecordsPage() {
                 </div>
 
                 {/* Patient Basic Data */}
-                <div className="v22-glass-subtle grid grid-cols-1 sm:grid-cols-3 gap-2 p-3.5 rounded-2xl">
+                <div className="hw-glass-subtle grid grid-cols-1 sm:grid-cols-3 gap-2 p-3.5 rounded-2xl">
                   <div>
                     <span className="text-[#6D898A] dark:text-[#93B4B1]">اسم المريض: </span>
                     <span className="font-bold text-[#163D42] dark:text-white">{patientName}</span>
@@ -1637,7 +1637,7 @@ export default function MedicalRecordsPage() {
               </div>
 
               <div className="p-4 border-t border-[#0C4A4E]/10 dark:border-[#BFE5DF]/12 flex items-center justify-end gap-2 bg-[#F1F6F4]/70 dark:bg-[#042426]/60">
-                <button onClick={() => setShowPrintModal(false)} className="v22-pill-btn text-xs">
+                <button onClick={() => setShowPrintModal(false)} className="hw-pill-btn text-xs">
                   إغلاق
                 </button>
                 <button
@@ -1645,7 +1645,7 @@ export default function MedicalRecordsPage() {
                     window.print();
                     setShowPrintModal(false);
                   }}
-                  className="v22-coral-btn text-xs"
+                  className="hw-coral-btn text-xs"
                 >
                   <Printer className="w-4 h-4" />
                   <span>إرسال لأمر الطباعة</span>

@@ -79,7 +79,7 @@ export default function CivilRegistryReportsPage() {
       service: "البطاقات الشخصية المعتمدة",
       count: cards.length,
       percentage: totalDocuments > 0 ? Math.round((cards.length / totalDocuments) * 100) : 0,
-      color: "bg-gradient-to-l from-[#FF6B35] to-[#F97316]",
+      color: "bg-gradient-to-l from-[#0C4A4E] to-[#147A77]",
     },
     {
       service: "القيود والسجلات العائلية",
@@ -130,12 +130,12 @@ export default function CivilRegistryReportsPage() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-6">
-      {/* V22 Hero Header */}
+      {/* Hero Header */}
       <BentoCard variant="hero" className="rounded-3xl p-6 md:p-7">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#BFE5DF]/25 text-[#BFE5DF] text-xs font-bold">
-              <span className="w-2 h-2 rounded-full bg-[#FF6B35] animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#147A77] animate-pulse" />
               <span>تقارير ومؤشرات السجل المدني - {user?.branchName || "الفرع المركزي"}</span>
             </div>
             <h1 className="text-2xl md:text-3xl font-extrabold text-white">
@@ -160,7 +160,7 @@ export default function CivilRegistryReportsPage() {
             <button
               type="button"
               onClick={handleExport}
-              className="v22-coral-btn !px-5 !py-2.5"
+              className="hw-coral-btn !px-5 !py-2.5"
             >
               <Download className="w-4 h-4" />
               <span>تصدير التقرير الفعلي</span>
@@ -254,7 +254,7 @@ export default function CivilRegistryReportsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <BentoCard className="lg:col-span-6 p-6 rounded-3xl flex flex-col justify-between gap-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-[#FFF1E7] dark:bg-[#F97316]/15 border border-[#F97316]/25 flex items-center justify-center text-[#EA580C] dark:text-[#FDBA74]">
+            <div className="w-10 h-10 rounded-2xl bg-[#F1F6F4] dark:bg-[#147A77]/15 border border-[#0C4A4E]/15 flex items-center justify-center text-[#0C4A4E] dark:text-[#BFE5DF]">
               <BarChart3 className="w-5 h-5" />
             </div>
             <div>
@@ -277,7 +277,7 @@ export default function CivilRegistryReportsPage() {
           </h3>
           <div className="space-y-4">
             {serviceBreakdown.map((item, idx) => (
-              <div key={idx} className="v22-glass-subtle p-3.5 space-y-2 text-xs">
+              <div key={idx} className="hw-glass-subtle p-3.5 space-y-2 text-xs">
                 <div className="flex justify-between font-semibold text-[#163D42] dark:text-[#E6F1EE]">
                   <span>{item.service}</span>
                   <span className="font-mono font-bold">
@@ -302,7 +302,7 @@ export default function CivilRegistryReportsPage() {
           <Users className="w-4 h-4 text-[#147A77] dark:text-[#BFE5DF]" />
           كادر الفرع المسؤول عن معالجة المعاملات
         </h3>
-        <div className="v22-table-wrap">
+        <div className="hw-table-wrap">
           <table className="w-full text-right text-xs">
             <thead>
               <tr>

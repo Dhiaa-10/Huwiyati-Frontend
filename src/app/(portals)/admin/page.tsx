@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
@@ -212,14 +212,14 @@ export default function SuperAdminOverviewPage() {
                 <span>تكليف مدراء الفروع</span>
               </Link>
 
-              <Link href="/admin/agencies" className="v22-coral-btn">
+              <Link href="/admin/agencies" className="hw-coral-btn">
                 <Building2 className="w-4 h-4" />
                 <span>إدارة الهيئات والفروع</span>
               </Link>
             </div>
 
             <div className="flex items-center gap-2 text-[11px] text-[#BFE5DF]/80 font-medium">
-              <Sparkles className="w-3.5 h-3.5 text-[#FF6B35]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#147A77] dark:text-[#BFE5DF]" />
               <span>
                 {loading
                   ? "جاري مزامنة المؤشرات السيادية..."
@@ -240,7 +240,7 @@ export default function SuperAdminOverviewPage() {
           <button
             type="button"
             onClick={loadDashboardData}
-            className="v22-pill-btn text-xs py-1.5 px-3"
+            className="hw-pill-btn text-xs py-1.5 px-3"
           >
             إعادة المحاولة
           </button>
@@ -259,7 +259,7 @@ export default function SuperAdminOverviewPage() {
                 </div>
                 <Link
                   href="/admin/citizens"
-                  className="v22-pill-btn py-1 px-2.5 text-[11px]"
+                  className="hw-pill-btn py-1 px-2.5 text-[11px]"
                 >
                   <span>السجل المركزي</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -277,7 +277,7 @@ export default function SuperAdminOverviewPage() {
               </p>
             </div>
             <p className="text-[11px] text-[#456A6D] dark:text-[#93B4B1] font-medium mt-3 pt-3 border-t border-[#E7EEEB]/70 dark:border-[#BFE5DF]/10 flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#F97316]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#147A77]" />
               {loading && metrics === null
                 ? "جاري جلب البيانات الحية..."
                 : `حسابات بانتظار التفعيل: ${metrics?.pendingVerifications ?? 0}`}
@@ -315,12 +315,12 @@ export default function SuperAdminOverviewPage() {
           <BentoCard interactive className="p-6 rounded-3xl h-full flex flex-col justify-between">
             <div>
               <div className="flex justify-between items-start mb-4">
-                <div className="w-12 h-12 rounded-2xl bg-[#FFF1E7] dark:bg-[#F97316]/15 border border-[#F97316]/20 flex items-center justify-center text-[#EA580C] dark:text-[#FDBA74]">
+                <div className="w-12 h-12 rounded-2xl bg-[#F1F6F4] dark:bg-[#147A77]/15 border border-[#0C4A4E]/15 flex items-center justify-center text-[#0C4A4E] dark:text-[#BFE5DF]">
                   <Building2 className="w-6 h-6" />
                 </div>
                 <Link
                   href="/admin/agencies"
-                  className="v22-pill-btn py-1 px-2.5 text-[11px]"
+                  className="hw-pill-btn py-1 px-2.5 text-[11px]"
                 >
                   <span>إدارة</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -352,7 +352,7 @@ export default function SuperAdminOverviewPage() {
                 </div>
                 <Link
                   href="/admin/admins"
-                  className="v22-pill-btn py-1 px-2.5 text-[11px]"
+                  className="hw-pill-btn py-1 px-2.5 text-[11px]"
                 >
                   <span>إدارة المدراء</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -395,7 +395,7 @@ export default function SuperAdminOverviewPage() {
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="v22-coral-chip">أعلى تغطية</span>
+              <span className="hw-coral-chip">أعلى تغطية</span>
               <span className="text-[11px] font-bold text-[#456A6D] dark:text-[#BFE5DF] bg-[#F1F6F4] dark:bg-[#07383B] px-2.5 py-1 rounded-full border border-[#E7EEEB] dark:border-[#BFE5DF]/15 tabular-nums">
                 {branches.length} إجمالي الفروع
               </span>
@@ -442,25 +442,25 @@ export default function SuperAdminOverviewPage() {
             </div>
 
             <div className="space-y-2.5 text-xs">
-              <div className="v22-glass-subtle px-3.5 py-2.5 flex justify-between items-center">
+              <div className="hw-glass-subtle px-3.5 py-2.5 flex justify-between items-center">
                 <span className="text-[#456A6D] dark:text-[#BFE5DF]/80">محرك قاعدة البيانات:</span>
                 <span className="text-emerald-700 dark:text-emerald-300 font-bold bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
                   SQL Server (HuwiyatiDB)
                 </span>
               </div>
-              <div className="v22-glass-subtle px-3.5 py-2.5 flex justify-between items-center">
+              <div className="hw-glass-subtle px-3.5 py-2.5 flex justify-between items-center">
                 <span className="text-[#456A6D] dark:text-[#BFE5DF]/80">واجهة برمجة التطبيقات (API):</span>
                 <span className="text-emerald-700 dark:text-emerald-300 font-bold bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
                   ASP.NET Core Web API
                 </span>
               </div>
-              <div className="v22-glass-subtle px-3.5 py-2.5 flex justify-between items-center">
+              <div className="hw-glass-subtle px-3.5 py-2.5 flex justify-between items-center">
                 <span className="text-[#456A6D] dark:text-[#BFE5DF]/80">التشفير ورموز الدخول:</span>
                 <span className="text-emerald-700 dark:text-emerald-300 font-bold bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
                   JWT Bearer 256-bit
                 </span>
               </div>
-              <div className="v22-glass-subtle px-3.5 py-2.5 flex justify-between items-center">
+              <div className="hw-glass-subtle px-3.5 py-2.5 flex justify-between items-center">
                 <span className="text-[#456A6D] dark:text-[#BFE5DF]/80">زمن استجابة الاستعلام:</span>
                 <span className="font-mono text-[#163D42] dark:text-[#F1F6F4] font-bold tabular-nums">
                   {metrics?.serverLatencyMs ? `${metrics.serverLatencyMs} ms` : "—"}
@@ -472,7 +472,7 @@ export default function SuperAdminOverviewPage() {
           <div className="pt-4 mt-4 border-t border-[#E7EEEB]/70 dark:border-[#BFE5DF]/12">
             <Link
               href="/admin/citizens"
-              className="v22-pill-btn w-full py-2.5 justify-center"
+              className="hw-pill-btn w-full py-2.5 justify-center"
             >
               <span>عرض السجل المركزي للمواطنين</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -552,7 +552,7 @@ export default function SuperAdminOverviewPage() {
                   <div className="mt-4 pt-3 border-t border-[#E7EEEB]/70 dark:border-[#BFE5DF]/10">
                     <Link
                       href={`/admin/agencies?orgId=${org.id}`}
-                      className="v22-pill-btn w-full justify-center text-xs"
+                      className="hw-pill-btn w-full justify-center text-xs"
                     >
                       <span>استعراض فروع القطاع</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -608,11 +608,11 @@ export default function SuperAdminOverviewPage() {
                 interactive
                 className="p-4 rounded-2xl h-full flex items-start gap-3 group"
               >
-                <div className="w-10 h-10 rounded-xl bg-[#FFF1E7] dark:bg-[#F97316]/15 text-[#EA580C] dark:text-[#FDBA74] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#F1F6F4] dark:bg-[#147A77]/15 text-[#0C4A4E] dark:text-[#BFE5DF] flex items-center justify-center shrink-0">
                   <Building2 className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-sm text-[#052F31] dark:text-[#F1F6F4] group-hover:text-[#EA580C] dark:group-hover:text-[#FDBA74] transition-colors">
+                  <h4 className="font-bold text-sm text-[#052F31] dark:text-[#F1F6F4] group-hover:text-[#147A77] dark:group-hover:text-[#BFE5DF] transition-colors">
                     إنشاء وتحديث الفروع
                   </h4>
                   <p className="text-xs text-[#6D898A] dark:text-[#93B4B1] mt-1 leading-relaxed">
@@ -689,7 +689,7 @@ export default function SuperAdminOverviewPage() {
             </div>
             <Link
               href="/admin/agencies"
-              className="v22-pill-btn py-1.5 px-3 text-xs"
+              className="hw-pill-btn py-1.5 px-3 text-xs"
             >
               <span>عرض الكل</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -709,7 +709,7 @@ export default function SuperAdminOverviewPage() {
               {branches.slice(0, 5).map((b) => (
                 <div
                   key={b.id}
-                  className="v22-glass-subtle px-4 py-3 flex items-center justify-between gap-3"
+                  className="hw-glass-subtle px-4 py-3 flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-[#052F31] dark:text-[#F1F6F4] truncate">
@@ -752,7 +752,7 @@ export default function SuperAdminOverviewPage() {
             </div>
             <Link
               href="/admin/admins"
-              className="v22-pill-btn py-1.5 px-3 text-xs"
+              className="hw-pill-btn py-1.5 px-3 text-xs"
             >
               <span>عرض الكل</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -772,7 +772,7 @@ export default function SuperAdminOverviewPage() {
               {admins.slice(0, 5).map((a) => (
                 <div
                   key={a.employeeId}
-                  className="v22-glass-subtle px-4 py-3 flex items-center justify-between gap-3"
+                  className="hw-glass-subtle px-4 py-3 flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-[#052F31] dark:text-[#F1F6F4] truncate">

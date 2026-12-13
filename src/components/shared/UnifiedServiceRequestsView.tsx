@@ -50,7 +50,7 @@ import {
   AnimatedCounter,
 } from "@/components/motion";
 
-const EASE_V22 = [0.22, 1, 0.36, 1] as const;
+const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
 const STATUS_TABS: { key: "all" | RequestStatus; label: string }[] = [
   { key: "all", label: "الكل" },
@@ -753,7 +753,7 @@ export function UnifiedServiceRequestsView({
             type="button"
             onClick={() => fetchRequests(true)}
             disabled={refreshing || loading}
-            className="v22-pill-btn !px-4 !py-2.5 text-xs font-bold flex items-center gap-2 cursor-pointer disabled:opacity-60"
+            className="hw-pill-btn !px-4 !py-2.5 text-xs font-bold flex items-center gap-2 cursor-pointer disabled:opacity-60"
           >
             <RefreshCw className={`w-4 h-4 ${refreshing ? "animate-spin" : ""}`} />
             <span>تحديث</span>
@@ -762,7 +762,7 @@ export function UnifiedServiceRequestsView({
           <button
             type="button"
             onClick={() => setCreateModalOpen(true)}
-            className="v22-coral-btn !px-5 !py-2.5 text-xs font-bold flex items-center gap-2 cursor-pointer"
+            className="hw-coral-btn !px-5 !py-2.5 text-xs font-bold flex items-center gap-2 cursor-pointer"
           >
             <PlusCircle className="w-4 h-4" />
             <span>تقديم طلب جديد</span>
@@ -971,7 +971,7 @@ export function UnifiedServiceRequestsView({
               initial={prefersReduced ? false : { opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.2, ease: EASE_V22 }}
+              transition={{ duration: 0.2, ease: EASE_SMOOTH }}
               className="overflow-hidden"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-[#E7EEEB] dark:border-[#BFE5DF]/10">
@@ -1100,7 +1100,7 @@ export function UnifiedServiceRequestsView({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="v22-pill-btn !px-4 !py-2 text-xs font-bold mt-2 cursor-pointer"
+                className="hw-pill-btn !px-4 !py-2 text-xs font-bold mt-2 cursor-pointer"
               >
                 إعادة ضبط الفلاتر
               </button>
@@ -1231,7 +1231,7 @@ export function UnifiedServiceRequestsView({
               initial={prefersReduced ? false : { opacity: 0, scale: 0.97, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 12 }}
-              transition={{ duration: 0.2, ease: EASE_V22 }}
+              transition={{ duration: 0.2, ease: EASE_SMOOTH }}
               className="bg-white dark:bg-[#042426] border border-[#DCE7E5] dark:border-[#BFE5DF]/15 rounded-3xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden"
             >
               {/* Modal Header */}
@@ -1593,7 +1593,7 @@ export function UnifiedServiceRequestsView({
                 <button
                   type="button"
                   onClick={() => setSelectedRequest(null)}
-                  className="v22-pill-btn !px-4 !py-2 text-xs font-bold cursor-pointer"
+                  className="hw-pill-btn !px-4 !py-2 text-xs font-bold cursor-pointer"
                 >
                   إغلاق
                 </button>
@@ -1607,7 +1607,7 @@ export function UnifiedServiceRequestsView({
                           setIsRejecting(false);
                           setModalError(null);
                         }}
-                        className="v22-pill-btn !px-4 !py-2 text-xs font-bold cursor-pointer"
+                        className="hw-pill-btn !px-4 !py-2 text-xs font-bold cursor-pointer"
                       >
                         تراجع
                       </button>
@@ -1629,7 +1629,7 @@ export function UnifiedServiceRequestsView({
                           setIsCancelling(false);
                           setModalError(null);
                         }}
-                        className="v22-pill-btn !px-4 !py-2 text-xs font-bold cursor-pointer"
+                        className="hw-pill-btn !px-4 !py-2 text-xs font-bold cursor-pointer"
                       >
                         تراجع
                       </button>
@@ -1637,7 +1637,7 @@ export function UnifiedServiceRequestsView({
                         type="button"
                         onClick={handleCancelRequest}
                         disabled={actionLoading}
-                        className="px-5 py-2 rounded-full bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
+                        className="px-5 py-2 rounded-full bg-[#0C4A4E] hover:bg-[#052F31] text-white font-bold text-xs flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
                       >
                         {actionLoading && <RefreshCw className="w-3.5 h-3.5 animate-spin" />}
                         <span>تأكيد الإلغاء</span>
@@ -1674,7 +1674,7 @@ export function UnifiedServiceRequestsView({
                           type="button"
                           onClick={() => handleStatusChange("Approved")}
                           disabled={actionLoading}
-                          className="v22-coral-btn !px-5 !py-2 text-xs font-bold flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
+                          className="hw-coral-btn !px-5 !py-2 text-xs font-bold flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
                         >
                           {actionLoading ? (
                             <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -1733,7 +1733,7 @@ export function UnifiedServiceRequestsView({
                     href={previewAttachment.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="v22-pill-btn !px-3 !py-1.5 text-xs font-bold flex items-center gap-1"
+                    className="hw-pill-btn !px-3 !py-1.5 text-xs font-bold flex items-center gap-1"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     <span>فتح في تبويب جديد</span>

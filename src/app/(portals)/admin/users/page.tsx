@@ -163,7 +163,7 @@ export default function AdminUsersManagementPage() {
           type="button"
           onClick={() => loadUsers(true)}
           disabled={loading || refreshing}
-          className="self-start md:self-auto v22-pill-btn px-4 py-2.5 disabled:opacity-50"
+          className="self-start md:self-auto hw-pill-btn px-4 py-2.5 disabled:opacity-50"
         >
           <RefreshCw
             className={`w-4 h-4 text-[#0C4A4E] dark:text-[#BFE5DF] ${
@@ -210,14 +210,14 @@ export default function AdminUsersManagementPage() {
 
         <StaggerItem>
           <BentoCard interactive className="p-5 rounded-2xl flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#FFF1E7] dark:bg-[#F97316]/15 text-[#EA580C] dark:text-[#FDBA74] flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-[#F1F6F4] dark:bg-[#147A77]/15 text-[#0C4A4E] dark:text-[#BFE5DF] flex items-center justify-center shrink-0">
               <Clock className="w-6 h-6" />
             </div>
             <div>
               <span className="text-xs text-[#456A6D] dark:text-[#93B4B1] font-medium block">
                 بانتظار التفعيل الحضوري
               </span>
-              <div className="text-2xl font-black text-[#EA580C] dark:text-[#FDBA74]">
+              <div className="text-2xl font-black text-[#0C4A4E] dark:text-[#BFE5DF]">
                 <AnimatedCounter value={metrics.pending} />
               </div>
             </div>
@@ -250,7 +250,7 @@ export default function AdminUsersManagementPage() {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="بحث بالاسم، الرقم الوطني، البريد، أو الهاتف..."
-            className="w-full v22-glass-subtle rounded-xl pr-10 pl-4 py-2.5 text-xs text-[#163D42] dark:text-[#F1F6F4] focus:outline-none focus:border-[#147A77]"
+            className="w-full hw-glass-subtle rounded-xl pr-10 pl-4 py-2.5 text-xs text-[#163D42] dark:text-[#F1F6F4] focus:outline-none focus:border-[#147A77]"
           />
         </div>
 
@@ -267,7 +267,7 @@ export default function AdminUsersManagementPage() {
               type="button"
               onClick={() => setSelectedStatusFilter(opt.value)}
               data-active={selectedStatusFilter === opt.value}
-              className="v22-pill-btn text-xs py-1.5 px-3"
+              className="hw-pill-btn text-xs py-1.5 px-3"
             >
               {opt.label}
             </button>
@@ -276,7 +276,7 @@ export default function AdminUsersManagementPage() {
       </BentoCard>
 
       {/* Users Table */}
-      <div className="v22-table-wrap rounded-3xl">
+      <div className="hw-table-wrap rounded-3xl">
         {loading ? (
           <div className="p-16 text-center space-y-3">
             <Loader2 className="w-8 h-8 animate-spin text-[#147A77] mx-auto" />
@@ -391,7 +391,7 @@ export default function AdminUsersManagementPage() {
                             type="button"
                             onClick={() => handleActivateUser(u)}
                             disabled={isActivating}
-                            className="v22-coral-btn py-1.5 px-3.5 text-[11px] mx-auto"
+                            className="hw-coral-btn py-1.5 px-3.5 text-[11px] mx-auto"
                           >
                             {isActivating ? (
                               <Loader2 className="w-3.5 h-3.5 animate-spin" />

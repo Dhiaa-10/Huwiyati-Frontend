@@ -181,17 +181,17 @@ export const STATUS_CONFIG: Record<
 > = {
   Pending: {
     label: "قيد الانتظار",
-    bg: "bg-[#FFF3D8]",
-    text: "text-[#9A762D]",
-    border: "border-[#FCE1A8]",
-    dot: "bg-[#9A762D]",
+    bg: "bg-[#FBFBF8]",
+    text: "text-[#0C4A4E]",
+    border: "border-[#D8E5E2]",
+    dot: "bg-[#C29B48]",
   },
   UnderReview: {
     label: "قيد المراجعة",
-    bg: "bg-[#FFF3D8]",
-    text: "text-[#9A762D]",
-    border: "border-[#FCE1A8]",
-    dot: "bg-[#9A762D]",
+    bg: "bg-[#FBFBF8]",
+    text: "text-[#147A77]",
+    border: "border-[#BFE5DF]",
+    dot: "bg-[#C29B48]",
   },
   Approved: {
     label: "معتمد",

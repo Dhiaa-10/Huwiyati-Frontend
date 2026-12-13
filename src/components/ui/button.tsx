@@ -52,7 +52,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       success:
         "bg-[#126B58] text-white hover:bg-[#0E5445] focus-visible:ring-[#126B58] shadow-sm",
       coral:
-        "rounded-full bg-gradient-to-r from-[#FF6B35] via-[#F97316] to-[#EA580C] text-white hover:brightness-105 focus-visible:ring-[#F97316] shadow-[0_10px_24px_-10px_rgba(234,88,12,0.65)]",
+        "rounded-full bg-gradient-to-r from-[#0E555A] via-[#0C4A4E] to-[#147A77] text-white hover:brightness-110 focus-visible:ring-[#147A77] shadow-[0_10px_24px_-10px_rgba(12,74,78,0.55)]",
     };
 
     const sizeStyles = {

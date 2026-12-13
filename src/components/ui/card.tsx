@@ -9,7 +9,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "v22-glass-card rounded-2xl transition-all duration-200",
+        "hw-glass-card rounded-2xl transition-all duration-200",
         className
       )}
       {...props}

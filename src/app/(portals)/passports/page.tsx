@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
@@ -36,7 +36,7 @@ import {
   type CapsuleBarItem,
 } from "@/components/motion";
 
-const EASE_V22 = [0.22, 1, 0.36, 1] as const;
+const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
 export default function PassportsDirectorPage() {
   const { user } = useAuth();
@@ -185,7 +185,7 @@ export default function PassportsDirectorPage() {
 
           {/* Hero Action Pills */}
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <Link href="/passports/requests" className="v22-coral-btn">
+            <Link href="/passports/requests" className="hw-coral-btn">
               <Sparkles className="w-4 h-4" />
               <span>فحص ومعالجة الطلبات</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -218,8 +218,8 @@ export default function PassportsDirectorPage() {
             initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.985 }}
-            transition={{ duration: 0.22, ease: EASE_V22 }}
-            className="v22-mint-card p-3.5 rounded-2xl text-xs font-semibold flex items-center gap-2.5"
+            transition={{ duration: 0.22, ease: EASE_SMOOTH }}
+            className="hw-mint-card p-3.5 rounded-2xl text-xs font-semibold flex items-center gap-2.5"
           >
             <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-300 shrink-0" />
             <span>تم توليد التقرير الإحصائي الحي لجوازات السفر وحركات المنافذ بتنسيق رقمي بنجاح.</span>
@@ -283,15 +283,15 @@ export default function PassportsDirectorPage() {
                 <span className="text-xs font-semibold text-[#456A6D] dark:text-[#BFE5DF]/80">
                   المنافذ البرية والجوية النشطة
                 </span>
-                <div className="p-2.5 rounded-2xl bg-orange-500/10 dark:bg-orange-400/15 text-[#EA580C] dark:text-orange-300">
+                <div className="p-2.5 rounded-2xl bg-[#147A77]/10 dark:bg-[#147A77]/15 text-[#0C4A4E] dark:text-[#BFE5DF]">
                   <Building2 className="w-5 h-5" />
                 </div>
               </div>
-              <div className="text-3xl font-black text-[#EA580C] dark:text-orange-300">
+              <div className="text-3xl font-black text-[#0C4A4E] dark:text-[#BFE5DF]">
                 <AnimatedCounter value={metrics?.activeBorderPortsCount ?? 1} />
               </div>
             </div>
-            <div className="mt-3.5 v22-coral-chip w-fit">
+            <div className="mt-3.5 hw-coral-chip w-fit">
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>جاهزية تشغيلية كاملة</span>
             </div>
@@ -329,7 +329,7 @@ export default function PassportsDirectorPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#0C4A4E]/10 dark:border-[#BFE5DF]/12 pb-4">
             <div>
               <h2 className="text-base font-bold text-[#163D42] dark:text-white flex items-center gap-2">
-                <BarChart3 className="w-4 h-4 text-[#F97316]" />
+                <BarChart3 className="w-4 h-4 text-[#147A77] dark:text-[#BFE5DF]" />
                 <span>المؤشر البياني لنشاط المنافذ والإصدار</span>
               </h2>
               <p className="text-xs text-[#456A6D] dark:text-[#BFE5DF]/70 mt-0.5">
@@ -342,7 +342,7 @@ export default function PassportsDirectorPage() {
                 type="button"
                 onClick={() => setChartMode("ports")}
                 aria-pressed={chartMode === "ports"}
-                className={`v22-pill-btn text-xs ${chartMode === "ports" ? "is-active" : ""}`}
+                className={`hw-pill-btn text-xs ${chartMode === "ports" ? "is-active" : ""}`}
               >
                 المنافذ
               </button>
@@ -350,7 +350,7 @@ export default function PassportsDirectorPage() {
                 type="button"
                 onClick={() => setChartMode("branches")}
                 aria-pressed={chartMode === "branches"}
-                className={`v22-pill-btn text-xs ${chartMode === "branches" ? "is-active" : ""}`}
+                className={`hw-pill-btn text-xs ${chartMode === "branches" ? "is-active" : ""}`}
               >
                 الفروع
               </button>
@@ -377,13 +377,13 @@ export default function PassportsDirectorPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1">
             <Link
               href="/passports/requests"
-              className="v22-glass-subtle v22-interactive p-4 rounded-2xl flex flex-col justify-between gap-3 group"
+              className="hw-glass-subtle hw-interactive p-4 rounded-2xl flex flex-col justify-between gap-3 group"
             >
               <div className="flex items-center justify-between">
-                <div className="p-2 rounded-xl bg-[#F97316]/12 text-[#EA580C] dark:text-orange-300">
+                <div className="p-2 rounded-xl bg-[#147A77]/12 text-[#0C4A4E] dark:text-[#BFE5DF]">
                   <FileText className="w-4 h-4" />
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-[#6D898A] group-hover:text-[#F97316] transition-colors" />
+                <ArrowUpRight className="w-4 h-4 text-[#6D898A] group-hover:text-[#147A77] dark:text-[#BFE5DF] transition-colors" />
               </div>
               <div>
                 <div className="text-xs font-bold text-[#163D42] dark:text-white">طلبات الجوازات</div>
@@ -395,7 +395,7 @@ export default function PassportsDirectorPage() {
 
             <Link
               href="/passports/issued"
-              className="v22-glass-subtle v22-interactive p-4 rounded-2xl flex flex-col justify-between gap-3 group"
+              className="hw-glass-subtle hw-interactive p-4 rounded-2xl flex flex-col justify-between gap-3 group"
             >
               <div className="flex items-center justify-between">
                 <div className="p-2 rounded-xl bg-[#0C4A4E]/12 dark:bg-[#178A86]/25 text-[#0C4A4E] dark:text-[#BFE5DF]">
@@ -413,7 +413,7 @@ export default function PassportsDirectorPage() {
 
             <Link
               href="/passports/travel-records"
-              className="v22-glass-subtle v22-interactive p-4 rounded-2xl flex flex-col justify-between gap-3 group"
+              className="hw-glass-subtle hw-interactive p-4 rounded-2xl flex flex-col justify-between gap-3 group"
             >
               <div className="flex items-center justify-between">
                 <div className="p-2 rounded-xl bg-sky-500/12 text-sky-700 dark:text-sky-300">
@@ -431,7 +431,7 @@ export default function PassportsDirectorPage() {
 
             <Link
               href="/passports/reports"
-              className="v22-glass-subtle v22-interactive p-4 rounded-2xl flex flex-col justify-between gap-3 group"
+              className="hw-glass-subtle hw-interactive p-4 rounded-2xl flex flex-col justify-between gap-3 group"
             >
               <div className="flex items-center justify-between">
                 <div className="p-2 rounded-xl bg-emerald-500/12 text-emerald-700 dark:text-emerald-300">
@@ -467,7 +467,7 @@ export default function PassportsDirectorPage() {
               </div>
               <Link
                 href="/passports/travel-records"
-                className="v22-pill-btn text-xs"
+                className="hw-pill-btn text-xs"
               >
                 <span>سجلات السفر</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -488,7 +488,7 @@ export default function PassportsDirectorPage() {
                   return (
                     <div
                       key={idx}
-                      className="v22-glass-subtle p-4 rounded-2xl flex flex-col gap-2.5"
+                      className="hw-glass-subtle p-4 rounded-2xl flex flex-col gap-2.5"
                     >
                       <div className="flex items-center justify-between text-xs font-semibold">
                         <span className="text-[#163D42] dark:text-white font-bold">{port.portName}</span>
@@ -502,15 +502,15 @@ export default function PassportsDirectorPage() {
                         <motion.div
                           initial={prefersReduced ? { width: `${entryPercent}%` } : { width: 0 }}
                           animate={{ width: `${entryPercent}%` }}
-                          transition={{ duration: 0.65, ease: EASE_V22 }}
+                          transition={{ duration: 0.65, ease: EASE_SMOOTH }}
                           className="bg-gradient-to-l from-emerald-500 to-[#147A77] h-full"
                           title={`قدوم (دخول): ${port.entryCount}`}
                         />
                         <motion.div
                           initial={prefersReduced ? { width: `${exitPercent}%` } : { width: 0 }}
                           animate={{ width: `${exitPercent}%` }}
-                          transition={{ duration: 0.65, ease: EASE_V22 }}
-                          className="bg-gradient-to-l from-[#FF6B35] to-[#EA580C] h-full"
+                          transition={{ duration: 0.65, ease: EASE_SMOOTH }}
+                          className="bg-gradient-to-l from-[#0C4A4E] to-[#147A77] h-full"
                           title={`مغادرة (خروج): ${port.exitCount}`}
                         />
                       </div>
@@ -521,7 +521,7 @@ export default function PassportsDirectorPage() {
                           قدوم: {port.entryCount.toLocaleString("en-US")} ({entryPercent}%)
                         </span>
                         <span className="flex items-center gap-1.5">
-                          <span className="w-2 h-2 rounded-full bg-[#F97316]" />
+                          <span className="w-2 h-2 rounded-full bg-[#147A77]" />
                           مغادرة: {port.exitCount.toLocaleString("en-US")} ({exitPercent}%)
                         </span>
                       </div>
@@ -546,7 +546,7 @@ export default function PassportsDirectorPage() {
                   إحصائيات الإصدار الفعلي الموثق بالنظام
                 </p>
               </div>
-              <Link href="/passports/issued" className="v22-pill-btn text-xs">
+              <Link href="/passports/issued" className="hw-pill-btn text-xs">
                 <span>السجل</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
@@ -561,7 +561,7 @@ export default function PassportsDirectorPage() {
                 metrics.branchPerformance.map((branch, idx) => (
                   <div
                     key={idx}
-                    className="v22-glass-subtle v22-interactive p-3.5 rounded-2xl flex items-center justify-between gap-3"
+                    className="hw-glass-subtle hw-interactive p-3.5 rounded-2xl flex items-center justify-between gap-3"
                   >
                     <div>
                       <h3 className="text-xs font-bold text-[#163D42] dark:text-white">
@@ -619,14 +619,14 @@ export default function PassportsDirectorPage() {
               />
             </div>
 
-            <Link href="/passports/employees" className="v22-pill-btn is-active text-xs">
+            <Link href="/passports/employees" className="hw-pill-btn is-active text-xs">
               <span>إدارة الكادر</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>
 
-        <div className="v22-table-wrap rounded-none border-0 shadow-none">
+        <div className="hw-table-wrap rounded-none border-0 shadow-none">
           <table className="w-full text-right text-xs">
             <thead>
               <tr>

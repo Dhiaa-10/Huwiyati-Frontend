@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
@@ -152,7 +152,7 @@ export default function TrafficDashboardPage() {
           <div className="space-y-3 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 border border-[#BFE5DF]/25 text-[#BFE5DF] backdrop-blur-md">
-                <Activity className="w-3.5 h-3.5 text-[#FF6B35] animate-pulse" />
+                <Activity className="w-3.5 h-3.5 text-[#147A77] dark:text-[#BFE5DF] animate-pulse" />
                 <span>الرقابة المرورية وكادر السير الميداني</span>
               </span>
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/5 border border-white/10 text-white/80">
@@ -185,7 +185,7 @@ export default function TrafficDashboardPage() {
               <BarChart3 className="w-4 h-4 text-[#BFE5DF]" />
               <span>التقارير التشغيلية</span>
             </Link>
-            <Link href="/traffic/employees" className="v22-coral-btn">
+            <Link href="/traffic/employees" className="hw-coral-btn">
               <Users className="w-4 h-4" />
               <span>إدارة كادر الفرع</span>
             </Link>
@@ -251,19 +251,19 @@ export default function TrafficDashboardPage() {
               <span className="text-xs font-bold text-[#456A6D] dark:text-[#BFE5DF]/80">
                 حسابات موقوفة أو مجازة
               </span>
-              <div className="p-2.5 rounded-xl bg-[#F97316]/12 text-[#EA580C] dark:text-[#FDBA74] border border-[#F97316]/25">
+              <div className="p-2.5 rounded-xl bg-[#147A77]/12 text-[#0C4A4E] dark:text-[#BFE5DF] border border-[#147A77]/25">
                 <Clock className="w-5 h-5" />
               </div>
             </div>
             <div>
-              <div className="text-3xl font-extrabold text-[#EA580C] dark:text-[#FDBA74] font-headline-lg">
+              <div className="text-3xl font-extrabold text-[#0C4A4E] dark:text-[#BFE5DF] font-headline-lg">
                 {loading ? (
                   <span className="text-xl text-[#6D898A]">...</span>
                 ) : (
                   <AnimatedCounter value={inactiveOfficers.length} />
                 )}
               </div>
-              <div className="text-xs text-[#B76648] dark:text-[#FDBA74]/80 mt-1">
+              <div className="text-xs text-[#456A6D] dark:text-[#BFE5DF]/80 mt-1">
                 معطل مؤقتاً لأسباب إدارية
               </div>
             </div>
@@ -303,7 +303,7 @@ export default function TrafficDashboardPage() {
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="v22-coral-chip">مؤشر الأداء الفعلي</span>
+                <span className="hw-coral-chip">مؤشر الأداء الفعلي</span>
                 <span className="text-[11px] font-medium text-[#6D898A] dark:text-[#93B4B1]">
                   بيانات حية من /api/v1/Employees
                 </span>
@@ -317,7 +317,7 @@ export default function TrafficDashboardPage() {
             </div>
             <Link
               href="/traffic/reports"
-              className="v22-pill-btn text-xs py-1.5 px-3"
+              className="hw-pill-btn text-xs py-1.5 px-3"
             >
               <span>التفاصيل</span>
               <ArrowUpLeft className="w-3.5 h-3.5" />
@@ -350,7 +350,7 @@ export default function TrafficDashboardPage() {
                 <Link
                   key={mod.href}
                   href={mod.href}
-                  className="v22-glass-subtle v22-interactive flex items-center justify-between gap-3 p-3 rounded-2xl group"
+                  className="hw-glass-subtle hw-interactive flex items-center justify-between gap-3 p-3 rounded-2xl group"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-9 h-9 rounded-xl bg-[#0C4A4E]/10 dark:bg-[#BFE5DF]/10 text-[#0C4A4E] dark:text-[#BFE5DF] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
@@ -418,14 +418,14 @@ export default function TrafficDashboardPage() {
           </div>
           <Link
             href="/traffic/employees"
-            className="v22-pill-btn text-xs py-1.5 px-3.5"
+            className="hw-pill-btn text-xs py-1.5 px-3.5"
           >
             <span>عرض كافة الموظفين ({employees.length})</span>
             <Eye className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        <div className="v22-table-wrap rounded-2xl">
+        <div className="hw-table-wrap rounded-2xl">
           <table className="w-full text-right text-xs">
             <thead>
               <tr>
@@ -494,12 +494,12 @@ export default function TrafficDashboardPage() {
                         className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold border ${
                           emp.isActive
                             ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border-emerald-500/25"
-                            : "bg-[#F97316]/12 text-[#C2410C] dark:text-[#FDBA74] border-[#F97316]/25"
+                            : "bg-[#147A77]/12 text-[#0C4A4E] dark:text-[#BFE5DF] border-[#147A77]/25"
                         }`}
                       >
                         <span
                           className={`w-1.5 h-1.5 rounded-full ${
-                            emp.isActive ? "bg-emerald-500" : "bg-[#F97316]"
+                            emp.isActive ? "bg-emerald-500" : "bg-[#147A77]"
                           }`}
                         />
                         {emp.isActive ? "نشط بالخدمة" : "موقوف مؤقتاً"}

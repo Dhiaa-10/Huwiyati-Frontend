@@ -9,7 +9,7 @@ export interface StaggerItemProps {
   className?: string;
 }
 
-const EASE_V22 = [0.22, 1, 0.36, 1] as const;
+const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
 /**
  * Child item inside a `StaggerGrid` with smooth fade + vertical glide.
@@ -23,7 +23,7 @@ export function StaggerItem({ children, className }: StaggerItemProps) {
       opacity: 1,
       y: 0,
       scale: 1,
-      transition: { duration: 0.28, ease: EASE_V22 },
+      transition: { duration: 0.28, ease: EASE_SMOOTH },
     },
   };
 

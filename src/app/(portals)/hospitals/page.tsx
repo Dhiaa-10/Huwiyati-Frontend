@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
@@ -126,7 +126,7 @@ export default function HospitalsDashboardPage() {
 
           {/* Hero Primary Coral CTA + Secondary Glass Pills */}
           <div className="flex items-center gap-3 flex-wrap shrink-0">
-            <Link href="/hospitals/vital-events" className="v22-coral-btn">
+            <Link href="/hospitals/vital-events" className="hw-coral-btn">
               <Baby className="w-4 h-4" />
               <span>تسجيل واقعة حيوية</span>
             </Link>
@@ -199,7 +199,7 @@ export default function HospitalsDashboardPage() {
                 <div className="w-12 h-12 rounded-2xl bg-[#E6F1EE] dark:bg-[#0C4A4E]/60 text-[#0C4A4E] dark:text-[#BFE5DF] flex items-center justify-center border border-[#0C4A4E]/10 dark:border-[#BFE5DF]/15">
                   <Baby className="w-6 h-6" />
                 </div>
-                <span className="v22-coral-chip">
+                <span className="hw-coral-chip">
                   <TrendingUp className="w-3 h-3" />
                   الوقائع الحيوية
                 </span>
@@ -340,7 +340,7 @@ export default function HospitalsDashboardPage() {
           <div>
             <div className="flex items-start justify-between gap-3 mb-2">
               <div>
-                <span className="v22-coral-chip mb-2">
+                <span className="hw-coral-chip mb-2">
                   <Sparkles className="w-3 h-3" />
                   مؤشرات الأداء الحيوي
                 </span>
@@ -353,7 +353,7 @@ export default function HospitalsDashboardPage() {
               </div>
               <Link
                 href="/hospitals/reports"
-                className="v22-pill-btn text-[11px] px-3 py-1.5"
+                className="hw-pill-btn text-[11px] px-3 py-1.5"
               >
                 <span>التقارير</span>
                 <ArrowUpLeft className="w-3.5 h-3.5" />
@@ -407,7 +407,7 @@ export default function HospitalsDashboardPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
               <Link
                 href="/hospitals/emergency"
-                className="v22-glass-subtle v22-interactive p-3.5 rounded-2xl flex items-center justify-between gap-3 group"
+                className="hw-glass-subtle hw-interactive p-3.5 rounded-2xl flex items-center justify-between gap-3 group"
               >
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-rose-500/12 text-rose-600 dark:text-rose-300 border border-rose-500/20 flex items-center justify-center shrink-0">
@@ -427,7 +427,7 @@ export default function HospitalsDashboardPage() {
 
               <Link
                 href="/hospitals/records"
-                className="v22-glass-subtle v22-interactive p-3.5 rounded-2xl flex items-center justify-between gap-3 group"
+                className="hw-glass-subtle hw-interactive p-3.5 rounded-2xl flex items-center justify-between gap-3 group"
               >
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-[#0C4A4E]/10 dark:bg-[#BFE5DF]/10 text-[#0C4A4E] dark:text-[#BFE5DF] border border-[#0C4A4E]/15 dark:border-[#BFE5DF]/20 flex items-center justify-center shrink-0">
@@ -452,7 +452,7 @@ export default function HospitalsDashboardPage() {
                 metrics!.recentAccessLogs.map((log) => (
                   <div
                     key={log.id}
-                    className="v22-glass-subtle p-3.5 rounded-2xl hover:border-[#147A77]/35 dark:hover:border-[#BFE5DF]/30 transition-all text-xs"
+                    className="hw-glass-subtle p-3.5 rounded-2xl hover:border-[#147A77]/35 dark:hover:border-[#BFE5DF]/30 transition-all text-xs"
                   >
                     <div className="flex justify-between items-start mb-1">
                       <span className="font-bold text-[#163D42] dark:text-white">
@@ -480,7 +480,7 @@ export default function HospitalsDashboardPage() {
                   </div>
                 ))
               ) : (
-                <div className="v22-glass-subtle p-6 rounded-2xl text-center text-xs text-[#6D898A] dark:text-[#93B4B1]">
+                <div className="hw-glass-subtle p-6 rounded-2xl text-center text-xs text-[#6D898A] dark:text-[#93B4B1]">
                   <ShieldCheck className="w-7 h-7 mx-auto mb-2 text-[#147A77] dark:text-[#BFE5DF]/70" />
                   <p className="font-semibold text-[#163D42] dark:text-white/90">
                     {metricsUnavailable
@@ -513,7 +513,7 @@ export default function HospitalsDashboardPage() {
               الصلاحيات والوصول للسجل الطبي للمرضى
             </p>
           </div>
-          <Link href="/hospitals/employees" className="v22-pill-btn text-xs">
+          <Link href="/hospitals/employees" className="hw-pill-btn text-xs">
             <span>إدارة الكادر الكامل</span>
             <ArrowUpLeft className="w-3.5 h-3.5" />
           </Link>
@@ -531,12 +531,12 @@ export default function HospitalsDashboardPage() {
             <div className="flex flex-col items-center justify-center py-12 text-[#6D898A] dark:text-[#93B4B1] text-xs gap-2.5">
               <UserCheck className="w-8 h-8 opacity-50" />
               <p>لا يوجد موظفون نشطون في الفرع حالياً</p>
-              <Link href="/hospitals/employees" className="v22-coral-btn text-xs py-2 px-4">
+              <Link href="/hospitals/employees" className="hw-coral-btn text-xs py-2 px-4">
                 إضافة موظف جديد
               </Link>
             </div>
           ) : (
-            <div className="v22-table-wrap rounded-none border-0 shadow-none bg-transparent">
+            <div className="hw-table-wrap rounded-none border-0 shadow-none bg-transparent">
               <table className="w-full text-right text-xs">
                 <thead>
                   <tr>

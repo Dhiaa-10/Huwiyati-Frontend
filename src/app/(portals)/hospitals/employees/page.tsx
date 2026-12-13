@@ -32,7 +32,7 @@ import {
   AnimatedCounter,
 } from "@/components/motion";
 
-const EASE_V22 = [0.22, 1, 0.36, 1] as const;
+const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
 export default function HospitalEmployeesPage() {
   const { user } = useAuth();
@@ -239,7 +239,7 @@ export default function HospitalEmployeesPage() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.22, ease: EASE_V22 }}
+            transition={{ duration: 0.22, ease: EASE_SMOOTH }}
             className={`p-4 rounded-2xl flex items-center justify-between shadow-lg text-xs font-bold backdrop-blur-md border ${
               feedback.type === "success"
                 ? "bg-emerald-600/95 text-white border-emerald-400/40"
@@ -286,7 +286,7 @@ export default function HospitalEmployeesPage() {
             >
               <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
             </button>
-            <button onClick={openAddModal} className="v22-coral-btn text-xs">
+            <button onClick={openAddModal} className="hw-coral-btn text-xs">
               <UserPlus className="w-4 h-4" />
               <span>تكليف كادر صحي جديد</span>
             </button>
@@ -383,21 +383,21 @@ export default function HospitalEmployeesPage() {
           <button
             onClick={() => setStatusFilter("all")}
             data-active={statusFilter === "all"}
-            className="v22-pill-btn text-xs"
+            className="hw-pill-btn text-xs"
           >
             كافة الكوادر ({employees.length})
           </button>
           <button
             onClick={() => setStatusFilter("active")}
             data-active={statusFilter === "active"}
-            className="v22-pill-btn text-xs"
+            className="hw-pill-btn text-xs"
           >
             النشطون بالخدمة ({activeCount})
           </button>
           <button
             onClick={() => setStatusFilter("suspended")}
             data-active={statusFilter === "suspended"}
-            className="v22-pill-btn text-xs"
+            className="hw-pill-btn text-xs"
           >
             الموقوفون مؤقتاً ({suspendedCount})
           </button>
@@ -406,7 +406,7 @@ export default function HospitalEmployeesPage() {
 
       {/* Medical Staff Table */}
       <BentoCard className="rounded-3xl overflow-hidden">
-        <div className="v22-table-wrap rounded-none border-0 shadow-none bg-transparent">
+        <div className="hw-table-wrap rounded-none border-0 shadow-none bg-transparent">
           <table className="w-full text-right text-xs">
             <thead>
               <tr>
@@ -542,10 +542,10 @@ export default function HospitalEmployeesPage() {
               initial={{ opacity: 0, scale: 0.96, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
-              transition={{ duration: 0.24, ease: EASE_V22 }}
-              className="v22-glass-card bg-white/95 dark:bg-[#052F31]/95 rounded-3xl max-w-md w-full shadow-2xl overflow-hidden text-xs"
+              transition={{ duration: 0.24, ease: EASE_SMOOTH }}
+              className="hw-glass-card bg-white/95 dark:bg-[#052F31]/95 rounded-3xl max-w-md w-full shadow-2xl overflow-hidden text-xs"
             >
-              <div className="v22-hero-card rounded-none border-0 p-5 flex items-center justify-between">
+              <div className="hw-hero-card rounded-none border-0 p-5 flex items-center justify-between">
                 <h3 className="font-bold text-sm flex items-center gap-2 text-white">
                   <Stethoscope className="w-4 h-4 text-emerald-300" />
                   <span>تكليف كادر صحي جديد بالمنشأة</span>
@@ -559,7 +559,7 @@ export default function HospitalEmployeesPage() {
               </div>
 
               <form onSubmit={handleAddEmployee} autoComplete="off" className="p-6 space-y-4">
-                <div className="v22-glass-subtle p-3.5 rounded-2xl text-[#456A6D] dark:text-[#BFE5DF]/85 space-y-1">
+                <div className="hw-glass-subtle p-3.5 rounded-2xl text-[#456A6D] dark:text-[#BFE5DF]/85 space-y-1">
                   <p className="font-bold flex items-center gap-1.5 text-xs text-[#163D42] dark:text-white">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                     التكليف المعتمد في: {branchName}
@@ -596,11 +596,11 @@ export default function HospitalEmployeesPage() {
                     type="button"
                     disabled={submitting}
                     onClick={closeAddModal}
-                    className="v22-pill-btn text-xs"
+                    className="hw-pill-btn text-xs"
                   >
                     إلغاء
                   </button>
-                  <button type="submit" disabled={submitting} className="v22-coral-btn text-xs">
+                  <button type="submit" disabled={submitting} className="hw-coral-btn text-xs">
                     {submitting ? (
                       <RefreshCw className="w-4 h-4 animate-spin" />
                     ) : (
@@ -629,10 +629,10 @@ export default function HospitalEmployeesPage() {
               initial={{ opacity: 0, scale: 0.96, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
-              transition={{ duration: 0.24, ease: EASE_V22 }}
-              className="v22-glass-card bg-white/95 dark:bg-[#052F31]/95 rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden text-xs text-[#163D42] dark:text-[#F1F6F4]"
+              transition={{ duration: 0.24, ease: EASE_SMOOTH }}
+              className="hw-glass-card bg-white/95 dark:bg-[#052F31]/95 rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden text-xs text-[#163D42] dark:text-[#F1F6F4]"
             >
-              <div className="v22-hero-card rounded-none border-0 p-5 flex items-center justify-between">
+              <div className="hw-hero-card rounded-none border-0 p-5 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <div className="p-2 rounded-xl bg-white/10 text-emerald-300">
                     <ShieldCheck className="w-5 h-5" />
@@ -656,7 +656,7 @@ export default function HospitalEmployeesPage() {
 
               <div className="p-6 space-y-4">
                 {/* Main Badge Card */}
-                <div className="v22-glass-subtle p-4 rounded-2xl flex items-center gap-3">
+                <div className="hw-glass-subtle p-4 rounded-2xl flex items-center gap-3">
                   <div className="w-12 h-12 rounded-2xl bg-[#E6F1EE] dark:bg-[#0C4A4E]/60 text-[#0C4A4E] dark:text-[#BFE5DF] flex items-center justify-center font-bold text-base shrink-0">
                     <Stethoscope className="w-6 h-6" />
                   </div>
@@ -689,7 +689,7 @@ export default function HospitalEmployeesPage() {
 
                 {/* Details Grid */}
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="v22-glass-subtle p-3 rounded-2xl space-y-1">
+                  <div className="hw-glass-subtle p-3 rounded-2xl space-y-1">
                     <span className="text-[10px] text-[#6D898A] dark:text-[#93B4B1] font-semibold block">
                       الرقم الوطني الموحد
                     </span>
@@ -697,7 +697,7 @@ export default function HospitalEmployeesPage() {
                       {selectedEmployee.nationalNumber}
                     </span>
                   </div>
-                  <div className="v22-glass-subtle p-3 rounded-2xl space-y-1">
+                  <div className="hw-glass-subtle p-3 rounded-2xl space-y-1">
                     <span className="text-[10px] text-[#6D898A] dark:text-[#93B4B1] font-semibold block">
                       المنشأة الصحية التابع لها
                     </span>
@@ -705,7 +705,7 @@ export default function HospitalEmployeesPage() {
                       {selectedEmployee.branchName || branchName}
                     </span>
                   </div>
-                  <div className="v22-glass-subtle p-3 rounded-2xl space-y-1">
+                  <div className="hw-glass-subtle p-3 rounded-2xl space-y-1">
                     <span className="text-[10px] text-[#6D898A] dark:text-[#93B4B1] font-semibold block">
                       رقم الهاتف
                     </span>
@@ -714,7 +714,7 @@ export default function HospitalEmployeesPage() {
                       <span>{selectedEmployee.phoneNumber || "غير مسجل"}</span>
                     </div>
                   </div>
-                  <div className="v22-glass-subtle p-3 rounded-2xl space-y-1">
+                  <div className="hw-glass-subtle p-3 rounded-2xl space-y-1">
                     <span className="text-[10px] text-[#6D898A] dark:text-[#93B4B1] font-semibold block">
                       البريد الإلكتروني
                     </span>
@@ -723,7 +723,7 @@ export default function HospitalEmployeesPage() {
                       <span className="truncate">{selectedEmployee.email || "غير مسجل"}</span>
                     </div>
                   </div>
-                  <div className="v22-glass-subtle p-3 rounded-2xl space-y-1">
+                  <div className="hw-glass-subtle p-3 rounded-2xl space-y-1">
                     <span className="text-[10px] text-[#6D898A] dark:text-[#93B4B1] font-semibold block">
                       المؤسسة الصحية
                     </span>
@@ -731,7 +731,7 @@ export default function HospitalEmployeesPage() {
                       {selectedEmployee.organizationName || "المستشفيات والمرافق الصحية"}
                     </span>
                   </div>
-                  <div className="v22-glass-subtle p-3 rounded-2xl space-y-1">
+                  <div className="hw-glass-subtle p-3 rounded-2xl space-y-1">
                     <span className="text-[10px] text-[#6D898A] dark:text-[#93B4B1] font-semibold block">
                       تاريخ الالتحاق والتكليف
                     </span>
@@ -745,7 +745,7 @@ export default function HospitalEmployeesPage() {
                 </div>
 
                 {/* Notice Note */}
-                <div className="v22-glass-subtle p-3 rounded-2xl text-[#456A6D] dark:text-[#BFE5DF]/80 text-[11px] leading-relaxed">
+                <div className="hw-glass-subtle p-3 rounded-2xl text-[#456A6D] dark:text-[#BFE5DF]/80 text-[11px] leading-relaxed">
                   <span className="text-[#163D42] dark:text-white font-bold block mb-0.5">
                     ℹ️ إشعار تدقيق الهوية:
                   </span>
@@ -773,7 +773,7 @@ export default function HospitalEmployeesPage() {
                   <button
                     type="button"
                     onClick={() => setDetailsModalOpen(false)}
-                    className="v22-pill-btn text-xs"
+                    className="hw-pill-btn text-xs"
                   >
                     إغلاق
                   </button>

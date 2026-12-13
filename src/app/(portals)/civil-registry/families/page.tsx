@@ -47,7 +47,7 @@ import {
   AnimatedCounter,
 } from "@/components/motion";
 
-const EASE_V22 = [0.22, 1, 0.36, 1] as const;
+const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
 const createEmptyCreateFamilyForm = () => ({
   husbandNationalNumber: "",
@@ -473,12 +473,12 @@ function FamiliesContent() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-6">
-      {/* V22 Hero Header */}
+      {/* Hero Header */}
       <BentoCard variant="hero" className="rounded-3xl p-6 md:p-7">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <div className="space-y-2.5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#BFE5DF]/25 text-[#BFE5DF] text-xs font-bold">
-              <span className="w-2 h-2 rounded-full bg-[#FF6B35] animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#147A77] animate-pulse" />
               <span>مصلحة الأحوال المدنية والسجل المدني • {user?.branchName || "الفرع المركزي"}</span>
             </div>
             <h1 className="text-2xl md:text-3xl font-extrabold text-white">
@@ -560,7 +560,7 @@ function FamiliesContent() {
             <button
               type="button"
               onClick={openCreateModal}
-              className="v22-coral-btn !px-5 !py-2.5"
+              className="hw-coral-btn !px-5 !py-2.5"
             >
               <Plus className="w-4 h-4" />
               <span>إنشاء قيد وإصدار بطاقة عائلية</span>
@@ -644,7 +644,7 @@ function FamiliesContent() {
             <button
               type="button"
               onClick={() => setSearchTerm("")}
-              className="absolute left-3 top-1/2 -translate-y-1/2 v22-pill-btn !px-2.5 !py-1 text-[11px]"
+              className="absolute left-3 top-1/2 -translate-y-1/2 hw-pill-btn !px-2.5 !py-1 text-[11px]"
             >
               مسح
             </button>
@@ -653,7 +653,7 @@ function FamiliesContent() {
       </BentoCard>
 
       {/* Families Table */}
-      <div className="v22-table-wrap">
+      <div className="hw-table-wrap">
         {loading ? (
           <div className="py-20 flex flex-col items-center justify-center gap-3 text-[#6D898A] dark:text-[#BFE5DF]/70">
             <Loader2 className="w-8 h-8 animate-spin text-[#147A77]" />
@@ -674,7 +674,7 @@ function FamiliesContent() {
               <button
                 type="button"
                 onClick={() => setViewScope("all")}
-                className="v22-coral-btn mt-2 !px-4 !py-1.5 text-xs"
+                className="hw-coral-btn mt-2 !px-4 !py-1.5 text-xs"
               >
                 البحث في جميع فروع الجمهورية
               </button>
@@ -785,7 +785,7 @@ function FamiliesContent() {
                           <button
                             type="button"
                             onClick={() => handleViewFamily(fam.id)}
-                            className="v22-pill-btn !px-3 !py-1.5 text-xs"
+                            className="hw-pill-btn !px-3 !py-1.5 text-xs"
                             title="عرض تفاصيل القيد وشجرة أفراد الأسرة"
                           >
                             <Users className="w-3.5 h-3.5" />
@@ -817,9 +817,9 @@ function FamiliesContent() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 10 }}
-              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_V22 }}
+              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_SMOOTH }}
               onClick={(e) => e.stopPropagation()}
-              className="v22-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 max-h-[90vh] overflow-y-auto"
+              className="hw-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 max-h-[90vh] overflow-y-auto"
             >
               <div className="flex justify-between items-center pb-4 border-b border-[#E7EEEB] dark:border-[#BFE5DF]/15">
                 <div className="flex items-center gap-2.5">
@@ -1008,7 +1008,7 @@ function FamiliesContent() {
                             setViewScope("all");
                             setSearchTerm(hNum);
                           }}
-                          className="v22-pill-btn !px-3 !py-1.5 text-xs"
+                          className="hw-pill-btn !px-3 !py-1.5 text-xs"
                         >
                           <Search className="w-3.5 h-3.5" />
                           <span>تحديد ومعاينة بطاقة الزوج في الجدول</span>
@@ -1022,14 +1022,14 @@ function FamiliesContent() {
                   <button
                     type="button"
                     onClick={closeCreateModal}
-                    className="v22-pill-btn !px-4 !py-2 text-xs"
+                    className="hw-pill-btn !px-4 !py-2 text-xs"
                   >
                     إلغاء
                   </button>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="v22-coral-btn !px-5 !py-2"
+                    className="hw-coral-btn !px-5 !py-2"
                   >
                     {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                     <span>إنشاء القيد وإصدار البطاقة</span>
@@ -1056,9 +1056,9 @@ function FamiliesContent() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 10 }}
-              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_V22 }}
+              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_SMOOTH }}
               onClick={(e) => e.stopPropagation()}
-              className="v22-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 max-h-[90vh] overflow-y-auto"
+              className="hw-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 max-h-[90vh] overflow-y-auto"
             >
               <div className="flex justify-between items-center pb-4 border-b border-[#E7EEEB] dark:border-[#BFE5DF]/15">
                 <div className="flex items-center gap-2.5">
@@ -1202,14 +1202,14 @@ function FamiliesContent() {
                   <button
                     type="button"
                     onClick={closeAddWifeModal}
-                    className="v22-pill-btn !px-4 !py-2 text-xs"
+                    className="hw-pill-btn !px-4 !py-2 text-xs"
                   >
                     إلغاء
                   </button>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="v22-coral-btn !px-5 !py-2"
+                    className="hw-coral-btn !px-5 !py-2"
                   >
                     {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                     <span>توثيق وإضافة</span>
@@ -1236,9 +1236,9 @@ function FamiliesContent() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 10 }}
-              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_V22 }}
+              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_SMOOTH }}
               onClick={(e) => e.stopPropagation()}
-              className="v22-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20"
+              className="hw-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20"
             >
               <div className="flex justify-between items-center pb-4 border-b border-[#E7EEEB] dark:border-[#BFE5DF]/15">
                 <div className="flex items-center gap-2.5">
@@ -1285,14 +1285,14 @@ function FamiliesContent() {
                   <button
                     type="button"
                     onClick={closeRenewModal}
-                    className="v22-pill-btn !px-4 !py-2 text-xs"
+                    className="hw-pill-btn !px-4 !py-2 text-xs"
                   >
                     إلغاء
                   </button>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="v22-coral-btn !px-5 !py-2"
+                    className="hw-coral-btn !px-5 !py-2"
                   >
                     {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                     <span>تأكيد التجديد</span>
@@ -1319,9 +1319,9 @@ function FamiliesContent() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 10 }}
-              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_V22 }}
+              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_SMOOTH }}
               onClick={(e) => e.stopPropagation()}
-              className="v22-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 max-h-[95vh] overflow-y-auto space-y-5"
+              className="hw-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 max-h-[95vh] overflow-y-auto space-y-5"
             >
               {/* Modal Header */}
               <div className="flex justify-between items-center pb-3 border-b border-[#E7EEEB] dark:border-[#BFE5DF]/15">
@@ -1515,7 +1515,7 @@ function FamiliesContent() {
                   <button
                     type="button"
                     onClick={() => setQrModalFamily(viewCardFamily)}
-                    className="v22-pill-btn !px-3.5 !py-2 text-xs"
+                    className="hw-pill-btn !px-3.5 !py-2 text-xs"
                   >
                     <QrCode className="w-3.5 h-3.5 text-[#147A77] dark:text-[#BFE5DF]" />
                     <span>فحص رمز QR للبطاقة</span>
@@ -1524,7 +1524,7 @@ function FamiliesContent() {
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="v22-coral-btn !px-4 !py-2"
+                    className="hw-coral-btn !px-4 !py-2"
                   >
                     <Printer className="w-3.5 h-3.5" />
                     <span>طباعة البطاقة</span>
@@ -1537,7 +1537,7 @@ function FamiliesContent() {
                       setViewCardFamily(null);
                       setSelectedFamilyDetails(target);
                     }}
-                    className="v22-pill-btn !px-3.5 !py-2 text-xs"
+                    className="hw-pill-btn !px-3.5 !py-2 text-xs"
                   >
                     <Users className="w-3.5 h-3.5 text-purple-600 dark:text-purple-300" />
                     <span>إدارة شجرة أفراد الأسرة</span>
@@ -1547,7 +1547,7 @@ function FamiliesContent() {
                 <button
                   type="button"
                   onClick={() => setViewCardFamily(null)}
-                  className="v22-pill-btn !px-4 !py-2 text-xs"
+                  className="hw-pill-btn !px-4 !py-2 text-xs"
                 >
                   إغلاق
                 </button>
@@ -1572,9 +1572,9 @@ function FamiliesContent() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 10 }}
-              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_V22 }}
+              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_SMOOTH }}
               onClick={(e) => e.stopPropagation()}
-              className="v22-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-3xl w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 max-h-[90vh] overflow-y-auto space-y-6"
+              className="hw-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-3xl w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 max-h-[90vh] overflow-y-auto space-y-6"
             >
               <div className="flex justify-between items-center pb-3 border-b border-[#E7EEEB] dark:border-[#BFE5DF]/15">
                 <div className="flex items-center gap-2">
@@ -1593,7 +1593,7 @@ function FamiliesContent() {
               </div>
 
               {/* Family Summary Banner */}
-              <div className="v22-hero-card rounded-2xl p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+              <div className="hw-hero-card rounded-2xl p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
                   <span className="text-[10px] text-[#BFE5DF]/80 block">رب الأسرة:</span>
                   <span className="font-black text-lg text-white block">
@@ -1646,7 +1646,7 @@ function FamiliesContent() {
                       return (
                         <div
                           key={m.id}
-                          className="v22-glass-subtle p-3.5 flex items-center justify-between gap-3"
+                          className="hw-glass-subtle p-3.5 flex items-center justify-between gap-3"
                         >
                           <div className="flex items-center gap-3">
                             <div className="w-9 h-9 rounded-xl bg-white/80 dark:bg-[#052F31] border border-[#E7EEEB] dark:border-[#BFE5DF]/20 flex items-center justify-center shrink-0">
@@ -1709,7 +1709,7 @@ function FamiliesContent() {
                                 );
                                 setLeftAtDate("");
                               }}
-                              className="v22-pill-btn !px-3 !py-1.5 text-[11px]"
+                              className="hw-pill-btn !px-3 !py-1.5 text-[11px]"
                             >
                               تعديل الحالة
                             </button>
@@ -1731,7 +1731,7 @@ function FamiliesContent() {
                   <button
                     type="button"
                     onClick={() => setQrModalFamily(selectedFamilyDetails)}
-                    className="v22-pill-btn !px-3.5 !py-2 text-xs"
+                    className="hw-pill-btn !px-3.5 !py-2 text-xs"
                   >
                     <QrCode className="w-3.5 h-3.5 text-[#147A77] dark:text-[#BFE5DF]" />
                     <span>فحص رمز QR</span>
@@ -1740,7 +1740,7 @@ function FamiliesContent() {
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="v22-coral-btn !px-4 !py-2"
+                    className="hw-coral-btn !px-4 !py-2"
                   >
                     <Printer className="w-4 h-4" />
                     <span>طباعة السجل</span>
@@ -1750,7 +1750,7 @@ function FamiliesContent() {
                 <button
                   type="button"
                   onClick={() => setSelectedFamilyDetails(null)}
-                  className="v22-pill-btn !px-4 !py-2 text-xs"
+                  className="hw-pill-btn !px-4 !py-2 text-xs"
                 >
                   إغلاق
                 </button>
@@ -1775,9 +1775,9 @@ function FamiliesContent() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 10 }}
-              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_V22 }}
+              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_SMOOTH }}
               onClick={(e) => e.stopPropagation()}
-              className="v22-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 space-y-4"
+              className="hw-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 space-y-4"
             >
               <div className="flex justify-between items-center pb-2 border-b border-[#E7EEEB] dark:border-[#BFE5DF]/15">
                 <h3 className="font-extrabold text-[#163D42] dark:text-white text-sm">
@@ -1830,14 +1830,14 @@ function FamiliesContent() {
                   <button
                     type="button"
                     onClick={closeStatusUpdateModal}
-                    className="v22-pill-btn !px-4 !py-2 text-xs"
+                    className="hw-pill-btn !px-4 !py-2 text-xs"
                   >
                     إلغاء
                   </button>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="v22-coral-btn !px-5 !py-2"
+                    className="hw-coral-btn !px-5 !py-2"
                   >
                     {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                     <span>حفظ التعديل</span>

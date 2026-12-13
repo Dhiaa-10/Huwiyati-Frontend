@@ -30,7 +30,7 @@ import {
   AnimatedCounter,
 } from "@/components/motion";
 
-const EASE_V22 = [0.22, 1, 0.36, 1] as const;
+const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
 export default function PassportsEmployeesPage() {
   const { user } = useAuth();
@@ -229,7 +229,7 @@ export default function PassportsEmployeesPage() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-6">
-      {/* V22 Glass Header */}
+      {/* Glass Header */}
       <BentoCard className="p-6 rounded-3xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0C4A4E]/10 dark:bg-[#178A86]/20 text-xs font-bold text-[#0C4A4E] dark:text-[#BFE5DF] mb-2">
@@ -248,12 +248,12 @@ export default function PassportsEmployeesPage() {
           <button
             onClick={loadEmployees}
             disabled={loading}
-            className="v22-pill-btn p-2.5"
+            className="hw-pill-btn p-2.5"
             title="تحديث البيانات"
           >
             <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin text-[#147A77] dark:text-[#BFE5DF]" : ""}`} />
           </button>
-          <button onClick={openAddModal} className="v22-coral-btn text-xs">
+          <button onClick={openAddModal} className="hw-coral-btn text-xs">
             <UserPlus className="w-4 h-4" />
             <span>تعيين ضابط / موظف جديد</span>
           </button>
@@ -267,7 +267,7 @@ export default function PassportsEmployeesPage() {
             initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.985 }}
-            transition={{ duration: 0.22, ease: EASE_V22 }}
+            transition={{ duration: 0.22, ease: EASE_SMOOTH }}
             className={`p-4 rounded-2xl border text-xs flex items-center justify-between backdrop-blur-md ${
               feedback.type === "success"
                 ? "bg-emerald-500/10 border-emerald-500/25 text-emerald-800 dark:text-emerald-200"
@@ -355,11 +355,11 @@ export default function PassportsEmployeesPage() {
               <span className="text-xs text-[#456A6D] dark:text-[#BFE5DF]/75 font-semibold">
                 نسبة الجاهزية التشغيلية
               </span>
-              <div className="text-2xl font-black text-[#EA580C] dark:text-orange-300 mt-1">
+              <div className="text-2xl font-black text-[#0C4A4E] dark:text-[#BFE5DF] mt-1">
                 <AnimatedCounter value={readinessPercent} suffix="%" />
               </div>
             </div>
-            <div className="p-3 rounded-2xl bg-orange-500/12 text-[#EA580C] dark:text-orange-300">
+            <div className="p-3 rounded-2xl bg-[#147A77]/12 text-[#0C4A4E] dark:text-[#BFE5DF]">
               <ShieldCheck className="w-5 h-5" />
             </div>
           </BentoCard>
@@ -390,7 +390,7 @@ export default function PassportsEmployeesPage() {
               type="button"
               onClick={() => setStatusFilter(tab.value)}
               aria-pressed={statusFilter === tab.value}
-              className={`v22-pill-btn text-xs ${
+              className={`hw-pill-btn text-xs ${
                 statusFilter === tab.value ? "is-active" : ""
               }`}
             >
@@ -402,7 +402,7 @@ export default function PassportsEmployeesPage() {
 
       {/* Officers Table */}
       <BentoCard className="rounded-3xl overflow-hidden">
-        <div className="v22-table-wrap rounded-none border-0 shadow-none">
+        <div className="hw-table-wrap rounded-none border-0 shadow-none">
           <table className="w-full text-right text-xs">
             <thead>
               <tr>
@@ -497,7 +497,7 @@ export default function PassportsEmployeesPage() {
                         </button>
                         <button
                           onClick={() => openDetailsModal(emp)}
-                          className="v22-pill-btn !p-2"
+                          className="hw-pill-btn !p-2"
                           title="عرض ملف وبيانات الضابط المعتمدة"
                         >
                           <Eye className="w-3.5 h-3.5" />
@@ -526,7 +526,7 @@ export default function PassportsEmployeesPage() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
-              transition={{ duration: 0.24, ease: EASE_V22 }}
+              transition={{ duration: 0.24, ease: EASE_SMOOTH }}
               className="bg-white/95 dark:bg-[#052F31]/95 backdrop-blur-xl rounded-3xl p-6 max-w-lg w-full space-y-4 shadow-2xl border border-[#0C4A4E]/15 dark:border-[#BFE5DF]/20"
             >
               <div className="flex items-center justify-between border-b border-[#0C4A4E]/10 dark:border-[#BFE5DF]/12 pb-3">
@@ -543,7 +543,7 @@ export default function PassportsEmployeesPage() {
               </div>
 
               <form onSubmit={handleCreate} autoComplete="off" className="space-y-4 text-xs">
-                <div className="v22-mint-card p-3.5 rounded-2xl space-y-1">
+                <div className="hw-mint-card p-3.5 rounded-2xl space-y-1">
                   <p className="font-bold flex items-center gap-1.5 text-xs text-[#052F31] dark:text-white">
                     <CheckCircle2 className="w-4 h-4 text-[#0C4A4E] dark:text-[#BFE5DF]" />
                     <span>التحقق من الهوية الوطنية والسجل المدني</span>
@@ -584,11 +584,11 @@ export default function PassportsEmployeesPage() {
                     type="button"
                     disabled={submitting}
                     onClick={closeAddModal}
-                    className="v22-pill-btn text-xs"
+                    className="hw-pill-btn text-xs"
                   >
                     إلغاء
                   </button>
-                  <button type="submit" disabled={submitting} className="v22-coral-btn text-xs">
+                  <button type="submit" disabled={submitting} className="hw-coral-btn text-xs">
                     {submitting && <RefreshCw className="w-3.5 h-3.5 animate-spin" />}
                     <span>{submitting ? "جاري التكليف..." : "تأكيد تعيين الضابط"}</span>
                   </button>
@@ -613,7 +613,7 @@ export default function PassportsEmployeesPage() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
-              transition={{ duration: 0.24, ease: EASE_V22 }}
+              transition={{ duration: 0.24, ease: EASE_SMOOTH }}
               className="bg-white/95 dark:bg-[#052F31]/95 backdrop-blur-xl rounded-3xl p-6 max-w-lg w-full space-y-4 shadow-2xl border border-[#0C4A4E]/15 dark:border-[#BFE5DF]/20 text-xs"
             >
               <div className="flex items-center justify-between border-b border-[#0C4A4E]/10 dark:border-[#BFE5DF]/12 pb-3">
@@ -641,7 +641,7 @@ export default function PassportsEmployeesPage() {
               </div>
 
               {/* Officer Main Badge */}
-              <div className="v22-mint-card p-4 rounded-2xl flex items-center gap-3">
+              <div className="hw-mint-card p-4 rounded-2xl flex items-center gap-3">
                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#052F31] to-[#147A77] text-white flex items-center justify-center font-bold text-base shadow-sm shrink-0">
                   {selectedEmployee.fullName.slice(0, 2)}
                 </div>
@@ -672,7 +672,7 @@ export default function PassportsEmployeesPage() {
 
               {/* Details Grid */}
               <div className="grid grid-cols-2 gap-3">
-                <div className="v22-glass-subtle p-3 rounded-2xl space-y-1">
+                <div className="hw-glass-subtle p-3 rounded-2xl space-y-1">
                   <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/70 font-semibold block">
                     الرقم الوطني الموحد
                   </span>
@@ -680,7 +680,7 @@ export default function PassportsEmployeesPage() {
                     {selectedEmployee.nationalNumber}
                   </span>
                 </div>
-                <div className="v22-glass-subtle p-3 rounded-2xl space-y-1">
+                <div className="hw-glass-subtle p-3 rounded-2xl space-y-1">
                   <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/70 font-semibold block">
                     الفرع الملحق به
                   </span>
@@ -688,7 +688,7 @@ export default function PassportsEmployeesPage() {
                     {selectedEmployee.branchName || branchName}
                   </span>
                 </div>
-                <div className="v22-glass-subtle p-3 rounded-2xl space-y-1">
+                <div className="hw-glass-subtle p-3 rounded-2xl space-y-1">
                   <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/70 font-semibold block">
                     رقم الهاتف
                   </span>
@@ -697,7 +697,7 @@ export default function PassportsEmployeesPage() {
                     <span>{selectedEmployee.phoneNumber || "غير مسجل"}</span>
                   </div>
                 </div>
-                <div className="v22-glass-subtle p-3 rounded-2xl space-y-1">
+                <div className="hw-glass-subtle p-3 rounded-2xl space-y-1">
                   <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/70 font-semibold block">
                     البريد الإلكتروني
                   </span>
@@ -706,7 +706,7 @@ export default function PassportsEmployeesPage() {
                     <span className="truncate">{selectedEmployee.email || "غير مسجل"}</span>
                   </div>
                 </div>
-                <div className="v22-glass-subtle p-3 rounded-2xl space-y-1">
+                <div className="hw-glass-subtle p-3 rounded-2xl space-y-1">
                   <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/70 font-semibold block">
                     المؤسسة التابعة
                   </span>
@@ -714,7 +714,7 @@ export default function PassportsEmployeesPage() {
                     {selectedEmployee.organizationName || "مصلحة الهجرة والجوازات"}
                   </span>
                 </div>
-                <div className="v22-glass-subtle p-3 rounded-2xl space-y-1">
+                <div className="hw-glass-subtle p-3 rounded-2xl space-y-1">
                   <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/70 font-semibold block">
                     تاريخ الالتحاق والتكليف
                   </span>
@@ -753,7 +753,7 @@ export default function PassportsEmployeesPage() {
                 <button
                   type="button"
                   onClick={() => setDetailsModalOpen(false)}
-                  className="v22-pill-btn text-xs"
+                  className="hw-pill-btn text-xs"
                 >
                   إغلاق
                 </button>

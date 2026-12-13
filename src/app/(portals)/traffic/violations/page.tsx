@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -23,7 +23,7 @@ import {
   AnimatedCounter,
 } from "@/components/motion";
 
-const EASE_V22 = [0.22, 1, 0.36, 1] as const;
+const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
 export default function TrafficViolationsPage() {
   const { user } = useAuth();
@@ -66,8 +66,8 @@ export default function TrafficViolationsPage() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="space-y-2.5 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 border border-[#FF6B35]/35 text-[#FDBA74] backdrop-blur-md">
-                <AlertTriangle className="w-3.5 h-3.5 text-[#FF6B35]" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 border border-[#147A77]/35 text-[#BFE5DF] backdrop-blur-md">
+                <AlertTriangle className="w-3.5 h-3.5 text-[#147A77] dark:text-[#BFE5DF]" />
                 <span>الضبط المروري والمخالفات</span>
               </span>
               <span className="text-xs text-white/75">
@@ -93,7 +93,7 @@ export default function TrafficViolationsPage() {
               <RefreshCw className={`w-4 h-4 text-[#BFE5DF] ${searching ? "animate-spin" : ""}`} />
               <span>تحديث</span>
             </button>
-            <Link href="/traffic/employees" className="v22-coral-btn">
+            <Link href="/traffic/employees" className="hw-coral-btn">
               <Users className="w-4 h-4" />
               <span>كادر وضباط الفرع</span>
             </Link>
@@ -109,7 +109,7 @@ export default function TrafficViolationsPage() {
               <span className="text-xs font-bold text-[#456A6D] dark:text-[#BFE5DF]/80">
                 المخالفات المسجلة (الخادم)
               </span>
-              <div className="p-2 rounded-xl bg-[#F97316]/12 text-[#EA580C] dark:text-[#FDBA74]">
+              <div className="p-2 rounded-xl bg-[#147A77]/12 text-[#0C4A4E] dark:text-[#BFE5DF]">
                 <FileWarning className="w-4 h-4" />
               </div>
             </div>
@@ -201,7 +201,7 @@ export default function TrafficViolationsPage() {
               onClick={() => setSearchMode("all")}
               aria-pressed={searchMode === "all"}
               data-active={searchMode === "all"}
-              className="v22-pill-btn text-xs py-1.5 px-3"
+              className="hw-pill-btn text-xs py-1.5 px-3"
             >
               بحث شامل
             </button>
@@ -210,7 +210,7 @@ export default function TrafficViolationsPage() {
               onClick={() => setSearchMode("notice")}
               aria-pressed={searchMode === "notice"}
               data-active={searchMode === "notice"}
-              className="v22-pill-btn text-xs py-1.5 px-3"
+              className="hw-pill-btn text-xs py-1.5 px-3"
             >
               برقم الإشعار
             </button>
@@ -219,7 +219,7 @@ export default function TrafficViolationsPage() {
               onClick={() => setSearchMode("plate")}
               aria-pressed={searchMode === "plate"}
               data-active={searchMode === "plate"}
-              className="v22-pill-btn text-xs py-1.5 px-3"
+              className="hw-pill-btn text-xs py-1.5 px-3"
             >
               برقم اللوحة
             </button>
@@ -237,7 +237,7 @@ export default function TrafficViolationsPage() {
           <button
             type="submit"
             disabled={searching}
-            className="v22-coral-btn text-xs px-6 py-2.5"
+            className="hw-coral-btn text-xs px-6 py-2.5"
           >
             {searching ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
             <span>استعلام</span>
@@ -250,8 +250,8 @@ export default function TrafficViolationsPage() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 4 }}
-              transition={{ duration: 0.22, ease: EASE_V22 }}
-              className="v22-table-wrap rounded-2xl p-6 text-center space-y-2"
+              transition={{ duration: 0.22, ease: EASE_SMOOTH }}
+              className="hw-table-wrap rounded-2xl p-6 text-center space-y-2"
             >
               <div className="w-10 h-10 rounded-2xl bg-[#0C4A4E]/10 dark:bg-[#BFE5DF]/12 text-[#0C4A4E] dark:text-[#BFE5DF] flex items-center justify-center mx-auto">
                 <AlertCircle className="w-5 h-5" />

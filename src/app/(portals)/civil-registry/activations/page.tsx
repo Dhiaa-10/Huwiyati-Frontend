@@ -29,7 +29,7 @@ import { useAutoRefresh } from "@/context/SettingsContext";
 import { formatDate } from "@/lib/utils";
 import { BentoCard } from "@/components/motion";
 
-const EASE_V22 = [0.22, 1, 0.36, 1] as const;
+const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
 function ActivationsContent() {
   const searchParams = useSearchParams();
@@ -184,12 +184,12 @@ function ActivationsContent() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-6">
-      {/* V22 Hero Header */}
+      {/* Hero Header */}
       <BentoCard variant="hero" className="rounded-3xl p-6 md:p-7">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#BFE5DF]/25 text-[#BFE5DF] text-xs font-bold">
-              <span className="w-2 h-2 rounded-full bg-[#FF6B35] animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#147A77] animate-pulse" />
               <span>بوابة التحقق الحضوري الميداني</span>
             </div>
             <h1 className="text-2xl md:text-3xl font-extrabold text-white">
@@ -248,7 +248,7 @@ function ActivationsContent() {
             type="button"
             onClick={() => handleSearch()}
             disabled={searching}
-            className="v22-coral-btn w-full md:w-auto !px-8 !py-3.5 text-sm"
+            className="hw-coral-btn w-full md:w-auto !px-8 !py-3.5 text-sm"
           >
             {searching ? (
               <RefreshCw className="w-5 h-5 animate-spin" />
@@ -268,7 +268,7 @@ function ActivationsContent() {
             initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.22, ease: EASE_V22 }}
+            transition={{ duration: 0.22, ease: EASE_SMOOTH }}
           >
             <BentoCard className="p-12 rounded-3xl text-center border-dashed border-rose-300 dark:border-rose-700/50">
               <XCircle className="w-12 h-12 text-rose-500 mx-auto mb-3" />
@@ -286,7 +286,7 @@ function ActivationsContent() {
             initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25, ease: EASE_V22 }}
+            transition={{ duration: 0.25, ease: EASE_SMOOTH }}
             className="space-y-6"
           >
             {/* Profile Card */}
@@ -353,11 +353,11 @@ function ActivationsContent() {
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-2 border-t border-[#E7EEEB] dark:border-[#BFE5DF]/15">
-                    <div className="v22-glass-subtle p-2.5">
+                    <div className="hw-glass-subtle p-2.5">
                       <span className="text-[#6D898A] dark:text-[#BFE5DF]/65 block text-[10px]">اسم الأم:</span>
                       <strong className="text-[#163D42] dark:text-white">{citizen.motherName}</strong>
                     </div>
-                    <div className="v22-glass-subtle p-2.5">
+                    <div className="hw-glass-subtle p-2.5">
                       <span className="text-[#6D898A] dark:text-[#BFE5DF]/65 block text-[10px]">تاريخ ومحل الميلاد:</span>
                       <strong className="text-[#163D42] dark:text-white">
                         <span dir="ltr" className="font-mono inline-block">
@@ -366,25 +366,25 @@ function ActivationsContent() {
                         ({citizen.placeOfBirth})
                       </strong>
                     </div>
-                    <div className="v22-glass-subtle p-2.5">
+                    <div className="hw-glass-subtle p-2.5">
                       <span className="text-[#6D898A] dark:text-[#BFE5DF]/65 block text-[10px]">الجنسية والحالة الاجتماعية:</span>
                       <strong className="text-[#163D42] dark:text-white">
                         {citizen.nationality} - {citizen.maritalStatus === "Married" ? "متزوج" : "أعزب"}
                       </strong>
                     </div>
-                    <div className="v22-glass-subtle p-2.5">
+                    <div className="hw-glass-subtle p-2.5">
                       <span className="text-[#6D898A] dark:text-[#BFE5DF]/65 block text-[10px]">فصيلة الدم:</span>
                       <strong className="text-rose-700 dark:text-rose-300 font-mono font-bold">
                         {citizen.bloodType}
                       </strong>
                     </div>
-                    <div className="v22-glass-subtle p-2.5">
+                    <div className="hw-glass-subtle p-2.5">
                       <span className="text-[#6D898A] dark:text-[#BFE5DF]/65 block text-[10px]">محل الإقامة الحالي:</span>
                       <strong className="text-[#163D42] dark:text-white">
                         {citizen.governorate} - {citizen.district}
                       </strong>
                     </div>
-                    <div className="v22-glass-subtle p-2.5">
+                    <div className="hw-glass-subtle p-2.5">
                       <span className="text-[#6D898A] dark:text-[#BFE5DF]/65 block text-[10px]">رقم هاتف التواصل:</span>
                       <strong className="font-mono text-[#163D42] dark:text-white">
                         {citizen.phoneNumber}
@@ -431,7 +431,7 @@ function ActivationsContent() {
 
               {accountInfo?.hasRegisteredAccount ? (
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-                  <div className="v22-glass-subtle p-3">
+                  <div className="hw-glass-subtle p-3">
                     <span className="text-[#6D898A] dark:text-[#BFE5DF]/65 block text-[10px]">
                       البريد الإلكتروني المسجل:
                     </span>
@@ -439,7 +439,7 @@ function ActivationsContent() {
                       {accountInfo.email || "غير مسجل"}
                     </strong>
                   </div>
-                  <div className="v22-glass-subtle p-3">
+                  <div className="hw-glass-subtle p-3">
                     <span className="text-[#6D898A] dark:text-[#BFE5DF]/65 block text-[10px]">
                       رقم هاتف التطبيق:
                     </span>
@@ -447,7 +447,7 @@ function ActivationsContent() {
                       {accountInfo.phoneNumber || "غير مسجل"}
                     </strong>
                   </div>
-                  <div className="v22-glass-subtle p-3">
+                  <div className="hw-glass-subtle p-3">
                     <span className="text-[#6D898A] dark:text-[#BFE5DF]/65 block text-[10px]">
                       تاريخ التسجيل / التفعيل:
                     </span>
@@ -493,7 +493,7 @@ function ActivationsContent() {
                 </div>
                 <Link
                   href={`/civil-registry/id-cards?nid=${encodeURIComponent(citizen.nationalNumber)}`}
-                  className="v22-coral-btn !px-4 !py-2.5 shrink-0 text-center"
+                  className="hw-coral-btn !px-4 !py-2.5 shrink-0 text-center"
                 >
                   إصدار بطاقة شخصية بنفس الرقم الوطني
                 </Link>
@@ -503,7 +503,7 @@ function ActivationsContent() {
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 pt-1">
               {!accountInfo?.hasRegisteredAccount ? (
-                <div className="w-full p-4 v22-glass-subtle flex items-center gap-3 text-[#456A6D] dark:text-[#BFE5DF] text-xs font-bold">
+                <div className="w-full p-4 hw-glass-subtle flex items-center gap-3 text-[#456A6D] dark:text-[#BFE5DF] text-xs font-bold">
                   <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0" />
                   <span>
                     يجب على المواطن أولاً التسجيل برقم هويته ({citizen.nationalNumber}) عبر تطبيق هويتي، ثم تفعيله هنا.
@@ -514,7 +514,7 @@ function ActivationsContent() {
                   type="button"
                   onClick={handleActivateCitizen}
                   disabled={activating}
-                  className="v22-coral-btn flex-1 !py-4 !px-6 text-sm"
+                  className="hw-coral-btn flex-1 !py-4 !px-6 text-sm"
                 >
                   {activating ? (
                     <RefreshCw className="w-5 h-5 animate-spin" />
@@ -539,7 +539,7 @@ function ActivationsContent() {
             initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2, ease: EASE_V22 }}
+            transition={{ duration: 0.2, ease: EASE_SMOOTH }}
           >
             <BentoCard className="p-12 rounded-3xl text-center">
               <UserCheck className="w-16 h-16 text-[#147A77]/45 dark:text-[#BFE5DF]/40 mx-auto mb-4" />

@@ -30,7 +30,7 @@ import {
   AnimatedCounter,
 } from "@/components/motion";
 
-const EASE_V22 = [0.22, 1, 0.36, 1] as const;
+const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
 export default function TrafficEmployeesPage() {
   const { user } = useAuth();
@@ -228,7 +228,7 @@ export default function TrafficEmployeesPage() {
           <div className="space-y-2.5 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 border border-[#BFE5DF]/25 text-[#BFE5DF] backdrop-blur-md">
-                <Users className="w-3.5 h-3.5 text-[#FF6B35]" />
+                <Users className="w-3.5 h-3.5 text-[#147A77] dark:text-[#BFE5DF]" />
                 <span>المستوى الثاني: إدارة ضباط وموظفي الفرع</span>
               </span>
               <span className="text-xs text-white/75">| الصلاحيات الميدانية والرقابية</span>
@@ -254,7 +254,7 @@ export default function TrafficEmployeesPage() {
             <button
               type="button"
               onClick={openAddModal}
-              className="v22-coral-btn"
+              className="hw-coral-btn"
             >
               <UserPlus className="w-4 h-4" />
               <span>تعيين ضابط / فاحص جديد</span>
@@ -270,8 +270,8 @@ export default function TrafficEmployeesPage() {
             initial={{ opacity: 0, y: -8, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
-            transition={{ duration: 0.22, ease: EASE_V22 }}
-            className={`v22-glass-subtle p-4 rounded-2xl flex items-center justify-between gap-3 border ${
+            transition={{ duration: 0.22, ease: EASE_SMOOTH }}
+            className={`hw-glass-subtle p-4 rounded-2xl flex items-center justify-between gap-3 border ${
               feedback.type === "success"
                 ? "bg-emerald-500/12 border-emerald-500/30 text-emerald-800 dark:text-emerald-200"
                 : "bg-rose-500/12 border-rose-500/30 text-rose-800 dark:text-rose-200"
@@ -342,14 +342,14 @@ export default function TrafficEmployeesPage() {
               <span className="text-xs font-bold text-[#456A6D] dark:text-[#BFE5DF]/80">
                 حسابات موقوفة أو في إجازة
               </span>
-              <div className="p-2 rounded-xl bg-[#F97316]/12 text-[#EA580C] dark:text-[#FDBA74]">
+              <div className="p-2 rounded-xl bg-[#147A77]/12 text-[#0C4A4E] dark:text-[#BFE5DF]">
                 <Power className="w-4 h-4" />
               </div>
             </div>
-            <div className="text-3xl font-extrabold text-[#EA580C] dark:text-[#FDBA74] font-headline-lg">
+            <div className="text-3xl font-extrabold text-[#0C4A4E] dark:text-[#BFE5DF] font-headline-lg">
               {loading ? "..." : <AnimatedCounter value={inactiveCount} />}
             </div>
-            <div className="text-xs text-[#B76648] dark:text-[#FDBA74]/80 mt-1">
+            <div className="text-xs text-[#456A6D] dark:text-[#BFE5DF]/80 mt-1">
               معلقة مؤقتاً لأسباب إدارية
             </div>
           </BentoCard>
@@ -375,7 +375,7 @@ export default function TrafficEmployeesPage() {
             onClick={() => setStatusFilter("all")}
             aria-pressed={statusFilter === "all"}
             data-active={statusFilter === "all"}
-            className="v22-pill-btn text-xs"
+            className="hw-pill-btn text-xs"
           >
             جميع الحالات ({employees.length})
           </button>
@@ -384,7 +384,7 @@ export default function TrafficEmployeesPage() {
             onClick={() => setStatusFilter("active")}
             aria-pressed={statusFilter === "active"}
             data-active={statusFilter === "active"}
-            className="v22-pill-btn text-xs"
+            className="hw-pill-btn text-xs"
           >
             نشط بالخدمة ({activeCount})
           </button>
@@ -393,7 +393,7 @@ export default function TrafficEmployeesPage() {
             onClick={() => setStatusFilter("inactive")}
             aria-pressed={statusFilter === "inactive"}
             data-active={statusFilter === "inactive"}
-            className="v22-pill-btn text-xs"
+            className="hw-pill-btn text-xs"
           >
             موقوف مؤقتاً ({inactiveCount})
           </button>
@@ -401,7 +401,7 @@ export default function TrafficEmployeesPage() {
       </BentoCard>
 
       {/* Officers Table */}
-      <div className="v22-table-wrap rounded-3xl">
+      <div className="hw-table-wrap rounded-3xl">
         <table className="w-full text-right text-xs md:text-sm">
           <thead>
             <tr>
@@ -476,7 +476,7 @@ export default function TrafficEmployeesPage() {
                         نشط بالخدمة
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#F97316]/12 text-[#C2410C] dark:text-[#FDBA74] border border-[#F97316]/25">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#147A77]/12 text-[#0C4A4E] dark:text-[#BFE5DF] border border-[#147A77]/25">
                         <Power className="w-3 h-3" />
                         موقوف
                       </span>
@@ -527,13 +527,13 @@ export default function TrafficEmployeesPage() {
               initial={{ opacity: 0, scale: 0.94, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
-              transition={{ duration: 0.26, ease: EASE_V22 }}
+              transition={{ duration: 0.26, ease: EASE_SMOOTH }}
               className="w-full max-w-lg rounded-3xl overflow-hidden bg-white/95 dark:bg-[#052F31]/95 backdrop-blur-xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 shadow-2xl"
             >
-              <div className="v22-hero-card rounded-none p-5 flex items-center justify-between">
+              <div className="hw-hero-card rounded-none p-5 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <div className="p-2 rounded-xl bg-white/10 border border-[#BFE5DF]/20">
-                    <UserPlus className="w-5 h-5 text-[#FF6B35]" />
+                    <UserPlus className="w-5 h-5 text-[#147A77] dark:text-[#BFE5DF]" />
                   </div>
                   <h3 className="font-bold text-lg text-white">تعيين ضابط / فاحص مرور جديد</h3>
                 </div>
@@ -547,7 +547,7 @@ export default function TrafficEmployeesPage() {
               </div>
 
               <form onSubmit={handleCreate} autoComplete="off" className="p-6 space-y-4 text-sm max-h-[80vh] overflow-y-auto">
-                <div className="v22-glass-subtle p-3.5 rounded-2xl space-y-1">
+                <div className="hw-glass-subtle p-3.5 rounded-2xl space-y-1">
                   <p className="font-bold flex items-center gap-1.5 text-xs text-[#0C4A4E] dark:text-[#BFE5DF]">
                     <CheckCircle2 className="w-4 h-4 text-[#147A77] dark:text-[#BFE5DF]" />
                     <span>التكليف في الفرع الحالي: {branchName}</span>
@@ -594,14 +594,14 @@ export default function TrafficEmployeesPage() {
                     type="button"
                     disabled={submitting}
                     onClick={closeAddModal}
-                    className="v22-pill-btn text-xs"
+                    className="hw-pill-btn text-xs"
                   >
                     إلغاء
                   </button>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="v22-coral-btn text-xs"
+                    className="hw-coral-btn text-xs"
                   >
                     {submitting && <RefreshCw className="w-3.5 h-3.5 animate-spin" />}
                     <span>{submitting ? "جاري التكليف..." : "تأكيد تعيين الضابط"}</span>
@@ -627,10 +627,10 @@ export default function TrafficEmployeesPage() {
               initial={{ opacity: 0, scale: 0.94, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
-              transition={{ duration: 0.26, ease: EASE_V22 }}
+              transition={{ duration: 0.26, ease: EASE_SMOOTH }}
               className="w-full max-w-lg rounded-3xl overflow-hidden text-xs bg-white/95 dark:bg-[#052F31]/95 backdrop-blur-xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 shadow-2xl"
             >
-              <div className="v22-hero-card rounded-none p-5 flex items-center justify-between">
+              <div className="hw-hero-card rounded-none p-5 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <div className="p-2 rounded-xl bg-white/10 border border-[#BFE5DF]/20">
                     <ShieldCheck className="w-5 h-5 text-[#BFE5DF]" />
@@ -655,7 +655,7 @@ export default function TrafficEmployeesPage() {
 
               <div className="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
                 {/* Officer Card */}
-                <div className="v22-glass-subtle p-4 rounded-2xl flex items-center gap-3">
+                <div className="hw-glass-subtle p-4 rounded-2xl flex items-center gap-3">
                   <div className="w-12 h-12 rounded-2xl bg-[#0C4A4E] dark:bg-[#178A86] text-white flex items-center justify-center font-bold text-base shrink-0">
                     <Car className="w-6 h-6" />
                   </div>
@@ -688,7 +688,7 @@ export default function TrafficEmployeesPage() {
 
                 {/* Details Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="v22-glass-subtle p-3.5 rounded-2xl space-y-1">
+                  <div className="hw-glass-subtle p-3.5 rounded-2xl space-y-1">
                     <span className="text-[10px] text-[#6D898A] dark:text-[#93B4B1] font-semibold block">
                       الرقم الوطني الموحد
                     </span>
@@ -696,7 +696,7 @@ export default function TrafficEmployeesPage() {
                       {selectedEmployee.nationalNumber}
                     </span>
                   </div>
-                  <div className="v22-glass-subtle p-3.5 rounded-2xl space-y-1">
+                  <div className="hw-glass-subtle p-3.5 rounded-2xl space-y-1">
                     <span className="text-[10px] text-[#6D898A] dark:text-[#93B4B1] font-semibold block">
                       فرع المرور التابع له
                     </span>
@@ -704,7 +704,7 @@ export default function TrafficEmployeesPage() {
                       {selectedEmployee.branchName || branchName}
                     </span>
                   </div>
-                  <div className="v22-glass-subtle p-3.5 rounded-2xl space-y-1">
+                  <div className="hw-glass-subtle p-3.5 rounded-2xl space-y-1">
                     <span className="text-[10px] text-[#6D898A] dark:text-[#93B4B1] font-semibold block">
                       رقم الهاتف
                     </span>
@@ -713,7 +713,7 @@ export default function TrafficEmployeesPage() {
                       <span>{selectedEmployee.phoneNumber || "غير مسجل"}</span>
                     </div>
                   </div>
-                  <div className="v22-glass-subtle p-3.5 rounded-2xl space-y-1">
+                  <div className="hw-glass-subtle p-3.5 rounded-2xl space-y-1">
                     <span className="text-[10px] text-[#6D898A] dark:text-[#93B4B1] font-semibold block">
                       البريد الإلكتروني
                     </span>
@@ -722,7 +722,7 @@ export default function TrafficEmployeesPage() {
                       <span className="truncate">{selectedEmployee.email || "غير مسجل"}</span>
                     </div>
                   </div>
-                  <div className="v22-glass-subtle p-3.5 rounded-2xl space-y-1">
+                  <div className="hw-glass-subtle p-3.5 rounded-2xl space-y-1">
                     <span className="text-[10px] text-[#6D898A] dark:text-[#93B4B1] font-semibold block">
                       الإدارة العامة
                     </span>
@@ -730,7 +730,7 @@ export default function TrafficEmployeesPage() {
                       {selectedEmployee.organizationName || "شرطة السير والمرور"}
                     </span>
                   </div>
-                  <div className="v22-glass-subtle p-3.5 rounded-2xl space-y-1">
+                  <div className="hw-glass-subtle p-3.5 rounded-2xl space-y-1">
                     <span className="text-[10px] text-[#6D898A] dark:text-[#93B4B1] font-semibold block">
                       تاريخ الالتحاق والتكليف
                     </span>
@@ -766,7 +766,7 @@ export default function TrafficEmployeesPage() {
                   <button
                     type="button"
                     onClick={() => setDetailsModalOpen(false)}
-                    className="v22-pill-btn text-xs"
+                    className="hw-pill-btn text-xs"
                   >
                     إغلاق
                   </button>

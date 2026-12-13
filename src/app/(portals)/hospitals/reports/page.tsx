@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect, useMemo } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -31,7 +31,7 @@ import {
   type CapsuleBarItem,
 } from "@/components/motion";
 
-const EASE_V22 = [0.22, 1, 0.36, 1] as const;
+const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
 const PERIOD_OPTIONS = [
   { value: "2026-09", label: "سبتمبر 2026 (الشهر الحالي)" },
@@ -126,7 +126,7 @@ export default function HospitalReportsPage() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.22, ease: EASE_V22 }}
+            transition={{ duration: 0.22, ease: EASE_SMOOTH }}
             className="p-4 rounded-2xl bg-emerald-600/95 text-white border border-emerald-400/40 text-xs flex items-center gap-2 shadow-xl font-bold backdrop-blur-md"
           >
             <CheckCircle2 className="w-4 h-4 text-white shrink-0" />
@@ -159,7 +159,7 @@ export default function HospitalReportsPage() {
               <FileSpreadsheet className="w-4 h-4 text-emerald-300" />
               <span>تصدير Excel</span>
             </button>
-            <button onClick={() => handleExport("pdf")} className="v22-coral-btn text-xs">
+            <button onClick={() => handleExport("pdf")} className="hw-coral-btn text-xs">
               <Printer className="w-4 h-4" />
               <span>طباعة تقرير معتمد</span>
             </button>
@@ -174,7 +174,7 @@ export default function HospitalReportsPage() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.24, ease: EASE_V22 }}
+            transition={{ duration: 0.24, ease: EASE_SMOOTH }}
           >
             <BentoCard className="rounded-2xl p-5 border-amber-500/30 bg-amber-50/80 dark:bg-amber-950/30 flex items-start gap-4">
               <div className="p-2.5 bg-amber-500/15 rounded-xl text-amber-700 dark:text-amber-300 shrink-0">
@@ -209,7 +209,7 @@ export default function HospitalReportsPage() {
                 type="button"
                 onClick={() => setSelectedPeriod(opt.value)}
                 data-active={selectedPeriod === opt.value}
-                className="v22-pill-btn text-xs py-1.5 px-3"
+                className="hw-pill-btn text-xs py-1.5 px-3"
               >
                 <Calendar className="w-3.5 h-3.5" />
                 <span>{opt.label}</span>
@@ -350,7 +350,7 @@ export default function HospitalReportsPage() {
           <div>
             <div className="flex items-start justify-between gap-3 mb-2">
               <div>
-                <span className="v22-coral-chip mb-2">
+                <span className="hw-coral-chip mb-2">
                   <Sparkles className="w-3 h-3" />
                   التحليل البصري للمؤشرات
                 </span>
@@ -401,7 +401,7 @@ export default function HospitalReportsPage() {
           </div>
 
           <div className="space-y-3">
-            <div className="v22-glass-subtle p-4 rounded-2xl flex items-center justify-between">
+            <div className="hw-glass-subtle p-4 rounded-2xl flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-rose-500/12 text-rose-700 dark:text-rose-300 flex items-center justify-center">
                   <Bed className="w-5 h-5" />
@@ -423,7 +423,7 @@ export default function HospitalReportsPage() {
               </div>
             </div>
 
-            <div className="v22-glass-subtle p-4 rounded-2xl flex items-center justify-between">
+            <div className="hw-glass-subtle p-4 rounded-2xl flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-purple-500/12 text-purple-700 dark:text-purple-300 flex items-center justify-center">
                   <History className="w-5 h-5" />
@@ -446,7 +446,7 @@ export default function HospitalReportsPage() {
               </div>
             </div>
 
-            <div className="v22-glass-subtle p-4 rounded-2xl flex items-center justify-between">
+            <div className="hw-glass-subtle p-4 rounded-2xl flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 flex items-center justify-center">
                   <ShieldCheck className="w-5 h-5" />

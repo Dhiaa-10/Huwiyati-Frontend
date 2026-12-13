@@ -56,9 +56,9 @@ export interface UnifiedPortalLayoutProps {
 }
 
 const ADMIN_ONLY_SEGMENTS = ["/employees", "/reports"];
-const SIDEBAR_COLLAPSED_KEY = "hwyati_v22_sidebar_collapsed";
-const INTRO_SPLASH_SESSION_KEY = "hwyati_v22_intro_seen";
-const EASE_V22 = [0.22, 1, 0.36, 1] as const;
+const SIDEBAR_COLLAPSED_KEY = "hwyati_sidebar_collapsed";
+const INTRO_SPLASH_SESSION_KEY = "hwyati_intro_seen";
+const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
 function isAdminOnlyRoute(pathname: string, portalType: PortalType): boolean {
   if (portalType === "admin") return false;
@@ -100,9 +100,9 @@ export function UnifiedPortalLayout({
     extendSession,
     updateSession,
   } = useAuth();
-  const { language, openSettings } = useSettings();
+  const { openSettings } = useSettings();
   const { confirm } = useNotification();
-  const isRtl = language === "ar";
+  const isRtl = true;
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -300,31 +300,31 @@ export function UnifiedPortalLayout({
     if (user.role === "SUPER_ADMIN") {
       return [
         {
-          label: "لوحة القيادة المركزية",
+          label: "لوحة التحكم",
           href: "/admin",
           icon: LayoutDashboard,
           active: pathname === "/admin",
         },
         {
-          label: "إدارة الهيئات والفروع",
+          label: "الهيئات والفروع",
           href: "/admin/agencies",
           icon: Building2,
           active: pathname.startsWith("/admin/agencies"),
         },
         {
-          label: "تكليف وإدارة مدراء الفروع",
+          label: "مدراء الفروع",
           href: "/admin/admins",
           icon: UserCheck,
           active: pathname.startsWith("/admin/admins"),
         },
         {
-          label: "السجل المركزي للمواطنين",
+          label: "المواطنون",
           href: "/admin/citizens",
           icon: BookOpenCheck,
           active: pathname.startsWith("/admin/citizens"),
         },
         {
-          label: "حسابات المستخدمين الرقمية",
+          label: "المستخدمون",
           href: "/admin/users",
           icon: Users,
           active: pathname.startsWith("/admin/users"),
@@ -337,37 +337,37 @@ export function UnifiedPortalLayout({
       if (portalType === "passports") {
         return [
           {
-            label: "لوحة تحكم ومؤشرات الفرع",
+            label: "لوحة التحكم",
             href: "/passports",
             icon: LayoutDashboard,
             active: pathname === "/passports",
           },
           {
-            label: "معالجة طلبات الجوازات",
+            label: "طلبات الجوازات",
             href: "/passports/requests",
             icon: FileCheck2,
             active: pathname.startsWith("/passports/requests"),
           },
           {
-            label: "سجل الجوازات الإلكترونية والإصدار",
+            label: "الجوازات المصدرة",
             href: "/passports/issued",
             icon: BookOpenCheck,
             active: pathname.startsWith("/passports/issued"),
           },
           {
-            label: "الرقابة بالمنافذ وسجلات السفر",
+            label: "سجلات السفر",
             href: "/passports/travel-records",
             icon: Plane,
             active: pathname.startsWith("/passports/travel-records"),
           },
           {
-            label: "تقارير وإحصائيات السفر",
+            label: "التقارير",
             href: "/passports/reports",
             icon: BarChart3,
             active: pathname === "/passports/reports",
           },
           {
-            label: "إدارة ضباط وموظفي الفرع",
+            label: "الموظفون",
             href: "/passports/employees",
             icon: Users,
             active: pathname === "/passports/employees",
@@ -378,37 +378,37 @@ export function UnifiedPortalLayout({
       if (portalType === "traffic") {
         return [
           {
-            label: "لوحة تحكم ومؤشرات المرور",
+            label: "لوحة التحكم",
             href: "/traffic",
             icon: LayoutDashboard,
             active: pathname === "/traffic",
           },
           {
-            label: "إدارة ضباط ودوريات المرور",
+            label: "الموظفون",
             href: "/traffic/employees",
             icon: Users,
             active: pathname === "/traffic/employees",
           },
           {
-            label: "تقارير الحوادث والمخالفات",
+            label: "التقارير",
             href: "/traffic/reports",
             icon: BarChart3,
             active: pathname === "/traffic/reports",
           },
           {
-            label: "إدارة المركبات والمخالفات",
+            label: "المخالفات",
             href: "/traffic/violations",
             icon: Car,
             active: pathname === "/traffic/violations",
           },
           {
-            label: "رخص القيادة الذكية",
+            label: "رخص القيادة",
             href: "/traffic/licenses",
             icon: FileCheck2,
             active: pathname === "/traffic/licenses",
           },
           {
-            label: "سجل المركبات والملكيات",
+            label: "المركبات",
             href: "/traffic/vehicles",
             icon: BookOpenCheck,
             active: pathname === "/traffic/vehicles",
@@ -419,37 +419,37 @@ export function UnifiedPortalLayout({
       if (portalType === "hospitals") {
         return [
           {
-            label: "لوحة تحكم ومؤشرات المستشفى",
+            label: "لوحة التحكم",
             href: "/hospitals",
             icon: LayoutDashboard,
             active: pathname === "/hospitals",
           },
           {
-            label: "إدارة الأطباء والكادر الطبي",
+            label: "الكادر الطبي",
             href: "/hospitals/employees",
             icon: Users,
             active: pathname === "/hospitals/employees",
           },
           {
-            label: "تقارير وإحصائيات المستشفى",
+            label: "التقارير",
             href: "/hospitals/reports",
             icon: BarChart3,
             active: pathname === "/hospitals/reports",
           },
           {
-            label: "السجل الطبي الموحد (EHR)",
+            label: "السجل الطبي",
             href: "/hospitals/records",
             icon: FileCheck2,
             active: pathname === "/hospitals/records",
           },
           {
-            label: "تسجيل الوقائع الحيوية",
+            label: "الوقائع الحيوية",
             href: "/hospitals/vital-events",
             icon: ScrollText,
             active: pathname === "/hospitals/vital-events",
           },
           {
-            label: "طوارئ وفرز سريع",
+            label: "الطوارئ",
             href: "/hospitals/emergency",
             icon: ShieldAlert,
             active: pathname === "/hospitals/emergency",
@@ -460,49 +460,49 @@ export function UnifiedPortalLayout({
       // Civil Registry Admin
       return [
         {
-          label: "لوحة تحكم ومؤشرات الفرع",
+          label: "لوحة التحكم",
           href: "/civil-registry",
           icon: LayoutDashboard,
           active: pathname === "/civil-registry",
         },
         {
-          label: "معالجة الطلبات والمعاملات",
+          label: "طلبات الخدمة",
           href: "/civil-registry/requests",
           icon: FileCheck2,
           active: pathname.startsWith("/civil-registry/requests"),
         },
         {
-          label: "التفعيل البيومتري والحضوري",
+          label: "التفعيلات",
           href: "/civil-registry/activations",
           icon: UserCheck,
           active: pathname.startsWith("/civil-registry/activations"),
         },
         {
-          label: "إدارة البطاقات الشخصية",
+          label: "البطاقات",
           href: "/civil-registry/id-cards",
           icon: CreditCard,
           active: pathname.startsWith("/civil-registry/id-cards"),
         },
         {
-          label: "القيود والبطاقات العائلية",
+          label: "القيود العائلية",
           href: "/civil-registry/families",
           icon: Users,
           active: pathname.startsWith("/civil-registry/families"),
         },
         {
-          label: "توثيق الوقائع الحيوية",
+          label: "الوقائع الحيوية",
           href: "/civil-registry/vital-events",
           icon: ScrollText,
           active: pathname.startsWith("/civil-registry/vital-events"),
         },
         {
-          label: "التقارير والإحصائيات الرسمية",
+          label: "التقارير",
           href: "/civil-registry/reports",
           icon: BarChart3,
           active: pathname === "/civil-registry/reports",
         },
         {
-          label: "إدارة موظفي الفرع والصلاحيات",
+          label: "الموظفون",
           href: "/civil-registry/employees",
           icon: Users,
           active: pathname === "/civil-registry/employees",
@@ -514,25 +514,25 @@ export function UnifiedPortalLayout({
     if (portalType === "passports") {
       return [
         {
-          label: "لوحة تحكم الجوازات",
+          label: "لوحة التحكم",
           href: "/passports",
           icon: LayoutDashboard,
           active: pathname === "/passports",
         },
         {
-          label: "معالجة طلبات الجوازات",
+          label: "طلبات الجوازات",
           href: "/passports/requests",
           icon: FileCheck2,
           active: pathname.startsWith("/passports/requests"),
         },
         {
-          label: "سجل الجوازات الإلكترونية المعتمدة",
+          label: "الجوازات المصدرة",
           href: "/passports/issued",
           icon: BookOpenCheck,
           active: pathname.startsWith("/passports/issued"),
         },
         {
-          label: "الرقابة بالمنافذ وسجلات السفر",
+          label: "سجلات السفر",
           href: "/passports/travel-records",
           icon: Plane,
           active: pathname.startsWith("/passports/travel-records"),
@@ -543,25 +543,25 @@ export function UnifiedPortalLayout({
     if (portalType === "traffic") {
       return [
         {
-          label: "لوحة تحكم ومؤشرات المرور",
+          label: "لوحة التحكم",
           href: "/traffic",
           icon: LayoutDashboard,
           active: pathname === "/traffic",
         },
         {
-          label: "المركبات وقيد المخالفات",
+          label: "المخالفات",
           href: "/traffic/violations",
           icon: Car,
           active: pathname === "/traffic/violations",
         },
         {
-          label: "رخص القيادة الذكية",
+          label: "رخص القيادة",
           href: "/traffic/licenses",
           icon: FileCheck2,
           active: pathname === "/traffic/licenses",
         },
         {
-          label: "سجل المركبات والملكيات",
+          label: "المركبات",
           href: "/traffic/vehicles",
           icon: BookOpenCheck,
           active: pathname.startsWith("/traffic/vehicles"),
@@ -572,25 +572,25 @@ export function UnifiedPortalLayout({
     if (portalType === "hospitals") {
       return [
         {
-          label: "لوحة تحكم ومؤشرات المستشفى",
+          label: "لوحة التحكم",
           href: "/hospitals",
           icon: LayoutDashboard,
           active: pathname === "/hospitals",
         },
         {
-          label: "السجل الطبي الموحد (EHR)",
+          label: "السجل الطبي",
           href: "/hospitals/records",
           icon: FileCheck2,
           active: pathname.startsWith("/hospitals/records"),
         },
         {
-          label: "طوارئ وفرز سريع",
+          label: "الطوارئ",
           href: "/hospitals/emergency",
           icon: ShieldAlert,
           active: pathname === "/hospitals/emergency",
         },
         {
-          label: "تسجيل الوقائع الحيوية",
+          label: "الوقائع الحيوية",
           href: "/hospitals/vital-events",
           icon: ScrollText,
           active: pathname === "/hospitals/vital-events",
@@ -601,37 +601,37 @@ export function UnifiedPortalLayout({
     // Civil Registry Officer
     return [
       {
-        label: "لوحة تحكم السجل المدني",
+        label: "لوحة التحكم",
         href: "/civil-registry",
         icon: LayoutDashboard,
         active: pathname === "/civil-registry",
       },
       {
-        label: "التفعيل البيومتري والحضوري",
+        label: "التفعيلات",
         href: "/civil-registry/activations",
         icon: UserCheck,
         active: pathname.startsWith("/civil-registry/activations"),
       },
       {
-        label: "معالجة الطلبات والمعاملات",
+        label: "طلبات الخدمة",
         href: "/civil-registry/requests",
         icon: FileCheck2,
         active: pathname.startsWith("/civil-registry/requests"),
       },
       {
-        label: "إدارة البطاقات الشخصية",
+        label: "البطاقات",
         href: "/civil-registry/id-cards",
         icon: CreditCard,
         active: pathname.startsWith("/civil-registry/id-cards"),
       },
       {
-        label: "القيود والبطاقات العائلية",
+        label: "القيود العائلية",
         href: "/civil-registry/families",
         icon: Users,
         active: pathname.startsWith("/civil-registry/families"),
       },
       {
-        label: "توثيق الوقائع الحيوية",
+        label: "الوقائع الحيوية",
         href: "/civil-registry/vital-events",
         icon: ScrollText,
         active: pathname.startsWith("/civil-registry/vital-events"),
@@ -674,14 +674,14 @@ export function UnifiedPortalLayout({
     : "md:pl-[308px]";
 
   return (
-    <div className="v22-canvas min-h-screen flex flex-col antialiased font-sans overflow-x-hidden">
+    <div className="hw-canvas min-h-screen flex flex-col antialiased font-sans overflow-x-hidden">
       {/* Quick 650ms first-visit-per-session welcome splash */}
       <AnimatePresence>
         {showWelcomeSplash && (
           <motion.div
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: prefersReduced ? 0.1 : 0.25, ease: EASE_V22 }}
+            transition={{ duration: prefersReduced ? 0.1 : 0.25, ease: EASE_SMOOTH }}
             className="fixed inset-0 z-[200]"
           >
             <IntroSplash
@@ -705,7 +705,7 @@ export function UnifiedPortalLayout({
             <Menu className="w-5 h-5" />
           </button>
           <div className="flex items-center gap-2.5 min-w-0">
-            <HwyatiLogo size={30} showText={false} />
+            <HwyatiLogo size={38} showText={false} iconClassName="text-[#BFE5DF]" />
             <div className="min-w-0">
               <span className="font-bold text-sm text-white block truncate">{portalTitle}</span>
               <span className="text-[10px] text-[#BFE5DF]/80 block truncate">{user.fullName}</span>
@@ -751,7 +751,7 @@ export function UnifiedPortalLayout({
 
       {/* Floating Collapsible Dark-Teal Sidebar (Desktop Floating Rail/Card + Mobile Drawer) */}
       <aside
-        className={`v22-sidebar fixed z-[60] text-white flex flex-col transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]
+        className={`hw-sidebar fixed z-[60] text-white flex flex-col transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]
           top-0 bottom-0 w-72 ${isRtl ? "right-0" : "left-0"}
           md:top-4 md:bottom-4 md:rounded-3xl ${isRtl ? "md:right-4" : "md:left-4"}
           ${sidebarCollapsed ? "md:w-[82px]" : "md:w-[272px]"}
@@ -776,8 +776,8 @@ export function UnifiedPortalLayout({
           }`}
         >
           <div className={`flex items-center gap-3 min-w-0 ${sidebarCollapsed ? "md:justify-center" : ""}`}>
-            <div className="w-11 h-11 rounded-2xl bg-[#0C4A4E]/90 flex items-center justify-center border border-[#BFE5DF]/30 shadow-inner p-1.5 shrink-0">
-              <HwyatiLogo size={32} showText={false} />
+            <div className="flex items-center justify-center shrink-0">
+              <HwyatiLogo size={40} showText={false} iconClassName="text-[#BFE5DF]" />
             </div>
             <div className={`min-w-0 ${sidebarCollapsed ? "md:hidden" : ""}`}>
               <h1 className="text-sm font-extrabold text-white tracking-tight truncate">
@@ -818,7 +818,7 @@ export function UnifiedPortalLayout({
         {/* Navigation Items */}
         <nav
           className={`flex-1 py-4 flex flex-col gap-1.5 px-3 ${
-            sidebarCollapsed ? "md:overflow-visible overflow-y-auto" : "overflow-y-auto v22-no-scrollbar"
+            sidebarCollapsed ? "md:overflow-visible overflow-y-auto" : "overflow-y-auto hw-no-scrollbar"
           }`}
         >
           {!sidebarCollapsed && (
@@ -886,7 +886,7 @@ export function UnifiedPortalLayout({
                       initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: isRtl ? 8 : -8, scale: 0.96 }}
                       animate={{ opacity: 1, x: 0, scale: 1 }}
                       exit={prefersReduced ? { opacity: 0 } : { opacity: 0, x: isRtl ? 6 : -6, scale: 0.96 }}
-                      transition={{ duration: 0.16, ease: EASE_V22 }}
+                      transition={{ duration: 0.16, ease: EASE_SMOOTH }}
                       className={`hidden md:flex items-center gap-2 pointer-events-none absolute top-1/2 -translate-y-1/2 z-[80] whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold shadow-2xl border border-[#BFE5DF]/25 bg-[#052F31]/95 text-white backdrop-blur-xl ${
                         isRtl ? "right-[calc(100%+14px)]" : "left-[calc(100%+14px)]"
                       }`}
@@ -913,9 +913,6 @@ export function UnifiedPortalLayout({
                 نظام هويتي متصل
               </span>
             </span>
-            {!sidebarCollapsed && (
-              <span className="text-[10px] font-mono text-[#BFE5DF]/60">V22</span>
-            )}
           </div>
         </div>
       </aside>
@@ -926,7 +923,7 @@ export function UnifiedPortalLayout({
       >
         {/* Top Floating Glassmorphic Header & User Profile Strip */}
         <div className="sticky top-16 md:top-0 z-30 px-4 md:px-8 pt-3 md:pt-4">
-          <header className="v22-glass-card rounded-2xl px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+          <header className="hw-glass-card rounded-2xl px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
             {/* Portal Context Identity (Left / Start) */}
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#E6F1EE] to-[#BFE5DF]/65 dark:from-[#0C4A4E] dark:to-[#07383B] text-[#0C4A4E] dark:text-[#BFE5DF] border border-[#BFE5DF]/60 dark:border-[#BFE5DF]/20 flex items-center justify-center shrink-0 shadow-xs">
@@ -971,7 +968,7 @@ export function UnifiedPortalLayout({
                           ? "bg-[#052F31] text-[#BFE5DF] border border-[#BFE5DF]/25"
                           : user.role === "ADMIN"
                           ? "bg-[#E6F1EE] text-[#0C4A4E] border border-[#BFE5DF] dark:bg-[#0C4A4E] dark:text-[#BFE5DF] dark:border-[#BFE5DF]/25"
-                          : "bg-[#FFF1E7] text-[#EA580C] border border-[#F97316]/25 dark:bg-[#F97316]/15 dark:text-[#FDBA74]"
+                          : "bg-[#FBFBF8] text-[#147A77] border border-[#147A77]/25 dark:bg-[#147A77]/20 dark:text-[#BFE5DF] dark:border-[#BFE5DF]/20"
                       }`}
                     >
                       {roleLabel}
@@ -989,7 +986,7 @@ export function UnifiedPortalLayout({
                 onClick={openSettings}
                 title="الإعدادات والتفضيلات"
                 aria-label="الإعدادات والتفضيلات"
-                className="v22-pill-btn !px-3 !py-2 text-xs"
+                className="hw-pill-btn !px-3 !py-2 text-xs"
               >
                 <Settings className="w-4 h-4 text-[#0C4A4E] dark:text-[#BFE5DF]" />
                 <span className="hidden xl:inline">الإعدادات</span>
@@ -1015,10 +1012,10 @@ export function UnifiedPortalLayout({
           <div className="px-4 md:px-8 pt-3">
             <div
               role="alert"
-              className="rounded-2xl bg-amber-50/95 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-700/50 backdrop-blur-md px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-900 dark:text-amber-100 shadow-sm"
+              className="rounded-2xl bg-[#FBFBF8]/95 dark:bg-[#052F31]/95 border border-[#C29B48]/40 backdrop-blur-md px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-[#163D42] dark:text-[#F1F6F4] shadow-sm"
             >
               <div className="flex items-center gap-2 font-semibold">
-                <Clock className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+                <Clock className="w-4 h-4 text-[#C29B48] shrink-0" />
                 <span>
                   تنبيه أمني: سيتم تسجيل خروجك تلقائياً خلال دقيقتين بسبب عدم النشاط.
                 </span>
@@ -1026,7 +1023,7 @@ export function UnifiedPortalLayout({
               <button
                 type="button"
                 onClick={extendSession}
-                className="px-3.5 py-1.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white font-bold transition-colors cursor-pointer"
+                className="px-3.5 py-1.5 rounded-full bg-[#0C4A4E] hover:bg-[#147A77] text-white font-bold transition-colors cursor-pointer"
               >
                 الاستمرار في الجلسة
               </button>

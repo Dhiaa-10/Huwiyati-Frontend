@@ -186,7 +186,7 @@ function CivilRegistryDashboardContent() {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#BFE5DF]/25 text-[#BFE5DF] text-xs font-bold backdrop-blur-xs">
-              <span className="w-2 h-2 rounded-full bg-[#FF6B35] animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#147A77] animate-pulse" />
               <span>
                 مصلحة الأحوال المدنية والسجل المدني • {user?.branchName || "الفرع المركزي"}
               </span>
@@ -245,7 +245,7 @@ function CivilRegistryDashboardContent() {
           <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3 shrink-0">
             <Link
               href="/civil-registry/requests"
-              className="v22-coral-btn !px-6 !py-3 text-xs sm:text-sm"
+              className="hw-coral-btn !px-6 !py-3 text-xs sm:text-sm"
             >
               <FileCheck2 className="w-4 h-4" />
               <span>
@@ -350,7 +350,7 @@ function CivilRegistryDashboardContent() {
               <div className="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200/70 dark:border-rose-700/30 flex items-center justify-center text-rose-700 dark:text-rose-300">
                 <HeartCrack className="w-6 h-6" />
               </div>
-              <span className="v22-coral-chip">مثبت</span>
+              <span className="hw-coral-chip">مثبت</span>
             </div>
             <p className="text-xs text-[#456A6D] dark:text-[#BFE5DF]/80 mb-1 font-semibold">
               شهادات الوفاة المسجلة
@@ -370,7 +370,7 @@ function CivilRegistryDashboardContent() {
         <BentoCard className="lg:col-span-7 p-6 rounded-3xl flex flex-col justify-between gap-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-2xl bg-[#FFF1E7] dark:bg-[#F97316]/15 border border-[#F97316]/25 flex items-center justify-center text-[#EA580C] dark:text-[#FDBA74]">
+              <div className="w-10 h-10 rounded-2xl bg-[#F1F6F4] dark:bg-[#147A77]/15 border border-[#0C4A4E]/15 flex items-center justify-center text-[#0C4A4E] dark:text-[#BFE5DF]">
                 <BarChart3 className="w-5 h-5" />
               </div>
               <div>
@@ -385,7 +385,7 @@ function CivilRegistryDashboardContent() {
 
             <Link
               href="/civil-registry/reports"
-              className="v22-pill-btn !px-3.5 !py-1.5 text-xs"
+              className="hw-pill-btn !px-3.5 !py-1.5 text-xs"
             >
               <span>التقارير التفصيلية</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -427,7 +427,7 @@ function CivilRegistryDashboardContent() {
                 <span>جاري تحميل الطلبات...</span>
               </div>
             ) : recentRequests.length === 0 ? (
-              <div className="v22-glass-subtle p-6 text-center text-xs text-[#6D898A] dark:text-[#BFE5DF]/70">
+              <div className="hw-glass-subtle p-6 text-center text-xs text-[#6D898A] dark:text-[#BFE5DF]/70">
                 <Sparkles className="w-7 h-7 mx-auto mb-2 opacity-60 text-[#147A77]" />
                 لا توجد طلبات خدمة واردة حالياً.
               </div>
@@ -438,7 +438,7 @@ function CivilRegistryDashboardContent() {
                   <Link
                     key={req.id}
                     href="/civil-registry/requests"
-                    className="v22-glass-subtle v22-interactive p-3 flex items-center justify-between gap-3 block"
+                    className="hw-glass-subtle hw-interactive p-3 flex items-center justify-between gap-3 block"
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
@@ -546,7 +546,7 @@ function CivilRegistryDashboardContent() {
 
           <Link
             href="/civil-registry/id-cards"
-            className="v22-pill-btn !px-4 !py-2 text-xs"
+            className="hw-pill-btn !px-4 !py-2 text-xs"
           >
             <span>عرض كافة البطاقات</span>
             <ArrowUpRight className="w-4 h-4" />
@@ -565,7 +565,7 @@ function CivilRegistryDashboardContent() {
               : "لا توجد بطاقات مسجلة حالياً."}
           </div>
         ) : (
-          <div className="v22-table-wrap">
+          <div className="hw-table-wrap">
             <table className="w-full text-right">
               <thead>
                 <tr>
@@ -609,7 +609,7 @@ function CivilRegistryDashboardContent() {
                     <td className="py-3.5 px-4 text-center">
                       <Link
                         href="/civil-registry/id-cards"
-                        className="v22-pill-btn !px-3 !py-1.5 text-[11px]"
+                        className="hw-pill-btn !px-3 !py-1.5 text-[11px]"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>معاينة</span>

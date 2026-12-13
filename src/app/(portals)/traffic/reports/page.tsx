@@ -113,7 +113,7 @@ export default function TrafficReportsPage() {
           <div className="space-y-2.5 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 border border-[#BFE5DF]/25 text-[#BFE5DF] backdrop-blur-md">
-                <BarChart3 className="w-3.5 h-3.5 text-[#FF6B35]" />
+                <BarChart3 className="w-3.5 h-3.5 text-[#147A77] dark:text-[#BFE5DF]" />
                 <span>التقارير الإحصائية والتشغيلية المعتمدة</span>
               </span>
               <span className="text-xs text-white/75">| {branchName}</span>
@@ -136,7 +136,7 @@ export default function TrafficReportsPage() {
             >
               <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
             </button>
-            <Link href="/traffic/employees" className="v22-coral-btn">
+            <Link href="/traffic/employees" className="hw-coral-btn">
               <Users className="w-4 h-4" />
               <span>كادر الفرع</span>
             </Link>
@@ -210,14 +210,14 @@ export default function TrafficReportsPage() {
               <span className="text-xs font-bold text-[#456A6D] dark:text-[#BFE5DF]/80">
                 حسابات موقوفة / مجازة
               </span>
-              <div className="p-2 rounded-xl bg-[#F97316]/12 text-[#EA580C] dark:text-[#FDBA74]">
+              <div className="p-2 rounded-xl bg-[#147A77]/12 text-[#0C4A4E] dark:text-[#BFE5DF]">
                 <Clock className="w-4 h-4" />
               </div>
             </div>
-            <div className="text-3xl font-extrabold text-[#EA580C] dark:text-[#FDBA74] font-headline-lg">
+            <div className="text-3xl font-extrabold text-[#0C4A4E] dark:text-[#BFE5DF] font-headline-lg">
               {loading ? "..." : <AnimatedCounter value={inactiveOfficers.length} />}
             </div>
-            <div className="text-xs text-[#B76648] dark:text-[#FDBA74]/80 mt-1">
+            <div className="text-xs text-[#456A6D] dark:text-[#BFE5DF]/80 mt-1">
               موقوفة مؤقتاً عن الرصد
             </div>
           </BentoCard>
@@ -249,7 +249,7 @@ export default function TrafficReportsPage() {
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="v22-coral-chip">التحليل البصري للكادر</span>
+                <span className="hw-coral-chip">التحليل البصري للكادر</span>
                 <span className="text-[11px] text-[#6D898A] dark:text-[#93B4B1]">
                   محدث لحظياً
                 </span>
@@ -283,7 +283,7 @@ export default function TrafficReportsPage() {
 
           <div className="space-y-4">
             {/* Metric 1 */}
-            <div className="v22-glass-subtle p-4 rounded-2xl space-y-2">
+            <div className="hw-glass-subtle p-4 rounded-2xl space-y-2">
               <div className="flex items-center justify-between text-xs font-bold">
                 <span className="text-[#163D42] dark:text-[#F1F6F4] flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#147A77] dark:text-[#BFE5DF]" />
@@ -302,26 +302,26 @@ export default function TrafficReportsPage() {
             </div>
 
             {/* Metric 2 */}
-            <div className="v22-glass-subtle p-4 rounded-2xl space-y-2">
+            <div className="hw-glass-subtle p-4 rounded-2xl space-y-2">
               <div className="flex items-center justify-between text-xs font-bold">
                 <span className="text-[#163D42] dark:text-[#F1F6F4] flex items-center gap-1.5">
-                  <Phone className="w-3.5 h-3.5 text-[#F97316]" />
+                  <Phone className="w-3.5 h-3.5 text-[#147A77] dark:text-[#BFE5DF]" />
                   توثيق أرقام الهاتف المباشرة
                 </span>
-                <span className="font-mono text-[#EA580C] dark:text-[#FDBA74]">
+                <span className="font-mono text-[#0C4A4E] dark:text-[#BFE5DF]">
                   {loading ? "..." : `${phoneRate}%`}
                 </span>
               </div>
               <div className="h-2 rounded-full bg-[#E7EEEB] dark:bg-[#031F21] overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#EA580C] to-[#FF6B35] transition-all duration-500"
+                  className="h-full rounded-full bg-gradient-to-r from-[#0C4A4E] to-[#147A77] transition-all duration-500"
                   style={{ width: `${loading ? 0 : phoneRate}%` }}
                 />
               </div>
             </div>
 
             {/* Metric 3 */}
-            <div className="v22-glass-subtle p-4 rounded-2xl space-y-2">
+            <div className="hw-glass-subtle p-4 rounded-2xl space-y-2">
               <div className="flex items-center justify-between text-xs font-bold">
                 <span className="text-[#163D42] dark:text-[#F1F6F4] flex items-center gap-1.5">
                   <Mail className="w-3.5 h-3.5 text-[#147A77] dark:text-[#BFE5DF]" />

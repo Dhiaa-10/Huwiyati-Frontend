@@ -12,7 +12,7 @@ export interface IntroSplashProps {
   className?: string;
 }
 
-const EASE_V22 = [0.22, 1, 0.36, 1] as const;
+const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
 /**
  * Deep dark petrol radial-glow splash screen (`#052F31` -> `#0C4A4E`) with
@@ -55,7 +55,7 @@ export function IntroSplash({
       <motion.div
         initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.35, ease: EASE_V22 }}
+        transition={{ duration: 0.35, ease: EASE_SMOOTH }}
         className="relative z-10 flex flex-col items-center text-center max-w-md"
       >
         {/* Glowing Logo Emblem */}
@@ -85,7 +85,7 @@ export function IntroSplash({
                   ? { duration: 0.2 }
                   : { duration: 1.25, repeat: Infinity, ease: "easeInOut" }
               }
-              className="h-full w-1/2 rounded-full bg-gradient-to-r from-[#147A77] via-[#BFE5DF] to-[#F97316]"
+              className="h-full w-1/2 rounded-full bg-gradient-to-r from-[#0C4A4E] via-[#147A77] to-[#BFE5DF]"
             />
           </div>
           <span className="text-xs font-semibold text-[#BFE5DF]">{message}</span>

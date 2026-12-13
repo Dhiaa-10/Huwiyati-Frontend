@@ -51,7 +51,7 @@ const EMPTY_ASSIGN_FORM: AssignAdminDto = {
   branchId: "",
 };
 
-const EASE_V22 = [0.22, 1, 0.36, 1] as const;
+const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
 export default function OrganizationAdminsPage() {
   const router = useRouter();
@@ -468,14 +468,14 @@ export default function OrganizationAdminsPage() {
             onClick={loadData}
             disabled={loading}
             title="تحديث البيانات"
-            className="v22-pill-btn p-2.5 w-10 h-10 justify-center disabled:opacity-60"
+            className="hw-pill-btn p-2.5 w-10 h-10 justify-center disabled:opacity-60"
           >
             <RefreshCw className={`w-4 h-4 text-[#0C4A4E] dark:text-[#BFE5DF] ${loading ? "animate-spin" : ""}`} />
           </button>
           <button
             type="button"
             onClick={openSuperAdminTransferModal}
-            className="v22-pill-btn border-amber-400/50 dark:border-amber-500/35 bg-amber-500/10 text-amber-800 dark:text-amber-200 hover:bg-amber-500/20"
+            className="hw-pill-btn border-amber-400/50 dark:border-amber-500/35 bg-amber-500/10 text-amber-800 dark:text-amber-200 hover:bg-amber-500/20"
           >
             <ShieldAlert className="w-4 h-4 text-amber-600 dark:text-amber-300" />
             <span>نقل صلاحية السوبر أدمن</span>
@@ -483,7 +483,7 @@ export default function OrganizationAdminsPage() {
           <button
             type="button"
             onClick={openAssignModal}
-            className="v22-coral-btn"
+            className="hw-coral-btn"
           >
             <Plus className="w-4 h-4" />
             <span>تكليف مدير فرع جديد</span>
@@ -498,7 +498,7 @@ export default function OrganizationAdminsPage() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2, ease: EASE_V22 }}
+            transition={{ duration: 0.2, ease: EASE_SMOOTH }}
             className={`p-4 rounded-2xl flex items-center justify-between text-xs font-semibold backdrop-blur-md border ${
               notification.type === "success"
                 ? "bg-emerald-500/10 text-emerald-800 dark:text-emerald-200 border-emerald-500/25"
@@ -596,7 +596,7 @@ export default function OrganizationAdminsPage() {
                 متاحين للترقية والتكليف
               </div>
             </div>
-            <div className="w-11 h-11 rounded-2xl bg-[#FFF1E7] dark:bg-[#F97316]/15 text-[#EA580C] dark:text-[#FDBA74] flex items-center justify-center">
+            <div className="w-11 h-11 rounded-2xl bg-[#F1F6F4] dark:bg-[#147A77]/15 text-[#0C4A4E] dark:text-[#BFE5DF] flex items-center justify-center">
               <CreditCard className="w-6 h-6" />
             </div>
           </BentoCard>
@@ -612,7 +612,7 @@ export default function OrganizationAdminsPage() {
             placeholder="بحث بالاسم، الرقم الوطني، أو الفرع..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full v22-glass-subtle pr-10 pl-4 py-2.5 text-xs rounded-xl text-[#163D42] dark:text-[#F1F6F4] focus:outline-hidden focus:border-[#147A77] transition-all"
+            className="w-full hw-glass-subtle pr-10 pl-4 py-2.5 text-xs rounded-xl text-[#163D42] dark:text-[#F1F6F4] focus:outline-hidden focus:border-[#147A77] transition-all"
           />
         </div>
 
@@ -623,7 +623,7 @@ export default function OrganizationAdminsPage() {
             <select
               value={selectedOrgFilter}
               onChange={(e) => setSelectedOrgFilter(e.target.value)}
-              className="v22-glass-subtle text-xs py-2 px-3 rounded-xl focus:outline-hidden text-[#163D42] dark:text-[#F1F6F4]"
+              className="hw-glass-subtle text-xs py-2 px-3 rounded-xl focus:outline-hidden text-[#163D42] dark:text-[#F1F6F4]"
             >
               <option value="all">كافة الهيئات السيادية</option>
               {organizations.map((org) => (
@@ -646,7 +646,7 @@ export default function OrganizationAdminsPage() {
                 type="button"
                 onClick={() => setSelectedStatusFilter(statusOpt.value)}
                 data-active={selectedStatusFilter === statusOpt.value}
-                className="v22-pill-btn text-xs py-1.5 px-3"
+                className="hw-pill-btn text-xs py-1.5 px-3"
               >
                 {statusOpt.label}
               </button>
@@ -656,7 +656,7 @@ export default function OrganizationAdminsPage() {
       </BentoCard>
 
       {/* Admins Table */}
-      <div className="v22-table-wrap rounded-3xl">
+      <div className="hw-table-wrap rounded-3xl">
         {loading ? (
           <div className="flex flex-col items-center justify-center py-20 text-[#6D898A] dark:text-[#93B4B1]">
             <Loader2 className="w-8 h-8 animate-spin text-[#147A77] mb-3" />
@@ -771,7 +771,7 @@ export default function OrganizationAdminsPage() {
                             <button
                               type="button"
                               onClick={() => openTransferModal(admin)}
-                              className="v22-pill-btn px-2.5 py-1.5 text-[11px]"
+                              className="hw-pill-btn px-2.5 py-1.5 text-[11px]"
                               title="نقل المدير لفرع آخر"
                             >
                               <Edit3 className="w-3 h-3 text-[#0C4A4E] dark:text-[#BFE5DF]" />
@@ -805,7 +805,7 @@ export default function OrganizationAdminsPage() {
                             <button
                               type="button"
                               onClick={() => openTransferModal(admin)}
-                              className="v22-pill-btn px-2.5 py-1.5 text-[11px]"
+                              className="hw-pill-btn px-2.5 py-1.5 text-[11px]"
                               title="إعادة تعيين ونقل لفرع آخر"
                             >
                               <Edit3 className="w-3 h-3 text-[#0C4A4E] dark:text-[#BFE5DF]" />
@@ -837,8 +837,8 @@ export default function OrganizationAdminsPage() {
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
-              transition={{ duration: 0.22, ease: EASE_V22 }}
-              className="v22-glass-card bg-white/95 dark:bg-[#052F31]/95 w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl"
+              transition={{ duration: 0.22, ease: EASE_SMOOTH }}
+              className="hw-glass-card bg-white/95 dark:bg-[#052F31]/95 w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl"
             >
               <div className="p-5 border-b border-[#E7EEEB]/70 dark:border-[#BFE5DF]/15 flex items-center justify-between bg-[#F1F6F4]/60 dark:bg-[#07383B]/60">
                 <div className="flex items-center gap-2.5">
@@ -1021,14 +1021,14 @@ export default function OrganizationAdminsPage() {
                   <button
                     type="button"
                     onClick={closeAssignModal}
-                    className="v22-pill-btn px-4 py-2 text-xs"
+                    className="hw-pill-btn px-4 py-2 text-xs"
                   >
                     إلغاء
                   </button>
                   <button
                     type="submit"
                     disabled={submitting || !assignForm.branchId || !assignForm.nationalNumber}
-                    className="v22-coral-btn text-xs"
+                    className="hw-coral-btn text-xs"
                   >
                     {submitting ? (
                       <>
@@ -1060,8 +1060,8 @@ export default function OrganizationAdminsPage() {
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
-              transition={{ duration: 0.22, ease: EASE_V22 }}
-              className="v22-glass-card bg-white/95 dark:bg-[#052F31]/95 w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl"
+              transition={{ duration: 0.22, ease: EASE_SMOOTH }}
+              className="hw-glass-card bg-white/95 dark:bg-[#052F31]/95 w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl"
             >
               <div className="p-5 border-b border-[#E7EEEB]/70 dark:border-[#BFE5DF]/15 flex items-center justify-between bg-[#F1F6F4]/60 dark:bg-[#07383B]/60">
                 <div className="flex items-center gap-2.5">
@@ -1087,7 +1087,7 @@ export default function OrganizationAdminsPage() {
               </div>
 
               <form onSubmit={handleTransferAdmin} autoComplete="off" className="p-5 space-y-4">
-                <div className="v22-glass-subtle p-3.5 rounded-xl text-xs space-y-1">
+                <div className="hw-glass-subtle p-3.5 rounded-xl text-xs space-y-1">
                   <div className="text-[#6D898A] dark:text-[#93B4B1]">الفرع الحالي:</div>
                   <div className="font-bold text-[#052F31] dark:text-[#F1F6F4]">
                     {selectedAdmin.branchName} ({selectedAdmin.organizationName})
@@ -1132,14 +1132,14 @@ export default function OrganizationAdminsPage() {
                   <button
                     type="button"
                     onClick={closeTransferModal}
-                    className="v22-pill-btn px-4 py-2 text-xs"
+                    className="hw-pill-btn px-4 py-2 text-xs"
                   >
                     إلغاء
                   </button>
                   <button
                     type="submit"
                     disabled={submitting || !transferBranchId}
-                    className="v22-coral-btn text-xs"
+                    className="hw-coral-btn text-xs"
                   >
                     {submitting ? (
                       <>
@@ -1171,8 +1171,8 @@ export default function OrganizationAdminsPage() {
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
-              transition={{ duration: 0.22, ease: EASE_V22 }}
-              className="v22-glass-card bg-white/95 dark:bg-[#052F31]/95 w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl"
+              transition={{ duration: 0.22, ease: EASE_SMOOTH }}
+              className="hw-glass-card bg-white/95 dark:bg-[#052F31]/95 w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl"
             >
               <div className="p-5 border-b border-[#E7EEEB]/70 dark:border-[#BFE5DF]/15 flex items-center gap-3 bg-[#F1F6F4]/60 dark:bg-[#07383B]/60">
                 <div className="p-3 bg-rose-500/15 text-rose-600 dark:text-rose-400 rounded-2xl">
@@ -1204,7 +1204,7 @@ export default function OrganizationAdminsPage() {
                 <button
                   type="button"
                   onClick={closeRelieveConfirmModal}
-                  className="v22-pill-btn px-4 py-2 text-xs"
+                  className="hw-pill-btn px-4 py-2 text-xs"
                 >
                   تراجع
                 </button>
@@ -1243,8 +1243,8 @@ export default function OrganizationAdminsPage() {
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
-              transition={{ duration: 0.22, ease: EASE_V22 }}
-              className="v22-glass-card bg-white/95 dark:bg-[#052F31]/95 w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl"
+              transition={{ duration: 0.22, ease: EASE_SMOOTH }}
+              className="hw-glass-card bg-white/95 dark:bg-[#052F31]/95 w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl"
             >
               {/* Modal Header */}
               <div className="p-5 border-b border-rose-500/15 bg-gradient-to-l from-amber-500/10 via-transparent to-rose-500/10 flex items-center justify-between">
@@ -1407,7 +1407,7 @@ export default function OrganizationAdminsPage() {
                       type="button"
                       onClick={closeSuperAdminTransferModal}
                       disabled={saTransferSubmitting}
-                      className="v22-pill-btn px-4 py-2 text-xs disabled:opacity-50"
+                      className="hw-pill-btn px-4 py-2 text-xs disabled:opacity-50"
                     >
                       إلغاء
                     </button>
@@ -1418,7 +1418,7 @@ export default function OrganizationAdminsPage() {
                         saCurrentNationalNumber.trim().length !== 11 ||
                         !saCurrentPassword
                       }
-                      className="px-5 py-2 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition-all shadow-sm flex items-center gap-2 cursor-pointer disabled:opacity-60"
+                      className="px-5 py-2 rounded-full bg-[#0C4A4E] hover:bg-[#052F31] text-white text-xs font-bold transition-all shadow-sm flex items-center gap-2 cursor-pointer disabled:opacity-60"
                     >
                       {saTransferSubmitting ? (
                         <>
@@ -1547,7 +1547,7 @@ export default function OrganizationAdminsPage() {
                         setSaShowPassword(false);
                       }}
                       disabled={saTransferSubmitting}
-                      className="v22-pill-btn px-3.5 py-2 text-xs disabled:opacity-50"
+                      className="hw-pill-btn px-3.5 py-2 text-xs disabled:opacity-50"
                     >
                       العودة للخطوة السابقة
                     </button>
@@ -1556,7 +1556,7 @@ export default function OrganizationAdminsPage() {
                         type="button"
                         onClick={closeSuperAdminTransferModal}
                         disabled={saTransferSubmitting}
-                        className="v22-pill-btn px-4 py-2 text-xs disabled:opacity-50"
+                        className="hw-pill-btn px-4 py-2 text-xs disabled:opacity-50"
                       >
                         إلغاء
                       </button>

@@ -49,7 +49,7 @@ import {
   AnimatedCounter,
 } from "@/components/motion";
 
-const EASE_V22 = [0.22, 1, 0.36, 1] as const;
+const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
 interface IssueFormState {
   firstName: string;
@@ -742,12 +742,12 @@ function IdCardsContent() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-6">
-      {/* V22 Hero Header */}
+      {/* Hero Header */}
       <BentoCard variant="hero" className="rounded-3xl p-6 md:p-7">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#BFE5DF]/25 text-[#BFE5DF] text-xs font-bold">
-              <span className="w-2 h-2 rounded-full bg-[#FF6B35] animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#147A77] animate-pulse" />
               <span>مصلحة الأحوال المدنية والسجل المدني • {user?.branchName || "الفرع المركزي"}</span>
             </div>
             <h1 className="text-2xl md:text-3xl font-extrabold text-white">
@@ -803,7 +803,7 @@ function IdCardsContent() {
             <button
               type="button"
               onClick={openIssueModal}
-              className="v22-coral-btn !px-5 !py-2.5"
+              className="hw-coral-btn !px-5 !py-2.5"
             >
               <Plus className="w-4 h-4" />
               <span>إصدار بطاقة شخصية جديدة</span>
@@ -929,7 +929,7 @@ function IdCardsContent() {
                 type="button"
                 onClick={() => setStatusFilter(st.key)}
                 data-active={statusFilter === st.key}
-                className="v22-pill-btn !px-3.5 !py-1.5 text-xs"
+                className="hw-pill-btn !px-3.5 !py-1.5 text-xs"
               >
                 {st.label}
               </button>
@@ -939,7 +939,7 @@ function IdCardsContent() {
       </BentoCard>
 
       {/* Cards Table */}
-      <div className="v22-table-wrap">
+      <div className="hw-table-wrap">
         {loading ? (
           <div className="py-20 flex flex-col items-center justify-center gap-3 text-[#6D898A] dark:text-[#BFE5DF]/70">
             <Loader2 className="w-8 h-8 animate-spin text-[#147A77]" />
@@ -1067,7 +1067,7 @@ function IdCardsContent() {
                                   `البطاقة سارية حتى ${formatDate(card.expiryDate)} (متبقي ${daysRemaining} يوماً). التجديد متاح فقط خلال 90 يوماً قبل الانتهاء. لتحديث الحالة أو العنوان استخدم زر (تعديل البيانات).`
                                 );
                               }}
-                              className="v22-pill-btn !px-2.5 !py-1.5 text-[11px]"
+                              className="hw-pill-btn !px-2.5 !py-1.5 text-[11px]"
                               title={`سارية (متبقي ${daysRemaining} يوماً) - انقر للمعلومات`}
                             >
                               <Clock className="w-3 h-3 opacity-70" />
@@ -1078,7 +1078,7 @@ function IdCardsContent() {
                           <button
                             type="button"
                             onClick={() => setQrModalCard(card)}
-                            className="v22-pill-btn !p-1.5"
+                            className="hw-pill-btn !p-1.5"
                             title="فحص رمز QR والتحقق الرسمي"
                           >
                             <QrCode className="w-3.5 h-3.5" />
@@ -1087,7 +1087,7 @@ function IdCardsContent() {
                           <button
                             type="button"
                             onClick={() => setViewCardModal(card)}
-                            className="v22-pill-btn !px-2.5 !py-1.5 text-xs"
+                            className="hw-pill-btn !px-2.5 !py-1.5 text-xs"
                             title="معاينة البطاقة الذكية"
                           >
                             <Eye className="w-3.5 h-3.5" />
@@ -1097,7 +1097,7 @@ function IdCardsContent() {
                           <button
                             type="button"
                             onClick={() => handleViewHistory(card.nationalNumber)}
-                            className="v22-pill-btn !p-1.5"
+                            className="hw-pill-btn !p-1.5"
                             title="سجل البطاقات السابقة"
                           >
                             <History className="w-3.5 h-3.5" />
@@ -1128,9 +1128,9 @@ function IdCardsContent() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 10 }}
-              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_V22 }}
+              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_SMOOTH }}
               onClick={(e) => e.stopPropagation()}
-              className="v22-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 max-h-[90vh] overflow-y-auto"
+              className="hw-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 max-h-[90vh] overflow-y-auto"
             >
               <div className="flex justify-between items-center pb-4 border-b border-[#E7EEEB] dark:border-[#BFE5DF]/15">
                 <div className="flex items-center gap-2.5">
@@ -1152,7 +1152,7 @@ function IdCardsContent() {
 
               <form onSubmit={handleIssueSubmit} autoComplete="off" className="space-y-4 pt-4">
                 {/* Issue Mode Tabs */}
-                <div className="grid grid-cols-2 gap-2 v22-glass-subtle p-1.5">
+                <div className="grid grid-cols-2 gap-2 hw-glass-subtle p-1.5">
                   <button
                     type="button"
                     onClick={() => {
@@ -1190,7 +1190,7 @@ function IdCardsContent() {
                 </div>
 
                 {issueMode === "existing" && (
-                  <div className="v22-glass-subtle p-4 space-y-3">
+                  <div className="hw-glass-subtle p-4 space-y-3">
                     <label className="block text-xs font-bold text-[#163D42] dark:text-[#BFE5DF]">
                       الرقم الوطني الموجود للمواطن (11 خانة) *
                     </label>
@@ -1207,7 +1207,7 @@ function IdCardsContent() {
                         type="button"
                         onClick={() => lookupExistingPerson()}
                         disabled={lookingUpExisting}
-                        className="v22-coral-btn !px-4 !py-2"
+                        className="hw-coral-btn !px-4 !py-2"
                       >
                         {lookingUpExisting ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1239,7 +1239,7 @@ function IdCardsContent() {
                 )}
 
                 {/* Photo Upload with Live Preview */}
-                <div className="v22-glass-subtle p-4 flex flex-col sm:flex-row items-center gap-4">
+                <div className="hw-glass-subtle p-4 flex flex-col sm:flex-row items-center gap-4">
                   <div className="relative w-24 h-28 rounded-2xl bg-slate-200 dark:bg-[#07383B] border border-[#E7EEEB] dark:border-[#BFE5DF]/20 overflow-hidden flex items-center justify-center shrink-0 shadow-inner">
                     {issueForm.photoUrl ? (
                       <img
@@ -1491,14 +1491,14 @@ function IdCardsContent() {
                   <button
                     type="button"
                     onClick={closeIssueModal}
-                    className="v22-pill-btn !px-4 !py-2 text-xs"
+                    className="hw-pill-btn !px-4 !py-2 text-xs"
                   >
                     إلغاء
                   </button>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="v22-coral-btn !px-5 !py-2"
+                    className="hw-coral-btn !px-5 !py-2"
                   >
                     {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                     <span>إصدار البطاقة الآن</span>
@@ -1525,9 +1525,9 @@ function IdCardsContent() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 10 }}
-              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_V22 }}
+              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_SMOOTH }}
               onClick={(e) => e.stopPropagation()}
-              className="v22-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 max-h-[90vh] overflow-y-auto"
+              className="hw-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 max-h-[90vh] overflow-y-auto"
             >
               <div className="flex justify-between items-center pb-4 border-b border-[#E7EEEB] dark:border-[#BFE5DF]/15">
                 <div className="flex items-center gap-2.5">
@@ -1588,7 +1588,7 @@ function IdCardsContent() {
                             closeRenewModal();
                             handleOpenEditPerson(matched);
                           }}
-                          className="v22-coral-btn w-full !py-2"
+                          className="hw-coral-btn w-full !py-2"
                         >
                           <UserCheck className="w-4 h-4" />
                           <span>الانتقال لتعديل بيانات المواطن والبطاقة الآن</span>
@@ -1685,7 +1685,7 @@ function IdCardsContent() {
                 </div>
 
                 {/* Photo Upload with Live Preview */}
-                <div className="v22-glass-subtle p-4 flex flex-col sm:flex-row items-center gap-4">
+                <div className="hw-glass-subtle p-4 flex flex-col sm:flex-row items-center gap-4">
                   <div className="relative w-20 h-24 rounded-2xl bg-slate-200 dark:bg-[#07383B] border border-[#E7EEEB] dark:border-[#BFE5DF]/20 overflow-hidden flex items-center justify-center shrink-0 shadow-inner">
                     {renewForm.photoUrl ? (
                       <img
@@ -1752,7 +1752,7 @@ function IdCardsContent() {
                   <button
                     type="button"
                     onClick={closeRenewModal}
-                    className="v22-pill-btn !px-4 !py-2 text-xs"
+                    className="hw-pill-btn !px-4 !py-2 text-xs"
                   >
                     إلغاء
                   </button>
@@ -1770,7 +1770,7 @@ function IdCardsContent() {
                         );
                       })()
                     }
-                    className="v22-coral-btn !px-5 !py-2"
+                    className="hw-coral-btn !px-5 !py-2"
                   >
                     {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                     <span>تأكيد التجديد</span>
@@ -1797,9 +1797,9 @@ function IdCardsContent() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 10 }}
-              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_V22 }}
+              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_SMOOTH }}
               onClick={(e) => e.stopPropagation()}
-              className="v22-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 space-y-6"
+              className="hw-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 space-y-6"
             >
               <div className="flex justify-between items-center pb-2 border-b border-[#E7EEEB] dark:border-[#BFE5DF]/15">
                 <div className="flex items-center gap-2">
@@ -1908,7 +1908,7 @@ function IdCardsContent() {
                     setViewCardModal(null);
                     setQrModalCard(targetCard);
                   }}
-                  className="v22-pill-btn !px-3.5 !py-2 text-xs"
+                  className="hw-pill-btn !px-3.5 !py-2 text-xs"
                 >
                   <QrCode className="w-3.5 h-3.5 text-[#147A77] dark:text-[#BFE5DF]" />
                   <span>رمز التحقق (QR)</span>
@@ -1918,7 +1918,7 @@ function IdCardsContent() {
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="v22-coral-btn !px-4 !py-2"
+                    className="hw-coral-btn !px-4 !py-2"
                   >
                     <Printer className="w-3.5 h-3.5" />
                     <span>طباعة</span>
@@ -1926,7 +1926,7 @@ function IdCardsContent() {
                   <button
                     type="button"
                     onClick={() => setViewCardModal(null)}
-                    className="v22-pill-btn !px-3.5 !py-2 text-xs"
+                    className="hw-pill-btn !px-3.5 !py-2 text-xs"
                   >
                     إغلاق
                   </button>
@@ -1952,9 +1952,9 @@ function IdCardsContent() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 10 }}
-              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_V22 }}
+              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_SMOOTH }}
               onClick={(e) => e.stopPropagation()}
-              className="v22-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 max-h-[80vh] overflow-y-auto"
+              className="hw-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 max-h-[80vh] overflow-y-auto"
             >
               <div className="flex justify-between items-center pb-4 border-b border-[#E7EEEB] dark:border-[#BFE5DF]/15">
                 <div className="flex items-center gap-2">
@@ -1987,7 +1987,7 @@ function IdCardsContent() {
                     {historyCards.map((hc, idx) => (
                       <div
                         key={hc.id || idx}
-                        className="v22-glass-subtle p-4 flex justify-between items-center"
+                        className="hw-glass-subtle p-4 flex justify-between items-center"
                       >
                         <div>
                           <div className="flex items-center gap-2">
@@ -2028,7 +2028,7 @@ function IdCardsContent() {
                 <button
                   type="button"
                   onClick={() => setHistoryModalOpen(false)}
-                  className="v22-pill-btn !px-4 !py-2 text-xs"
+                  className="hw-pill-btn !px-4 !py-2 text-xs"
                 >
                   إغلاق
                 </button>
@@ -2066,9 +2066,9 @@ function IdCardsContent() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 10 }}
-              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_V22 }}
+              transition={{ duration: prefersReduced ? 0.01 : 0.24, ease: EASE_SMOOTH }}
               onClick={(e) => e.stopPropagation()}
-              className="v22-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 max-h-[90vh] overflow-y-auto space-y-4"
+              className="hw-glass-card !bg-white/95 dark:!bg-[#052F31]/95 rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-[#E7EEEB] dark:border-[#BFE5DF]/20 max-h-[90vh] overflow-y-auto space-y-4"
             >
               {/* Header */}
               <div className="flex justify-between items-center pb-4 border-b border-[#E7EEEB] dark:border-[#BFE5DF]/15">
@@ -2104,7 +2104,7 @@ function IdCardsContent() {
                 </div>
 
                 {/* National Number Search / Input */}
-                <div className="v22-glass-subtle p-3.5">
+                <div className="hw-glass-subtle p-3.5">
                   <label className="block text-xs font-bold text-[#163D42] dark:text-[#BFE5DF] mb-1.5">
                     الرقم الوطني للمواطن (11 خانة) *
                   </label>
@@ -2122,7 +2122,7 @@ function IdCardsContent() {
                       type="button"
                       onClick={() => handleSearchCitizenForEdit(editForm.nationalNumber)}
                       disabled={searchingCitizenForEdit || editForm.nationalNumber.length !== 11}
-                      className="v22-coral-btn !px-4 !py-2"
+                      className="hw-coral-btn !px-4 !py-2"
                     >
                       {searchingCitizenForEdit ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -2135,7 +2135,7 @@ function IdCardsContent() {
                 </div>
 
                 {/* Photo Upload with Live Preview */}
-                <div className="v22-glass-subtle p-4 flex flex-col sm:flex-row items-center gap-4">
+                <div className="hw-glass-subtle p-4 flex flex-col sm:flex-row items-center gap-4">
                   <div className="relative w-20 h-24 rounded-2xl bg-slate-200 dark:bg-[#07383B] border border-[#E7EEEB] dark:border-[#BFE5DF]/20 overflow-hidden flex items-center justify-center shrink-0 shadow-inner">
                     {editForm.photoUrl ? (
                       <img
@@ -2372,14 +2372,14 @@ function IdCardsContent() {
                   <button
                     type="button"
                     onClick={closeEditModal}
-                    className="v22-pill-btn !px-4 !py-2 text-xs"
+                    className="hw-pill-btn !px-4 !py-2 text-xs"
                   >
                     إلغاء
                   </button>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="v22-coral-btn !px-5 !py-2"
+                    className="hw-coral-btn !px-5 !py-2"
                   >
                     {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                     <span>حفظ وتحديث البيانات</span>

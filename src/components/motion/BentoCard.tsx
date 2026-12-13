@@ -13,17 +13,17 @@ export interface BentoCardProps extends Omit<HTMLMotionProps<"div">, "children">
   children?: React.ReactNode;
 }
 
-const EASE_V22 = [0.22, 1, 0.36, 1] as const;
+const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
 const VARIANT_CLASS: Record<BentoCardVariant, string> = {
-  glass: "v22-glass-card",
-  hero: "v22-hero-card",
-  mint: "v22-mint-card",
-  subtle: "v22-glass-subtle",
+  glass: "hw-glass-card",
+  hero: "hw-hero-card",
+  mint: "hw-mint-card",
+  subtle: "hw-glass-subtle",
 };
 
 /**
- * Dashboard V22 glassmorphic Bento surface with optional lift-and-glow hover physics.
+ * Dashboard glassmorphic Bento surface with optional lift-and-glow hover physics.
  */
 export function BentoCard({
   variant = "glass",
@@ -38,10 +38,10 @@ export function BentoCard({
     <motion.div
       whileHover={interactive && !prefersReduced ? { y: -5 } : undefined}
       whileTap={interactive && !prefersReduced ? { scale: 0.985 } : undefined}
-      transition={{ duration: 0.22, ease: EASE_V22 }}
+      transition={{ duration: 0.22, ease: EASE_SMOOTH }}
       className={cn(
         VARIANT_CLASS[variant],
-        interactive && "v22-interactive cursor-pointer",
+        interactive && "hw-interactive cursor-pointer",
         className
       )}
       {...props}

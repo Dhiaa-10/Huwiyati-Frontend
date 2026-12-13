@@ -23,7 +23,6 @@ import {
   EyeOff,
   Sun,
   Moon,
-  Sparkles,
   Fingerprint,
 } from "lucide-react";
 import { HwyatiLogo } from "@/components/ui/hwyati-logo";
@@ -59,7 +58,7 @@ import {
 
 type ActiveRoleType = Exclude<RoleType, "NONE">;
 
-const EASE_V22 = [0.22, 1, 0.36, 1] as const;
+const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
 /** Map frontend role type to backend role string expected by FluentValidation */
 function toBackendRole(role: ActiveRoleType): string {
@@ -197,7 +196,7 @@ export default function LoginPage() {
     SUPER_ADMIN: {
       label: "سوبر أدمن",
       shortDesc: "القيادة المركزية وإدارة المنظومة الوطنية",
-      indicatorColor: "bg-[#F97316]",
+      indicatorColor: "bg-[#0C4A4E] dark:bg-[#BFE5DF]",
     },
     ADMIN: {
       label: "أدمن",
@@ -550,7 +549,7 @@ export default function LoginPage() {
   // ── Render ───────────────────────────────────────────────────────────────────
 
   return (
-    <div className="v22-canvas min-h-screen flex flex-col items-center justify-center font-arabic p-4 sm:p-6 md:p-10 relative overflow-x-hidden">
+    <div className="hw-canvas min-h-screen flex flex-col items-center justify-center font-arabic p-4 sm:p-6 md:p-10 relative overflow-x-hidden">
       {/* Top Floating Bar: System Badge + Theme Toggle + Role Selector */}
       <div className="w-full max-w-5xl flex items-center justify-between gap-3 mb-5 z-20">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/75 dark:bg-[#052F31]/80 backdrop-blur-md border border-[#E7EEEB] dark:border-[#BFE5DF]/18 shadow-xs">
@@ -570,7 +569,7 @@ export default function LoginPage() {
             onClick={toggleTheme}
             aria-label={theme === "dark" ? "تفعيل الوضع النهاري" : "تفعيل الوضع الليلي"}
             title={theme === "dark" ? "الوضع النهاري" : "الوضع الليلي"}
-            className="v22-pill-btn !p-2.5"
+            className="hw-pill-btn !p-2.5"
           >
             {theme === "dark" ? (
               <Sun className="w-4 h-4 text-amber-300" />
@@ -585,7 +584,7 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => setIsRoleMenuOpen((prev) => !prev)}
-                className="v22-pill-btn !py-2 !px-4"
+                className="hw-pill-btn !py-2 !px-4"
                 aria-expanded={isRoleMenuOpen}
               >
                 <span className={`w-2.5 h-2.5 rounded-full ${roleConfig[role].indicatorColor}`} />
@@ -604,7 +603,7 @@ export default function LoginPage() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.96 }}
                     transition={{ type: "spring", stiffness: 380, damping: 28 }}
-                    className="absolute top-full mt-2 left-0 w-48 v22-glass-card !rounded-2xl shadow-xl overflow-hidden py-1.5 z-30 bg-white/95 dark:bg-[#052F31]/95"
+                    className="absolute top-full mt-2 left-0 w-48 hw-glass-card !rounded-2xl shadow-xl overflow-hidden py-1.5 z-30 bg-white/95 dark:bg-[#052F31]/95"
                   >
                     {(["SUPER_ADMIN", "ADMIN", "EMPLOYEE"] as const).map((rKey) => {
                       const active = role === rKey;
@@ -649,17 +648,11 @@ export default function LoginPage() {
               {/* Brand Emblem */}
               <div>
                 <div className="flex items-center gap-3.5 mb-6">
-                  <HwyatiLogo size={54} showText={false} />
+                  <HwyatiLogo size={54} showText={false} iconClassName="text-[#BFE5DF]" />
                   <div>
-                    <div className="flex items-center gap-2">
-                      <h2 className="text-xl font-extrabold text-white tracking-tight">
-                        منظومة هويتي
-                      </h2>
-                      <span className="v22-coral-chip !text-[10px] !py-0.5 !px-2">
-                        <Sparkles className="w-3 h-3" />
-                        <span>V22</span>
-                      </span>
-                    </div>
+                    <h2 className="text-xl font-extrabold text-white tracking-tight">
+                      منظومة هويتي
+                    </h2>
                     <p className="text-xs text-[#BFE5DF]/85 font-latin font-medium mt-0.5">
                       Hawiyati Unified Sovereign Portal
                     </p>
@@ -682,7 +675,7 @@ export default function LoginPage() {
                     initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
-                    transition={{ duration: 0.22, ease: EASE_V22 }}
+                    transition={{ duration: 0.22, ease: EASE_SMOOTH }}
                     className="rounded-2xl bg-white/8 border border-[#BFE5DF]/18 p-4 backdrop-blur-md"
                   >
                     <div className="flex items-center justify-between gap-2 mb-2">
@@ -708,7 +701,7 @@ export default function LoginPage() {
                     <p className="text-[10px] text-[#BFE5DF]/70 mt-0.5">رمز OTP للأجهزة الجديدة</p>
                   </div>
                   <div className="rounded-2xl bg-white/6 border border-[#BFE5DF]/12 p-3">
-                    <Shield className="w-4 h-4 text-[#FF6B35] mb-1.5" />
+                    <Shield className="w-4 h-4 text-[#BFE5DF] mb-1.5" />
                     <p className="text-[11px] font-bold text-white">حماية الصلاحيات</p>
                     <p className="text-[10px] text-[#BFE5DF]/70 mt-0.5">تطابق الرتبة والجهة</p>
                   </div>
@@ -730,7 +723,7 @@ export default function LoginPage() {
               className="h-full rounded-3xl overflow-hidden flex flex-col justify-between"
             >
               {/* Subtle top accent gradient */}
-              <div className="h-1.5 w-full bg-gradient-to-l from-[#052F31] via-[#147A77] to-[#F97316]" />
+              <div className="h-1.5 w-full bg-gradient-to-l from-[#052F31] via-[#147A77] to-[#BFE5DF]" />
 
               <div className="p-6 sm:p-8 md:p-10 flex-1 flex flex-col justify-center">
                 {/* Header */}
@@ -753,7 +746,7 @@ export default function LoginPage() {
                   <div
                     role="tablist"
                     aria-label="اختيار الرتبة الوظيفية"
-                    className="v22-glass-subtle p-1.5 rounded-2xl grid grid-cols-3 gap-1.5 mb-5"
+                    className="hw-glass-subtle p-1.5 rounded-2xl grid grid-cols-3 gap-1.5 mb-5"
                   >
                     {(["SUPER_ADMIN", "ADMIN", "EMPLOYEE"] as const).map((rKey) => {
                       const active = role === rKey;
@@ -780,7 +773,7 @@ export default function LoginPage() {
                           <span className="inline-flex items-center justify-center gap-1.5">
                             <span
                               className={`w-1.5 h-1.5 rounded-full ${
-                                active ? "bg-[#FF6B35]" : roleConfig[rKey].indicatorColor
+                                active ? "bg-[#BFE5DF]" : roleConfig[rKey].indicatorColor
                               }`}
                             />
                             <span>{roleConfig[rKey].label}</span>
@@ -829,7 +822,7 @@ export default function LoginPage() {
                       initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
-                      transition={{ duration: 0.24, ease: EASE_V22 }}
+                      transition={{ duration: 0.24, ease: EASE_SMOOTH }}
                       onSubmit={handleLoginSubmit}
                       autoComplete="off"
                       className="space-y-4"
@@ -907,7 +900,7 @@ export default function LoginPage() {
                             name="password"
                             type={showPassword ? "text" : "password"}
                             required
-                            autoComplete="new-password"
+                            autoComplete="current-password"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             placeholder="••••••••"
@@ -961,7 +954,7 @@ export default function LoginPage() {
                       <button
                         type="submit"
                         disabled={isLoading}
-                        className="v22-coral-btn w-full !py-3.5 !px-6 !text-sm mt-3"
+                        className="hw-coral-btn w-full !py-3.5 !px-6 !text-sm mt-3"
                       >
                         {isLoading ? (
                           <>
@@ -985,7 +978,7 @@ export default function LoginPage() {
                       initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
-                      transition={{ duration: 0.26, ease: EASE_V22 }}
+                      transition={{ duration: 0.26, ease: EASE_SMOOTH }}
                       onSubmit={handleDeviceVerify}
                       autoComplete="off"
                       className="space-y-5"
@@ -1021,7 +1014,7 @@ export default function LoginPage() {
                       <button
                         type="submit"
                         disabled={isLoading || otpCode.length < 6}
-                        className="v22-coral-btn w-full !py-3.5 !px-6 !text-sm"
+                        className="hw-coral-btn w-full !py-3.5 !px-6 !text-sm"
                       >
                         {isLoading ? (
                           <>
@@ -1046,7 +1039,7 @@ export default function LoginPage() {
                           setSuccessMessage("");
                           clearAuthStorage();
                         }}
-                        className="v22-pill-btn w-full !py-2.5 !text-xs"
+                        className="hw-pill-btn w-full !py-2.5 !text-xs"
                       >
                         العودة لتسجيل الدخول
                       </button>
@@ -1094,9 +1087,9 @@ export default function LoginPage() {
                   ? { duration: 0.15 }
                   : { type: "spring", stiffness: 360, damping: 28, mass: 0.85 }
               }
-              className="v22-glass-card bg-white/95 dark:bg-[#052F31]/95 rounded-3xl w-full max-w-2xl p-6 sm:p-8 relative shadow-2xl z-10 overflow-hidden"
+              className="hw-glass-card bg-white/95 dark:bg-[#052F31]/95 rounded-3xl w-full max-w-2xl p-6 sm:p-8 relative shadow-2xl z-10 overflow-hidden"
             >
-              <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-l from-[#0C4A4E] via-[#178A86] to-[#F97316]" />
+              <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-l from-[#0C4A4E] via-[#178A86] to-[#BFE5DF]" />
 
               <button
                 type="button"
@@ -1170,7 +1163,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setIsAgencyOverlayOpen(false)}
-                  className="v22-pill-btn !text-xs !px-6 !py-2"
+                  className="hw-pill-btn !text-xs !px-6 !py-2"
                 >
                   إلغاء والعودة
                 </button>

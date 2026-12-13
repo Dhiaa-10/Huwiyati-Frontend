@@ -20,7 +20,7 @@ export interface CapsuleBarChartProps {
   className?: string;
 }
 
-const EASE_V22 = [0.22, 1, 0.36, 1] as const;
+const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
 const ACCENT_STYLES: Record<
   CapsuleBarAccent,
@@ -33,10 +33,10 @@ const ACCENT_STYLES: Record<
     badge: "text-[#0C4A4E] dark:text-[#BFE5DF]",
   },
   coral: {
-    fill: "bg-gradient-to-t from-[#EA580C] via-[#F97316] to-[#FF6B35]",
-    dot: "bg-[#FFF1E7] ring-2 ring-[#EA580C]/45",
-    glow: "group-hover:shadow-[0_0_22px_-4px_rgba(249,115,22,0.65)]",
-    badge: "text-[#EA580C] dark:text-[#FDBA74]",
+    fill: "bg-gradient-to-t from-[#0C4A4E] via-[#147A77] to-[#178A86]",
+    dot: "bg-[#FCE1A8] ring-2 ring-[#0C4A4E]/45",
+    glow: "group-hover:shadow-[0_0_22px_-4px_rgba(20,122,119,0.55)]",
+    badge: "text-[#0C4A4E] dark:text-[#BFE5DF]",
   },
   mint: {
     fill: "bg-gradient-to-t from-[#147A77] via-[#45B0A8] to-[#BFE5DF]",
@@ -47,7 +47,7 @@ const ACCENT_STYLES: Record<
 };
 
 /**
- * Signature Dashboard V22 vertical pill/capsule bar chart with animated capsule fills,
+ * Signature Dashboard vertical pill/capsule bar chart with animated capsule fills,
  * circular indicator dots, and floating glass hover tooltips.
  */
 export function CapsuleBarChart({
@@ -101,7 +101,7 @@ export function CapsuleBarChart({
                     initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.94 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 4, scale: 0.95 }}
-                    transition={{ duration: 0.16, ease: EASE_V22 }}
+                    transition={{ duration: 0.16, ease: EASE_SMOOTH }}
                     className="pointer-events-none absolute -top-11 z-20 whitespace-nowrap rounded-xl px-2.5 py-1.5 text-[11px] font-bold shadow-lg border border-[#E7EEEB] dark:border-[#BFE5DF]/20 bg-white/95 dark:bg-[#052F31]/95 text-[#163D42] dark:text-white backdrop-blur-md"
                   >
                     <div className="flex items-center gap-1.5">
@@ -130,7 +130,7 @@ export function CapsuleBarChart({
                   transition={{
                     duration: prefersReduced ? 0.01 : 0.65,
                     delay: prefersReduced ? 0 : idx * 0.055,
-                    ease: EASE_V22,
+                    ease: EASE_SMOOTH,
                   }}
                   className={cn(
                     "relative w-full rounded-full flex flex-col items-center justify-start pt-1.5 transition-shadow duration-200",
@@ -138,7 +138,7 @@ export function CapsuleBarChart({
                     styles.glow
                   )}
                 >
-                  {/* Signature V22 Indicator Dot */}
+                  {/* Signature Indicator Dot */}
                   <span
                     className={cn(
                       "w-2.5 h-2.5 rounded-full shrink-0 transition-transform duration-200 group-hover:scale-115",

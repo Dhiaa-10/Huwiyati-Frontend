@@ -40,7 +40,7 @@ import {
   AnimatedCounter,
 } from "@/components/motion";
 
-const EASE_V22 = [0.22, 1, 0.36, 1] as const;
+const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
 interface PassportActionFormState {
   nationalNumber: string;
@@ -303,7 +303,7 @@ export default function IssuedPassportsPage() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-6">
-      {/* V22 Glass Header */}
+      {/* Glass Header */}
       <BentoCard className="p-6 rounded-3xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-bold text-[#0C4A4E] dark:text-[#BFE5DF] mb-2">
@@ -331,12 +331,12 @@ export default function IssuedPassportsPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-          <button onClick={openIssueModal} className="v22-coral-btn text-xs">
+          <button onClick={openIssueModal} className="hw-coral-btn text-xs">
             <PlusCircle className="w-4 h-4" />
             <span>إصدار جواز سفر جديد</span>
           </button>
 
-          <button onClick={openRenewModal} className="v22-pill-btn text-xs">
+          <button onClick={openRenewModal} className="hw-pill-btn text-xs">
             <RotateCcw className="w-4 h-4 text-[#147A77] dark:text-[#BFE5DF]" />
             <span>تجديد جواز سفر</span>
           </button>
@@ -344,7 +344,7 @@ export default function IssuedPassportsPage() {
           <button
             onClick={loadPassports}
             disabled={loading}
-            className="v22-pill-btn text-xs"
+            className="hw-pill-btn text-xs"
             title="تحديث البيانات"
           >
             <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin text-[#147A77] dark:text-[#BFE5DF]" : ""}`} />
@@ -427,7 +427,7 @@ export default function IssuedPassportsPage() {
             initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.985 }}
-            transition={{ duration: 0.22, ease: EASE_V22 }}
+            transition={{ duration: 0.22, ease: EASE_SMOOTH }}
             className={`p-4 rounded-2xl flex items-center justify-between text-xs font-semibold border backdrop-blur-md ${
               alertFeedback.type === "success"
                 ? "bg-emerald-500/10 text-emerald-900 dark:text-emerald-200 border-emerald-500/25"
@@ -470,14 +470,14 @@ export default function IssuedPassportsPage() {
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto overflow-x-auto v22-no-scrollbar text-xs">
+        <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto overflow-x-auto hw-no-scrollbar text-xs">
           {user?.role !== "SUPER_ADMIN" && (
             <div className="inline-flex rounded-full bg-white/60 dark:bg-[#052F31]/60 border border-[#0C4A4E]/12 dark:border-[#BFE5DF]/18 p-1 gap-1">
               <button
                 type="button"
                 onClick={() => setViewScope("branch")}
                 aria-pressed={viewScope === "branch"}
-                className={`v22-pill-btn !border-0 !py-1 !px-3 text-xs ${
+                className={`hw-pill-btn !border-0 !py-1 !px-3 text-xs ${
                   viewScope === "branch" ? "is-active" : "!bg-transparent"
                 }`}
               >
@@ -487,7 +487,7 @@ export default function IssuedPassportsPage() {
                 type="button"
                 onClick={() => setViewScope("all")}
                 aria-pressed={viewScope === "all"}
-                className={`v22-pill-btn !border-0 !py-1 !px-3 text-xs ${
+                className={`hw-pill-btn !border-0 !py-1 !px-3 text-xs ${
                   viewScope === "all" ? "is-active" : "!bg-transparent"
                 }`}
               >
@@ -506,7 +506,7 @@ export default function IssuedPassportsPage() {
               key={tab.value}
               onClick={() => setStatusFilter(tab.value)}
               aria-pressed={statusFilter === tab.value}
-              className={`v22-pill-btn !py-1.5 !px-3.5 text-xs ${
+              className={`hw-pill-btn !py-1.5 !px-3.5 text-xs ${
                 statusFilter === tab.value ? "is-active" : ""
               }`}
             >
@@ -644,7 +644,7 @@ export default function IssuedPassportsPage() {
                   <div className="flex items-center gap-1.5">
                     <button
                       onClick={() => setQrModalPassport(pass)}
-                      className="v22-pill-btn !p-2"
+                      className="hw-pill-btn !p-2"
                       title="فحص رمز QR والتحقق الرسمي"
                     >
                       <QrCode className="w-3.5 h-3.5" />
@@ -652,7 +652,7 @@ export default function IssuedPassportsPage() {
 
                     <button
                       onClick={() => handleInspect(pass)}
-                      className="v22-pill-btn is-active !px-3.5 !py-1.5 text-xs font-bold"
+                      className="hw-pill-btn is-active !px-3.5 !py-1.5 text-xs font-bold"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       <span>معاينة</span>
@@ -679,7 +679,7 @@ export default function IssuedPassportsPage() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
-              transition={{ duration: 0.24, ease: EASE_V22 }}
+              transition={{ duration: 0.24, ease: EASE_SMOOTH }}
               className="bg-white/95 dark:bg-[#052F31]/95 backdrop-blur-xl rounded-3xl p-6 max-w-lg w-full space-y-5 shadow-2xl border border-[#0C4A4E]/15 dark:border-[#BFE5DF]/20"
             >
               <div className="flex items-center justify-between border-b border-[#0C4A4E]/10 dark:border-[#BFE5DF]/12 pb-3">
@@ -741,7 +741,7 @@ export default function IssuedPassportsPage() {
                 </div>
 
                 {/* Photo Upload with Live Preview */}
-                <div className="v22-glass-subtle rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4">
+                <div className="hw-glass-subtle rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4">
                   <div className="relative w-20 h-24 rounded-xl bg-[#F1F6F4] dark:bg-[#07383B] border border-[#0C4A4E]/15 dark:border-[#BFE5DF]/20 overflow-hidden flex items-center justify-center shrink-0 shadow-inner">
                     {issueForm.photoUrl ? (
                       <img
@@ -773,7 +773,7 @@ export default function IssuedPassportsPage() {
                     </div>
 
                     <div className="flex items-center gap-2 justify-center sm:justify-start">
-                      <label className="v22-pill-btn is-active !px-3.5 !py-1.5 text-xs cursor-pointer">
+                      <label className="hw-pill-btn is-active !px-3.5 !py-1.5 text-xs cursor-pointer">
                         <Upload className="w-3.5 h-3.5" />
                         <span>{issueForm.photoUrl ? "تغيير الصورة" : "رفع الصورة الشخصية"}</span>
                         <input
@@ -813,13 +813,13 @@ export default function IssuedPassportsPage() {
                 )}
 
                 <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#0C4A4E]/10 dark:border-[#BFE5DF]/12">
-                  <button type="button" onClick={closeIssueModal} className="v22-pill-btn text-xs">
+                  <button type="button" onClick={closeIssueModal} className="hw-pill-btn text-xs">
                     إلغاء
                   </button>
                   <button
                     type="submit"
                     disabled={actionLoading}
-                    className="v22-coral-btn text-xs"
+                    className="hw-coral-btn text-xs"
                   >
                     {actionLoading ? (
                       <RefreshCw className="w-4 h-4 animate-spin" />
@@ -849,7 +849,7 @@ export default function IssuedPassportsPage() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
-              transition={{ duration: 0.24, ease: EASE_V22 }}
+              transition={{ duration: 0.24, ease: EASE_SMOOTH }}
               className="bg-white/95 dark:bg-[#052F31]/95 backdrop-blur-xl rounded-3xl p-6 max-w-lg w-full space-y-5 shadow-2xl border border-[#0C4A4E]/15 dark:border-[#BFE5DF]/20"
             >
               <div className="flex items-center justify-between border-b border-[#0C4A4E]/10 dark:border-[#BFE5DF]/12 pb-3">
@@ -911,7 +911,7 @@ export default function IssuedPassportsPage() {
                 </div>
 
                 {/* Photo Upload with Live Preview */}
-                <div className="v22-glass-subtle rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4">
+                <div className="hw-glass-subtle rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4">
                   <div className="relative w-20 h-24 rounded-xl bg-[#F1F6F4] dark:bg-[#07383B] border border-[#0C4A4E]/15 dark:border-[#BFE5DF]/20 overflow-hidden flex items-center justify-center shrink-0 shadow-inner">
                     {renewForm.photoUrl ? (
                       <img
@@ -943,7 +943,7 @@ export default function IssuedPassportsPage() {
                     </div>
 
                     <div className="flex items-center gap-2 justify-center sm:justify-start">
-                      <label className="v22-pill-btn is-active !px-3.5 !py-1.5 text-xs cursor-pointer">
+                      <label className="hw-pill-btn is-active !px-3.5 !py-1.5 text-xs cursor-pointer">
                         <Upload className="w-3.5 h-3.5" />
                         <span>{renewForm.photoUrl ? "تغيير الصورة" : "رفع صورة حديثة"}</span>
                         <input
@@ -983,13 +983,13 @@ export default function IssuedPassportsPage() {
                 )}
 
                 <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#0C4A4E]/10 dark:border-[#BFE5DF]/12">
-                  <button type="button" onClick={closeRenewModal} className="v22-pill-btn text-xs">
+                  <button type="button" onClick={closeRenewModal} className="hw-pill-btn text-xs">
                     إلغاء
                   </button>
                   <button
                     type="submit"
                     disabled={actionLoading}
-                    className="v22-coral-btn text-xs"
+                    className="hw-coral-btn text-xs"
                   >
                     {actionLoading ? (
                       <RefreshCw className="w-4 h-4 animate-spin" />
@@ -1019,7 +1019,7 @@ export default function IssuedPassportsPage() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
-              transition={{ duration: 0.24, ease: EASE_V22 }}
+              transition={{ duration: 0.24, ease: EASE_SMOOTH }}
               className="bg-white/95 dark:bg-[#052F31]/95 backdrop-blur-xl rounded-3xl p-6 max-w-2xl w-full space-y-4 shadow-2xl border border-[#0C4A4E]/15 dark:border-[#BFE5DF]/20 max-h-[90vh] overflow-y-auto"
             >
               <div className="flex items-center justify-between border-b border-[#0C4A4E]/10 dark:border-[#BFE5DF]/12 pb-3">
@@ -1058,7 +1058,7 @@ export default function IssuedPassportsPage() {
                   {historyRecords.map((rec) => (
                     <div
                       key={rec.id}
-                      className="v22-glass-subtle p-4 rounded-2xl flex items-center justify-between gap-4"
+                      className="hw-glass-subtle p-4 rounded-2xl flex items-center justify-between gap-4"
                     >
                       <div>
                         <div className="flex items-center gap-2 mb-1">
@@ -1105,7 +1105,7 @@ export default function IssuedPassportsPage() {
               <div className="flex justify-end pt-3 border-t border-[#0C4A4E]/10 dark:border-[#BFE5DF]/12">
                 <button
                   onClick={() => setHistoryModalOpen(false)}
-                  className="v22-pill-btn text-xs"
+                  className="hw-pill-btn text-xs"
                 >
                   إغلاق
                 </button>
@@ -1129,8 +1129,8 @@ export default function IssuedPassportsPage() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 10 }}
-              transition={{ duration: 0.26, ease: EASE_V22 }}
-              className="v22-hero-card rounded-3xl p-6 sm:p-8 max-w-2xl w-full space-y-6 shadow-2xl relative overflow-hidden"
+              transition={{ duration: 0.26, ease: EASE_SMOOTH }}
+              className="hw-hero-card rounded-3xl p-6 sm:p-8 max-w-2xl w-full space-y-6 shadow-2xl relative overflow-hidden"
             >
               {/* Modal Header */}
               <div className="flex items-center justify-between border-b border-[#BFE5DF]/20 pb-4 relative z-10">
@@ -1308,7 +1308,7 @@ export default function IssuedPassportsPage() {
                   </button>
                   <button
                     onClick={() => setEPassportModalOpen(false)}
-                    className="v22-coral-btn !px-5 !py-2 text-xs"
+                    className="hw-coral-btn !px-5 !py-2 text-xs"
                   >
                     إغلاق
                   </button>

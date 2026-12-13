@@ -26,7 +26,7 @@ import {
   AnimatedCounter,
 } from "@/components/motion";
 
-const EASE_V22 = [0.22, 1, 0.36, 1] as const;
+const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
 const EMPTY_VITAL_SIGNS = {
   bloodPressure: "",
@@ -141,7 +141,7 @@ export default function EmergencyTriagePage() {
                 className="w-full pl-4 pr-10 py-2.5 bg-white/10 border border-white/20 rounded-full text-white text-xs font-mono placeholder:text-[#BFE5DF]/65 focus:outline-none focus:border-[#BFE5DF]/60 focus:bg-white/15 transition"
               />
             </div>
-            <button type="submit" className="v22-coral-btn shrink-0 py-2.5 px-5">
+            <button type="submit" className="hw-coral-btn shrink-0 py-2.5 px-5">
               <AlertOctagon className="w-4 h-4" />
               <span>استعلام فوري</span>
             </button>
@@ -156,7 +156,7 @@ export default function EmergencyTriagePage() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: EASE_V22 }}
+            transition={{ duration: 0.25, ease: EASE_SMOOTH }}
           >
             <BentoCard className="rounded-2xl p-5 border-amber-500/30 bg-amber-50/80 dark:bg-amber-950/30 flex items-start gap-4">
               <div className="p-2.5 bg-amber-500/15 rounded-xl text-amber-700 dark:text-amber-300 shrink-0">
@@ -183,7 +183,7 @@ export default function EmergencyTriagePage() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.26, ease: EASE_V22 }}
+            transition={{ duration: 0.26, ease: EASE_SMOOTH }}
             className="space-y-6"
           >
             {/* Privacy Locked State Handling */}
@@ -204,7 +204,7 @@ export default function EmergencyTriagePage() {
                   <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                     <button
                       onClick={handleRequestEmergencyOverride}
-                      className="v22-coral-btn py-2.5 px-6"
+                      className="hw-coral-btn py-2.5 px-6"
                     >
                       <Unlock className="w-4 h-4" />
                       <span>تفعيل صلاحية طوارئ استثنائية (إنقاذ حياة)</span>
@@ -264,7 +264,7 @@ export default function EmergencyTriagePage() {
                     </div>
 
                     {/* Emergency Contact */}
-                    <div className="v22-glass-subtle p-4 rounded-2xl">
+                    <div className="hw-glass-subtle p-4 rounded-2xl">
                       <div className="text-xs text-[#0C4A4E] dark:text-[#BFE5DF] font-bold mb-1 flex items-center gap-1">
                         <Phone className="w-3.5 h-3.5" />
                         جهة اتصال الطوارئ (الأقارب)
@@ -294,7 +294,7 @@ export default function EmergencyTriagePage() {
                         تم تفعيل صلاحية الفرز الطارئ الاستثنائي لهذا المريض. الرقم المرجعي الأمني: EMR-2026-9812.
                       </span>
                     </div>
-                    <span className="v22-coral-chip font-mono">مراقب أمنياً</span>
+                    <span className="hw-coral-chip font-mono">مراقب أمنياً</span>
                   </BentoCard>
                 )}
 
@@ -390,7 +390,7 @@ export default function EmergencyTriagePage() {
                     </div>
 
                     {/* Emergency Contact Quick Dial */}
-                    <div className="v22-glass-subtle p-3.5 rounded-2xl flex items-center gap-3">
+                    <div className="hw-glass-subtle p-3.5 rounded-2xl flex items-center gap-3">
                       <div>
                         <div className="text-[11px] text-[#6D898A] dark:text-[#93B4B1]">
                           هاتف الطوارئ (الأقارب):
@@ -404,7 +404,7 @@ export default function EmergencyTriagePage() {
                       </div>
                       <a
                         href={`tel:${patientRecord.emergencyContactPhone}`}
-                        className="v22-coral-btn p-2.5 rounded-full"
+                        className="hw-coral-btn p-2.5 rounded-full"
                         aria-label="اتصال سريع بالطوارئ"
                       >
                         <Phone className="w-4 h-4" />
@@ -546,7 +546,7 @@ export default function EmergencyTriagePage() {
                         patientRecord.chronicDiseases.map((cd) => (
                           <div
                             key={cd.id}
-                            className="v22-glass-subtle p-3 rounded-2xl flex items-center justify-between gap-2"
+                            className="hw-glass-subtle p-3 rounded-2xl flex items-center justify-between gap-2"
                           >
                             <div>
                               <span className="font-bold text-[#163D42] dark:text-white">
@@ -582,7 +582,7 @@ export default function EmergencyTriagePage() {
                     <div className="space-y-2 text-xs">
                       {patientRecord.operations.length > 0 ? (
                         patientRecord.operations.map((op) => (
-                          <div key={op.id} className="v22-glass-subtle p-3.5 rounded-2xl space-y-1">
+                          <div key={op.id} className="hw-glass-subtle p-3.5 rounded-2xl space-y-1">
                             <div className="flex items-center justify-between gap-2">
                               <span className="font-bold text-[#163D42] dark:text-white">
                                 {op.operationName}
@@ -616,7 +616,7 @@ export default function EmergencyTriagePage() {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.22, ease: EASE_V22 }}
+            transition={{ duration: 0.22, ease: EASE_SMOOTH }}
           >
             <BentoCard className="rounded-3xl p-16 text-center text-[#6D898A] dark:text-[#93B4B1]">
               <AlertOctagon className="w-12 h-12 mx-auto mb-3 text-rose-600 dark:text-rose-400" />
@@ -634,7 +634,7 @@ export default function EmergencyTriagePage() {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.22, ease: EASE_V22 }}
+            transition={{ duration: 0.22, ease: EASE_SMOOTH }}
           >
             <BentoCard className="rounded-3xl p-16 text-center text-[#6D898A] dark:text-[#93B4B1]">
               <div className="w-16 h-16 rounded-2xl bg-[#E6F1EE] dark:bg-[#0C4A4E]/60 text-[#0C4A4E] dark:text-[#BFE5DF] flex items-center justify-center mx-auto mb-4">

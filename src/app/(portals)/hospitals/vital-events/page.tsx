@@ -40,7 +40,7 @@ import {
   AnimatedCounter,
 } from "@/components/motion";
 
-const EASE_V22 = [0.22, 1, 0.36, 1] as const;
+const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
 const INPUT_CLS =
   "w-full px-3.5 py-2.5 bg-white/80 dark:bg-[#042426]/80 border border-[#0C4A4E]/15 dark:border-[#BFE5DF]/20 rounded-xl text-[#163D42] dark:text-[#F1F6F4] placeholder:text-[#6D898A] dark:placeholder:text-[#93B4B1] focus:outline-none focus:ring-2 focus:ring-[#147A77] text-xs transition";
@@ -414,7 +414,7 @@ export default function HospitalVitalEventsPage() {
             <button
               type="button"
               onClick={() => setActiveTab("birth")}
-              className="v22-coral-btn text-xs"
+              className="hw-coral-btn text-xs"
             >
               <Baby className="w-4 h-4" />
               <span>بلاغ ولادة جديد</span>
@@ -495,7 +495,7 @@ export default function HospitalVitalEventsPage() {
         <button
           onClick={() => setActiveTab("birth")}
           data-active={activeTab === "birth"}
-          className="v22-pill-btn text-xs"
+          className="hw-pill-btn text-xs"
         >
           <Heart className="w-4 h-4 text-rose-500" />
           <span>تسجيل واقعة ميلاد جديدة</span>
@@ -504,7 +504,7 @@ export default function HospitalVitalEventsPage() {
         <button
           onClick={() => setActiveTab("death")}
           data-active={activeTab === "death"}
-          className="v22-pill-btn text-xs"
+          className="hw-pill-btn text-xs"
         >
           <Activity className="w-4 h-4 text-amber-500" />
           <span>تسجيل واقعة وفاة رسمية</span>
@@ -513,7 +513,7 @@ export default function HospitalVitalEventsPage() {
         <button
           onClick={() => setActiveTab("history")}
           data-active={activeTab === "history"}
-          className="v22-pill-btn text-xs"
+          className="hw-pill-btn text-xs"
         >
           <FileText className="w-4 h-4" />
           <span>الوقائع المعتمدة بالسجل المدني ({displayedEvents.length})</span>
@@ -528,7 +528,7 @@ export default function HospitalVitalEventsPage() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.24, ease: EASE_V22 }}
+            transition={{ duration: 0.24, ease: EASE_SMOOTH }}
           >
             <BentoCard className="rounded-3xl p-6 md:p-7">
               <div className="flex items-center gap-3 pb-4 border-b border-[#0C4A4E]/10 dark:border-[#BFE5DF]/12 mb-6">
@@ -547,7 +547,7 @@ export default function HospitalVitalEventsPage() {
 
               <form onSubmit={handleSubmitBirth} autoComplete="off" className="space-y-5 text-xs">
                 {/* Parents Verification Row */}
-                <div className="v22-glass-subtle grid grid-cols-1 md:grid-cols-2 gap-5 p-4 rounded-2xl">
+                <div className="hw-glass-subtle grid grid-cols-1 md:grid-cols-2 gap-5 p-4 rounded-2xl">
                   <div>
                     <label className="block text-[#163D42] dark:text-[#BFE5DF] font-bold mb-1">
                       الرقم الوطني للأب * (11 رقماً)
@@ -827,7 +827,7 @@ export default function HospitalVitalEventsPage() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="v22-coral-btn py-3 px-6 text-xs"
+                    className="hw-coral-btn py-3 px-6 text-xs"
                   >
                     <Send className="w-4 h-4" />
                     <span>إرسال البلاغ كطلب رسمي للأحوال المدنية</span>
@@ -845,7 +845,7 @@ export default function HospitalVitalEventsPage() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.24, ease: EASE_V22 }}
+            transition={{ duration: 0.24, ease: EASE_SMOOTH }}
           >
             <BentoCard className="rounded-3xl p-6 md:p-7">
               <div className="flex items-center gap-3 pb-4 border-b border-[#0C4A4E]/10 dark:border-[#BFE5DF]/12 mb-6">
@@ -864,7 +864,7 @@ export default function HospitalVitalEventsPage() {
 
               <form onSubmit={handleSubmitDeath} autoComplete="off" className="space-y-5 text-xs">
                 {/* Deceased Verification */}
-                <div className="v22-glass-subtle p-4 rounded-2xl">
+                <div className="hw-glass-subtle p-4 rounded-2xl">
                   <label className="block text-[#163D42] dark:text-[#BFE5DF] font-bold mb-1">
                     الرقم الوطني للمتوفى * (11 رقماً)
                   </label>
@@ -1020,7 +1020,7 @@ export default function HospitalVitalEventsPage() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="v22-coral-btn py-3 px-6 text-xs"
+                    className="hw-coral-btn py-3 px-6 text-xs"
                   >
                     <Send className="w-4 h-4" />
                     <span>إرسال إخطار الوفاة كطلب رسمي للأحوال المدنية</span>
@@ -1038,7 +1038,7 @@ export default function HospitalVitalEventsPage() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.24, ease: EASE_V22 }}
+            transition={{ duration: 0.24, ease: EASE_SMOOTH }}
           >
             <BentoCard className="rounded-3xl p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1052,7 +1052,7 @@ export default function HospitalVitalEventsPage() {
                       type="button"
                       onClick={() => setViewScope("branch")}
                       data-active={viewScope === "branch"}
-                      className="v22-pill-btn text-xs py-1.5 px-3.5"
+                      className="hw-pill-btn text-xs py-1.5 px-3.5"
                     >
                       مستشفانا فقط
                     </button>
@@ -1060,7 +1060,7 @@ export default function HospitalVitalEventsPage() {
                       type="button"
                       onClick={() => setViewScope("all")}
                       data-active={viewScope === "all"}
-                      className="v22-pill-btn text-xs py-1.5 px-3.5"
+                      className="hw-pill-btn text-xs py-1.5 px-3.5"
                     >
                       كافة المستشفيات
                     </button>
@@ -1068,7 +1068,7 @@ export default function HospitalVitalEventsPage() {
                 )}
               </div>
 
-              <div className="v22-table-wrap">
+              <div className="hw-table-wrap">
                 <table className="w-full text-right text-xs">
                   <thead>
                     <tr>
@@ -1139,7 +1139,7 @@ export default function HospitalVitalEventsPage() {
                           <td className="p-3.5 text-center">
                             <button
                               onClick={() => window.print()}
-                              className="v22-pill-btn text-[11px] py-1 px-3"
+                              className="hw-pill-btn text-[11px] py-1 px-3"
                             >
                               <Printer className="w-3 h-3 text-[#147A77] dark:text-[#BFE5DF]" />
                               <span>طباعة إخطار</span>

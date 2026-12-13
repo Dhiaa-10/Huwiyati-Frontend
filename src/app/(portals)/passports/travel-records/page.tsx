@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
@@ -35,7 +35,7 @@ import {
   AnimatedCounter,
 } from "@/components/motion";
 
-const EASE_V22 = [0.22, 1, 0.36, 1] as const;
+const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
 const BORDER_PORTS = [
   { name: "مطار صنعاء الدولي", label: "مطار صنعاء الدولي (جوي)" },
@@ -301,7 +301,7 @@ export default function TravelRecordsAndPortsPage() {
             type="button"
             onClick={loadTravelRecords}
             disabled={loading}
-            className="v22-pill-btn text-xs"
+            className="hw-pill-btn text-xs"
             title="تحديث البيانات"
           >
             <RefreshCw
@@ -315,7 +315,7 @@ export default function TravelRecordsAndPortsPage() {
           <button
             type="button"
             onClick={openMovementModal}
-            className="v22-coral-btn text-xs"
+            className="hw-coral-btn text-xs"
           >
             <Plus className="w-4 h-4" />
             <span>تسجيل حركة سفر جديدة</span>
@@ -363,11 +363,11 @@ export default function TravelRecordsAndPortsPage() {
               <span className="text-[11px] font-semibold text-[#456A6D] dark:text-[#BFE5DF]/75">
                 حركات المغادرة (خروج)
               </span>
-              <div className="text-2xl font-black text-[#EA580C] dark:text-orange-300 mt-0.5 tabular-nums">
+              <div className="text-2xl font-black text-[#0C4A4E] dark:text-[#BFE5DF] mt-0.5 tabular-nums">
                 <AnimatedCounter value={exitCount} />
               </div>
             </div>
-            <div className="p-2.5 rounded-xl bg-orange-500/12 text-[#EA580C] dark:text-orange-300">
+            <div className="p-2.5 rounded-xl bg-[#147A77]/12 text-[#0C4A4E] dark:text-[#BFE5DF]">
               <ArrowUpRight className="w-5 h-5" />
             </div>
           </BentoCard>
@@ -397,7 +397,7 @@ export default function TravelRecordsAndPortsPage() {
             initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.985 }}
-            transition={{ duration: 0.22, ease: EASE_V22 }}
+            transition={{ duration: 0.22, ease: EASE_SMOOTH }}
             className={`p-4 rounded-2xl border text-xs flex items-center justify-between backdrop-blur-md ${
               movementAlert.type === "success"
                 ? "bg-emerald-500/12 border-emerald-500/30 text-emerald-900 dark:text-emerald-200"
@@ -442,7 +442,7 @@ export default function TravelRecordsAndPortsPage() {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="v22-pill-btn !py-1.5 !px-3 text-xs self-start sm:self-auto"
+                className="hw-pill-btn !py-1.5 !px-3 text-xs self-start sm:self-auto"
               >
                 <X className="w-3.5 h-3.5" />
                 <span>مسح الفلاتر</span>
@@ -510,7 +510,7 @@ export default function TravelRecordsAndPortsPage() {
                     type="button"
                     onClick={() => setMovementFilter(tab.value)}
                     aria-pressed={movementFilter === tab.value}
-                    className={`v22-pill-btn !border-0 !py-1 !px-2.5 text-[11px] ${
+                    className={`hw-pill-btn !border-0 !py-1 !px-2.5 text-[11px] ${
                       movementFilter === tab.value ? "is-active" : "!bg-transparent"
                     }`}
                   >
@@ -533,7 +533,7 @@ export default function TravelRecordsAndPortsPage() {
         </div>
 
         {/* Table */}
-        <div className="v22-table-wrap rounded-none border-0 shadow-none">
+        <div className="hw-table-wrap rounded-none border-0 shadow-none">
           <table className="w-full text-right text-xs">
             <thead>
               <tr>
@@ -650,7 +650,7 @@ export default function TravelRecordsAndPortsPage() {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
-              transition={{ duration: 0.24, ease: EASE_V22 }}
+              transition={{ duration: 0.24, ease: EASE_SMOOTH }}
               className="bg-white/95 dark:bg-[#052F31]/95 backdrop-blur-xl rounded-3xl p-6 max-w-2xl w-full space-y-5 shadow-2xl border border-[#0C4A4E]/15 dark:border-[#BFE5DF]/20 my-auto max-h-[90vh] overflow-y-auto"
             >
               {/* Modal Header */}
@@ -710,7 +710,7 @@ export default function TravelRecordsAndPortsPage() {
                       type="button"
                       disabled={isScanning || !scannedPassportNumber.trim()}
                       onClick={() => handleScanPassport(scannedPassportNumber)}
-                      className="v22-pill-btn is-active !px-5 text-xs shrink-0 disabled:opacity-50"
+                      className="hw-pill-btn is-active !px-5 text-xs shrink-0 disabled:opacity-50"
                     >
                       {isScanning ? "جاري الفحص..." : "فحص"}
                     </button>
@@ -753,7 +753,7 @@ export default function TravelRecordsAndPortsPage() {
                 </div>
               ) : (
                 /* ONE Clean Selected Passport Summary Card */
-                <div className="v22-glass-subtle rounded-2xl p-4 border border-[#0C4A4E]/15 dark:border-[#BFE5DF]/20 space-y-3">
+                <div className="hw-glass-subtle rounded-2xl p-4 border border-[#0C4A4E]/15 dark:border-[#BFE5DF]/20 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#0C4A4E]/10 dark:border-[#BFE5DF]/12 pb-2.5">
                     <div className="flex items-center gap-2">
                       {activePassport.isWatchlistBanned ? (
@@ -849,7 +849,7 @@ export default function TravelRecordsAndPortsPage() {
                         type="button"
                         onClick={() => setMovementType("Exit")}
                         aria-pressed={movementType === "Exit"}
-                        className={`v22-pill-btn !border-0 !py-2 !px-2 text-xs font-bold ${
+                        className={`hw-pill-btn !border-0 !py-2 !px-2 text-xs font-bold ${
                           movementType === "Exit" ? "is-active" : "!bg-transparent"
                         }`}
                       >
@@ -951,7 +951,7 @@ export default function TravelRecordsAndPortsPage() {
                     <button
                       type="button"
                       onClick={closeMovementModal}
-                      className="v22-pill-btn text-xs"
+                      className="hw-pill-btn text-xs"
                     >
                       إلغاء
                     </button>
@@ -962,7 +962,7 @@ export default function TravelRecordsAndPortsPage() {
                       className={
                         activePassport?.isWatchlistBanned
                           ? "px-5 py-2.5 rounded-full text-xs font-bold transition-all shadow-md flex items-center justify-center gap-2 bg-rose-600 hover:bg-rose-700 text-white disabled:opacity-50 cursor-pointer"
-                          : "v22-coral-btn text-xs disabled:opacity-50"
+                          : "hw-coral-btn text-xs disabled:opacity-50"
                       }
                     >
                       {activePassport?.isWatchlistBanned ? (

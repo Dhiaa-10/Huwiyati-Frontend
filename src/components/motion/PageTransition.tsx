@@ -9,7 +9,7 @@ export interface PageTransitionProps {
   className?: string;
 }
 
-const EASE_V22 = [0.22, 1, 0.36, 1] as const;
+const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 
 /**
  * Smooth fade + subtle upward slide (y: 10 -> 0, 260ms) for portal page switches.
@@ -21,7 +21,7 @@ export function PageTransition({ children, className }: PageTransitionProps) {
     <motion.div
       initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.26, ease: EASE_V22 }}
+      transition={{ duration: 0.26, ease: EASE_SMOOTH }}
       className={cn("w-full", className)}
     >
       {children}
