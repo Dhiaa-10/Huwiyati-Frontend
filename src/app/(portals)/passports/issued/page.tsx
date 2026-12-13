@@ -162,12 +162,6 @@ export default function IssuedPassportsPage() {
 
   const branchId = user?.branchId || "";
 
-  useEffect(() => {
-    loadPassports();
-  }, [statusFilter]);
-
-  useAutoRefresh(loadPassports);
-
   const loadPassports = async () => {
     setLoading(true);
     try {
@@ -182,6 +176,12 @@ export default function IssuedPassportsPage() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    loadPassports();
+  }, [statusFilter]);
+
+  useAutoRefresh(loadPassports);
 
   // Filter passports by branch unless SUPER_ADMIN or user selected "all"
   const branchPassports = React.useMemo(() => {
