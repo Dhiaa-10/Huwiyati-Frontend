@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { civilRegistryService } from "@/lib/api/civilRegistryService";
 import { filesService } from "@/lib/api/filesService";
+import { formatMaritalStatusArabic, splitArabicFullName } from "@/lib/api/citizenMappers";
 import { CitizenCivilRecord } from "@/types/civilRegistry";
 import {
   apiGetCitizenAccountStatus,
@@ -92,30 +93,33 @@ function ActivationsContent() {
       }
 
       if (found) {
-        setHasIdCard(true);
+        setHasIdCard(Boolean(found.idCardIssueDate || found.biometricRegistered));
         found.accountStatus = acc?.hasRegisteredAccount
           ? ((acc.status as CitizenCivilRecord["accountStatus"]) || "PendingActivation")
           : ("PendingActivation" as const);
+        if (!found.phoneNumber && acc?.phoneNumber) found.phoneNumber = acc.phoneNumber;
+        if (!found.email && acc?.email) found.email = acc.email;
         setCitizen(found);
       } else if (acc) {
         setHasIdCard(false);
+        const split = splitArabicFullName(acc.personFullName);
         const fallbackCitizen: CitizenCivilRecord = {
           id: acc.personId || acc.userId || "",
           nationalNumber: acc.nationalNumber,
-          firstName: acc.personFullName?.split(" ")[0] || "",
-          fatherName: acc.personFullName?.split(" ")[1] || "",
-          grandfatherName: acc.personFullName?.split(" ")[2] || "",
-          familyName: acc.personFullName?.split(" ")[3] || "",
+          firstName: split.firstName,
+          fatherName: split.fatherName,
+          grandfatherName: split.grandfatherName,
+          familyName: split.familyName,
           fullName: acc.personFullName || "مواطن مسجل",
-          motherName: "غير مسجل",
-          dateOfBirth: "—",
-          placeOfBirth: "—",
-          gender: "Male",
+          motherName: "",
+          dateOfBirth: "",
+          placeOfBirth: "",
+          gender: "",
           nationality: "يمني",
-          maritalStatus: "Single",
-          bloodType: "—",
-          governorate: "—",
-          district: "—",
+          maritalStatus: "",
+          bloodType: "",
+          governorate: "",
+          district: "",
           addressDetails: "",
           photoUrl: "",
           personStatus: "Active",
@@ -355,39 +359,40 @@ function ActivationsContent() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-2 border-t border-[#E7EEEB] dark:border-[#BFE5DF]/15">
                     <div className="hw-glass-subtle p-2.5">
                       <span className="text-[#6D898A] dark:text-[#BFE5DF]/65 block text-[10px]">اسم الأم:</span>
-                      <strong className="text-[#163D42] dark:text-white">{citizen.motherName}</strong>
+                      <strong className="text-[#163D42] dark:text-white">{citizen.motherName || "—"}</strong>
                     </div>
                     <div className="hw-glass-subtle p-2.5">
                       <span className="text-[#6D898A] dark:text-[#BFE5DF]/65 block text-[10px]">تاريخ ومحل الميلاد:</span>
                       <strong className="text-[#163D42] dark:text-white">
                         <span dir="ltr" className="font-mono inline-block">
                           {formatDate(citizen.dateOfBirth)}
-                        </span>{" "}
-                        ({citizen.placeOfBirth})
+                        </span>
+                        {citizen.placeOfBirth ? ` (${citizen.placeOfBirth})` : ""}
                       </strong>
                     </div>
                     <div className="hw-glass-subtle p-2.5">
                       <span className="text-[#6D898A] dark:text-[#BFE5DF]/65 block text-[10px]">الجنسية والحالة الاجتماعية:</span>
                       <strong className="text-[#163D42] dark:text-white">
-                        {citizen.nationality} - {citizen.maritalStatus === "Married" ? "متزوج" : "أعزب"}
+                        {citizen.nationality || "يمني"}
+                        {citizen.maritalStatus ? ` - ${formatMaritalStatusArabic(citizen.maritalStatus)}` : ""}
                       </strong>
                     </div>
                     <div className="hw-glass-subtle p-2.5">
                       <span className="text-[#6D898A] dark:text-[#BFE5DF]/65 block text-[10px]">فصيلة الدم:</span>
                       <strong className="text-rose-700 dark:text-rose-300 font-mono font-bold">
-                        {citizen.bloodType}
+                        {citizen.bloodType || "—"}
                       </strong>
                     </div>
                     <div className="hw-glass-subtle p-2.5">
                       <span className="text-[#6D898A] dark:text-[#BFE5DF]/65 block text-[10px]">محل الإقامة الحالي:</span>
                       <strong className="text-[#163D42] dark:text-white">
-                        {citizen.governorate} - {citizen.district}
+                        {[citizen.governorate, citizen.district, citizen.addressDetails].filter(Boolean).join(" - ") || "—"}
                       </strong>
                     </div>
                     <div className="hw-glass-subtle p-2.5">
                       <span className="text-[#6D898A] dark:text-[#BFE5DF]/65 block text-[10px]">رقم هاتف التواصل:</span>
                       <strong className="font-mono text-[#163D42] dark:text-white">
-                        {citizen.phoneNumber}
+                        {citizen.phoneNumber || accountInfo?.phoneNumber || "—"}
                       </strong>
                     </div>
                   </div>

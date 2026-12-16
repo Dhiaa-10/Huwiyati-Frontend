@@ -26,10 +26,12 @@ import {
 } from "lucide-react";
 import { civilRegistryService } from "@/lib/api/civilRegistryService";
 import { filesService } from "@/lib/api/filesService";
+import { formatMaritalStatusArabic } from "@/lib/api/citizenMappers";
 import { QrCodeModal } from "@/components/shared/QrCodeModal";
 import {
   FamilySummaryDto,
   FamilyDto,
+  CitizenCivilRecord,
   CreateFamilyCardCommand,
   RenewFamilyCardCommand,
   AddWifeCommand,
@@ -68,6 +70,12 @@ const createEmptyAddWifeForm = () => ({
 const createEmptyRenewFamilyForm = () => ({
   familyNumber: "",
 });
+
+function normalizeDateForInput(val?: string | null): string {
+  if (!val || val === "—") return "";
+  const formatted = formatDate(val);
+  return formatted === "—" ? "" : formatted;
+}
 
 function FamiliesContent() {
   const { user } = useAuth();
@@ -121,17 +129,36 @@ function FamiliesContent() {
 
   // Form: Create Family Card
   const [createForm, setCreateForm] = useState(createEmptyCreateFamilyForm);
+  const [createHusbandCitizen, setCreateHusbandCitizen] = useState<CitizenCivilRecord | null>(null);
+  const [createWifeCitizen, setCreateWifeCitizen] = useState<CitizenCivilRecord | null>(null);
 
   // Form: Add Wife
   const [addWifeForm, setAddWifeForm] = useState(createEmptyAddWifeForm);
+  const [addWifeHusbandCitizen, setAddWifeHusbandCitizen] = useState<CitizenCivilRecord | null>(null);
+  const [addWifeCitizen, setAddWifeCitizen] = useState<CitizenCivilRecord | null>(null);
 
   const [uploadingCreateDoc, setUploadingCreateDoc] = useState(false);
   const [createDocFileName, setCreateDocFileName] = useState("");
   const [uploadingAddWifeDoc, setUploadingAddWifeDoc] = useState(false);
   const [addWifeDocFileName, setAddWifeDocFileName] = useState("");
 
+  const lookupCitizenPreview = async (
+    nid: string,
+    setter: React.Dispatch<React.SetStateAction<CitizenCivilRecord | null>>
+  ) => {
+    const q = nid.trim();
+    if (q.length !== 11) {
+      setter(null);
+      return;
+    }
+    const found = await civilRegistryService.searchCitizenByNationalId(q).catch(() => null);
+    setter(found);
+  };
+
   const openCreateModal = () => {
     setCreateForm(createEmptyCreateFamilyForm());
+    setCreateHusbandCitizen(null);
+    setCreateWifeCitizen(null);
     setCreateDocFileName("");
     setUploadingCreateDoc(false);
     setModalError(null);
@@ -141,6 +168,8 @@ function FamiliesContent() {
   const closeCreateModal = () => {
     setCreateModalOpen(false);
     setCreateForm(createEmptyCreateFamilyForm());
+    setCreateHusbandCitizen(null);
+    setCreateWifeCitizen(null);
     setCreateDocFileName("");
     setUploadingCreateDoc(false);
     setModalError(null);
@@ -148,6 +177,8 @@ function FamiliesContent() {
 
   const openAddWifeModal = () => {
     setAddWifeForm(createEmptyAddWifeForm());
+    setAddWifeHusbandCitizen(null);
+    setAddWifeCitizen(null);
     setAddWifeDocFileName("");
     setUploadingAddWifeDoc(false);
     setModalError(null);
@@ -157,6 +188,8 @@ function FamiliesContent() {
   const closeAddWifeModal = () => {
     setAddWifeModalOpen(false);
     setAddWifeForm(createEmptyAddWifeForm());
+    setAddWifeHusbandCitizen(null);
+    setAddWifeCitizen(null);
     setAddWifeDocFileName("");
     setUploadingAddWifeDoc(false);
     setModalError(null);
@@ -853,10 +886,21 @@ function FamiliesContent() {
                     required
                     maxLength={11}
                     value={createForm.husbandNationalNumber}
-                    onChange={(e) => setCreateForm({ ...createForm, husbandNationalNumber: e.target.value })}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setCreateForm({ ...createForm, husbandNationalNumber: val });
+                      void lookupCitizenPreview(val, setCreateHusbandCitizen);
+                    }}
                     placeholder="01001000001"
                     className={`${inputCls} font-mono`}
                   />
+                  {createHusbandCitizen && (
+                    <p className="mt-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                      {createHusbandCitizen.fullName}
+                      {createHusbandCitizen.dateOfBirth ? ` • الميلاد: ${formatDate(createHusbandCitizen.dateOfBirth)}` : ""}
+                      {createHusbandCitizen.maritalStatus ? ` • ${formatMaritalStatusArabic(createHusbandCitizen.maritalStatus)}` : ""}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -868,10 +912,21 @@ function FamiliesContent() {
                     required
                     maxLength={11}
                     value={createForm.wifeNationalNumber}
-                    onChange={(e) => setCreateForm({ ...createForm, wifeNationalNumber: e.target.value })}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setCreateForm({ ...createForm, wifeNationalNumber: val });
+                      void lookupCitizenPreview(val, setCreateWifeCitizen);
+                    }}
                     placeholder="01001000002"
                     className={`${inputCls} font-mono`}
                   />
+                  {createWifeCitizen && (
+                    <p className="mt-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                      {createWifeCitizen.fullName}
+                      {createWifeCitizen.dateOfBirth ? ` • الميلاد: ${formatDate(createWifeCitizen.dateOfBirth)}` : ""}
+                      {createWifeCitizen.maritalStatus ? ` • ${formatMaritalStatusArabic(createWifeCitizen.maritalStatus)}` : ""}
+                    </p>
+                  )}
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1088,10 +1143,20 @@ function FamiliesContent() {
                     required
                     maxLength={11}
                     value={addWifeForm.husbandNationalNumber}
-                    onChange={(e) => setAddWifeForm({ ...addWifeForm, husbandNationalNumber: e.target.value })}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setAddWifeForm({ ...addWifeForm, husbandNationalNumber: val });
+                      void lookupCitizenPreview(val, setAddWifeHusbandCitizen);
+                    }}
                     placeholder="01001000001"
                     className={`${inputCls} font-mono`}
                   />
+                  {addWifeHusbandCitizen && (
+                    <p className="mt-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                      {addWifeHusbandCitizen.fullName}
+                      {addWifeHusbandCitizen.maritalStatus ? ` • ${formatMaritalStatusArabic(addWifeHusbandCitizen.maritalStatus)}` : ""}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -1103,10 +1168,21 @@ function FamiliesContent() {
                     required
                     maxLength={11}
                     value={addWifeForm.wifeNationalNumber}
-                    onChange={(e) => setAddWifeForm({ ...addWifeForm, wifeNationalNumber: e.target.value })}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setAddWifeForm({ ...addWifeForm, wifeNationalNumber: val });
+                      void lookupCitizenPreview(val, setAddWifeCitizen);
+                    }}
                     placeholder="01001000002"
                     className={`${inputCls} font-mono`}
                   />
+                  {addWifeCitizen && (
+                    <p className="mt-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                      {addWifeCitizen.fullName}
+                      {addWifeCitizen.dateOfBirth ? ` • الميلاد: ${formatDate(addWifeCitizen.dateOfBirth)}` : ""}
+                      {addWifeCitizen.maritalStatus ? ` • ${formatMaritalStatusArabic(addWifeCitizen.maritalStatus)}` : ""}
+                    </p>
+                  )}
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1272,6 +1348,20 @@ function FamiliesContent() {
                     placeholder="02001000001"
                     className={`${inputCls} font-mono`}
                   />
+                  {(() => {
+                    const matchedFam = families.find(
+                      (f) => f.familyNumber.trim() === renewForm.familyNumber.trim()
+                    );
+                    if (!matchedFam) return null;
+                    return (
+                      <div className="mt-2 p-2.5 rounded-xl bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-700/40 text-[11px] text-emerald-900 dark:text-emerald-200">
+                        <div className="font-bold">رب الأسرة: {matchedFam.headOfFamilyFullName}</div>
+                        <div className="font-mono mt-0.5">
+                          الانتهاء: {formatDate(matchedFam.expiryDate)} • الأفراد: {matchedFam.activeMembersCount}
+                        </div>
+                      </div>
+                    );
+                  })()}
                 </div>
 
                 {modalError && (
@@ -1707,7 +1797,7 @@ function FamiliesContent() {
                                     ? m.status
                                     : "Active"
                                 );
-                                setLeftAtDate("");
+                                setLeftAtDate(normalizeDateForInput(m.leftAt));
                               }}
                               className="hw-pill-btn !px-3 !py-1.5 text-[11px]"
                             >

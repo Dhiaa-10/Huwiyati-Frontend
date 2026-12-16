@@ -29,12 +29,19 @@ import { civilRegistryService } from "@/lib/api/civilRegistryService";
 import { apiGetCitizenAccountStatus } from "@/lib/api/authService";
 import { filesService } from "@/lib/api/filesService";
 import {
+  normalizeBloodGroupCode,
+  normalizeMaritalStatus,
+  splitArabicFullName,
+} from "@/lib/api/citizenMappers";
+import {
   NationalIdCardDto,
   IssueNationalIdCardCommand,
   RenewNationalIdCardCommand,
   UpdatePersonDataCommand,
+  CitizenCivilRecord,
   GenderType,
   MaritalStatusType,
+  BLOOD_GROUP_OPTIONS,
 } from "@/types/civilRegistry";
 import { useAuth } from "@/context/AuthContext";
 import { useNotification } from "@/context/NotificationContext";
@@ -141,6 +148,49 @@ function normalizeDateForInput(val?: string | null): string {
   return formatted === "—" ? "" : formatted;
 }
 
+function cleanField(val?: string | null): string {
+  if (!val) return "";
+  const trimmed = val.trim();
+  if (trimmed === "—" || trimmed === "-" || trimmed === "غير محدد") return "";
+  return trimmed;
+}
+
+function buildEditFormFromSources(
+  nationalNumber: string,
+  citizen?: CitizenCivilRecord | null,
+  card?: NationalIdCardDto | null
+): EditFormState {
+  const fullName = cleanField(citizen?.fullName) || cleanField(card?.fullName);
+  const split = splitArabicFullName(fullName);
+
+  const firstName = cleanField(citizen?.firstName) || cleanField(card?.firstName) || split.firstName;
+  const fatherName = cleanField(citizen?.fatherName) || cleanField(card?.fatherName) || split.fatherName;
+  const grandfatherName =
+    cleanField(citizen?.grandfatherName) || cleanField(card?.grandfatherName) || split.grandfatherName;
+  const familyName = cleanField(citizen?.familyName) || cleanField(card?.familyName) || split.familyName;
+
+  return {
+    nationalNumber: nationalNumber.trim(),
+    firstName,
+    fatherName,
+    grandfatherName,
+    familyName,
+    dateOfBirth:
+      normalizeDateForInput(citizen?.dateOfBirth) || normalizeDateForInput(card?.dateOfBirth),
+    placeOfBirth: cleanField(citizen?.placeOfBirth) || cleanField(card?.placeOfBirth),
+    maritalStatus: normalizeMaritalStatus(citizen?.maritalStatus || card?.maritalStatus),
+    bloodGroup: normalizeBloodGroupCode(
+      citizen?.bloodGroup || citizen?.bloodType || card?.bloodGroup || card?.bloodType
+    ),
+    governorate: cleanField(citizen?.governorate) || cleanField(card?.governorate),
+    district: cleanField(citizen?.district) || cleanField(card?.district),
+    addressDetails: cleanField(citizen?.addressDetails) || cleanField(card?.addressDetails),
+    photoUrl:
+      cleanField(card?.rawPhotoUrl || card?.photoUrl) ||
+      cleanField(citizen?.rawPhotoUrl || citizen?.photoUrl),
+  };
+}
+
 function IdCardsContent() {
   const { user } = useAuth();
   const { toast } = useNotification();
@@ -169,8 +219,15 @@ function IdCardsContent() {
     hasActiveCard: boolean;
     hasAccount: boolean;
     accountStatus?: string | null;
+    dateOfBirth?: string;
+    placeOfBirth?: string;
+    bloodType?: string;
+    governorate?: string;
+    district?: string;
+    addressDetails?: string;
   } | null>(null);
   const [renewModalOpen, setRenewModalOpen] = useState(false);
+  const [searchingCitizenForRenew, setSearchingCitizenForRenew] = useState(false);
   const [viewCardModal, setViewCardModal] = useState<NationalIdCardDto | null>(null);
   const [qrModalCard, setQrModalCard] = useState<NationalIdCardDto | null>(null);
   const [historyModalOpen, setHistoryModalOpen] = useState(false);
@@ -232,6 +289,7 @@ function IdCardsContent() {
     setRenewForm(createEmptyRenewForm());
     setModalError(null);
     setUploadingRenewPhoto(false);
+    setSearchingCitizenForRenew(false);
   };
 
   const closeEditModal = () => {
@@ -239,6 +297,7 @@ function IdCardsContent() {
     setEditForm(createEmptyEditForm());
     setModalError(null);
     setUploadingEditPhoto(false);
+    setSearchingCitizenForEdit(false);
   };
 
   // Helper: Calculate Days Remaining until card expiry
@@ -273,46 +332,27 @@ function IdCardsContent() {
     setModalError(null);
     setUploadingEditPhoto(false);
     if (card) {
-      const parts = card.fullName ? card.fullName.trim().split(/\s+/) : [];
-      setEditForm({
-        nationalNumber: card.nationalNumber,
-        firstName: (card as any).firstName || parts[0] || "",
-        fatherName: (card as any).fatherName || parts[1] || "",
-        grandfatherName: (card as any).grandfatherName || parts[2] || parts[1] || "",
-        familyName:
-          (card as any).familyName ||
-          (parts.length > 3 ? parts.slice(3).join(" ") : parts[parts.length - 1] || ""),
-        dateOfBirth: normalizeDateForInput(card.dateOfBirth),
-        placeOfBirth: card.placeOfBirth && card.placeOfBirth !== "—" ? card.placeOfBirth : "",
-        maritalStatus: (card.maritalStatus as MaritalStatusType) || "",
-        bloodGroup: card.bloodGroup || "",
-        governorate: card.governorate && card.governorate !== "—" ? card.governorate : "",
-        district: card.district && card.district !== "—" ? card.district : "",
-        addressDetails: card.addressDetails || "",
-        photoUrl: card.photoUrl || "",
-      });
+      setEditForm(buildEditFormFromSources(card.nationalNumber, null, card));
+      setSearchingCitizenForEdit(true);
 
       civilRegistryService
         .searchCitizenByNationalId(card.nationalNumber)
         .then((c) => {
           if (c) {
-            setEditForm((prev) => ({
-              ...prev,
-              firstName: prev.firstName || c.firstName,
-              fatherName: prev.fatherName || c.fatherName,
-              grandfatherName: prev.grandfatherName || c.grandfatherName,
-              familyName: prev.familyName || c.familyName,
-              dateOfBirth: normalizeDateForInput(c.dateOfBirth) || prev.dateOfBirth,
-              placeOfBirth: c.placeOfBirth && c.placeOfBirth !== "—" ? c.placeOfBirth : prev.placeOfBirth,
-              maritalStatus: (c.maritalStatus as MaritalStatusType) || prev.maritalStatus,
-              governorate: c.governorate && c.governorate !== "—" ? c.governorate : prev.governorate,
-              district: c.district && c.district !== "—" ? c.district : prev.district,
-              addressDetails: c.addressDetails || prev.addressDetails,
-              photoUrl: prev.photoUrl || c.photoUrl || "",
-            }));
+            setEditForm((prev) => {
+              if (prev.nationalNumber.trim() !== card.nationalNumber.trim()) return prev;
+              const merged = buildEditFormFromSources(card.nationalNumber, c, card);
+              return {
+                ...merged,
+                photoUrl: prev.photoUrl || merged.photoUrl,
+              };
+            });
           }
         })
-        .catch(() => {});
+        .catch(() => {})
+        .finally(() => {
+          setSearchingCitizenForEdit(false);
+        });
     } else {
       setEditForm(createEmptyEditForm());
     }
@@ -320,45 +360,22 @@ function IdCardsContent() {
   };
 
   const handleSearchCitizenForEdit = async (natNum: string) => {
-    if (!natNum || natNum.trim().length !== 11) {
+    const q = natNum.trim();
+    if (!q || q.length !== 11) {
       showNotification("error", "يرجى إدخال رقم وطني صحيح مكون من 11 رقماً.");
       return;
     }
     setSearchingCitizenForEdit(true);
     setModalError(null);
     try {
-      const matched = cards.find((c) => c.nationalNumber === natNum.trim());
-      const citizen = await civilRegistryService.searchCitizenByNationalId(natNum.trim());
-      if (citizen) {
-        setEditForm((prev) => ({
-          ...prev,
-          firstName: citizen.firstName || (matched ? matched.fullName.split(" ")[0] : prev.firstName),
-          fatherName: citizen.fatherName || (matched ? matched.fullName.split(" ")[1] : prev.fatherName),
-          grandfatherName:
-            citizen.grandfatherName || (matched ? matched.fullName.split(" ")[2] : prev.grandfatherName),
-          familyName: citizen.familyName || (matched ? matched.fullName.split(" ")[3] : prev.familyName),
-          dateOfBirth: normalizeDateForInput(citizen.dateOfBirth) || prev.dateOfBirth,
-          placeOfBirth:
-            citizen.placeOfBirth && citizen.placeOfBirth !== "—" ? citizen.placeOfBirth : prev.placeOfBirth,
-          maritalStatus: (citizen.maritalStatus as MaritalStatusType) || prev.maritalStatus,
-          governorate:
-            citizen.governorate && citizen.governorate !== "—" ? citizen.governorate : prev.governorate,
-          district: citizen.district && citizen.district !== "—" ? citizen.district : prev.district,
-          addressDetails: citizen.addressDetails || prev.addressDetails,
-          photoUrl: citizen.photoUrl || (matched ? matched.photoUrl || "" : prev.photoUrl),
-        }));
-        showNotification("info", `تم استرجاع بيانات المواطن: ${citizen.fullName}`);
-      } else if (matched) {
-        const parts = matched.fullName.trim().split(/\s+/);
-        setEditForm((prev) => ({
-          ...prev,
-          firstName: parts[0] || "",
-          fatherName: parts[1] || "",
-          grandfatherName: parts[2] || parts[1] || "",
-          familyName: parts.length > 3 ? parts.slice(3).join(" ") : parts[parts.length - 1] || "",
-          photoUrl: matched.photoUrl || "",
-        }));
-        showNotification("info", `تم استرجاع بيانات البطاقة: ${matched.fullName}`);
+      const matched = cards.find((c) => c.nationalNumber.trim() === q);
+      const citizen = await civilRegistryService.searchCitizenByNationalId(q);
+      if (citizen || matched) {
+        setEditForm((prev) =>
+          prev.nationalNumber.trim() === q ? buildEditFormFromSources(q, citizen, matched) : prev
+        );
+        const displayName = citizen?.fullName || matched?.fullName || q;
+        showNotification("info", `تم استرجاع بيانات المواطن: ${displayName}`);
       } else {
         showNotification("error", "لم يتم العثور على قيد مواطن نشط بهذا الرقم الوطني.");
       }
@@ -418,10 +435,22 @@ function IdCardsContent() {
             ? {
                 ...c,
                 ...updated,
+                firstName: updated?.firstName || cmd.firstName,
+                fatherName: updated?.fatherName || cmd.fatherName,
+                grandfatherName: updated?.grandfatherName || cmd.grandfatherName,
+                familyName: updated?.familyName || cmd.familyName,
                 fullName:
                   updated?.fullName ||
                   `${cmd.firstName} ${cmd.fatherName} ${cmd.grandfatherName} ${cmd.familyName}`.trim(),
-                photoUrl: cmd.photoUrl !== undefined ? cmd.photoUrl : c.photoUrl,
+                dateOfBirth: updated?.dateOfBirth || cmd.dateOfBirth,
+                placeOfBirth: updated?.placeOfBirth || cmd.placeOfBirth,
+                maritalStatus: updated?.maritalStatus || cmd.maritalStatus,
+                bloodGroup: updated?.bloodGroup || cmd.bloodGroup,
+                governorate: updated?.governorate || cmd.governorate,
+                district: updated?.district || cmd.district,
+                addressDetails: updated?.addressDetails || cmd.addressDetails,
+                photoUrl: updated?.photoUrl ?? (cmd.photoUrl !== undefined ? cmd.photoUrl : c.photoUrl),
+                rawPhotoUrl: updated?.rawPhotoUrl ?? (cmd.photoUrl !== undefined ? cmd.photoUrl : c.rawPhotoUrl),
               }
             : c
         )
@@ -442,18 +471,61 @@ function IdCardsContent() {
     }
   };
 
+  const handleSearchCitizenForRenew = async (natNum: string, silent = false) => {
+    const q = natNum.trim();
+    if (!q || q.length !== 11) {
+      if (!silent) {
+        showNotification("error", "يرجى إدخال رقم وطني صحيح مكون من 11 رقماً.");
+      }
+      return;
+    }
+    setSearchingCitizenForRenew(true);
+    if (!silent) setModalError(null);
+    try {
+      const matched = cards.find((c) => c.nationalNumber.trim() === q);
+      const citizen = await civilRegistryService.searchCitizenByNationalId(q);
+      if (citizen || matched) {
+        setRenewForm((prev) => {
+          if (prev.nationalNumber.trim() !== q) return prev;
+          return {
+            nationalNumber: q,
+            maritalStatus: normalizeMaritalStatus(citizen?.maritalStatus || matched?.maritalStatus),
+            governorate: cleanField(citizen?.governorate) || cleanField(matched?.governorate),
+            district: cleanField(citizen?.district) || cleanField(matched?.district),
+            addressDetails: cleanField(citizen?.addressDetails) || cleanField(matched?.addressDetails),
+            photoUrl:
+              cleanField(matched?.rawPhotoUrl || matched?.photoUrl) ||
+              cleanField(citizen?.rawPhotoUrl || citizen?.photoUrl),
+          };
+        });
+        if (!silent) {
+          showNotification("info", `تم استرجاع بيانات المواطن: ${citizen?.fullName || matched?.fullName || q}`);
+        }
+      } else if (!silent) {
+        showNotification("error", "لم يتم العثور على قيد مواطن بهذا الرقم الوطني.");
+      }
+    } catch {
+      if (!silent) {
+        showNotification("error", "فشل استرجاع بيانات المواطن.");
+      }
+    } finally {
+      setSearchingCitizenForRenew(false);
+    }
+  };
+
   const handleOpenRenew = (card?: NationalIdCardDto) => {
     setModalError(null);
     setUploadingRenewPhoto(false);
     if (card) {
       setRenewForm({
         nationalNumber: card.nationalNumber,
-        maritalStatus: (card.maritalStatus as MaritalStatusType) || "",
-        governorate: card.governorate && card.governorate !== "—" ? card.governorate : "",
-        district: card.district && card.district !== "—" ? card.district : "",
-        addressDetails: card.addressDetails || "",
-        photoUrl: card.photoUrl || "",
+        maritalStatus: normalizeMaritalStatus(card.maritalStatus),
+        governorate: cleanField(card.governorate),
+        district: cleanField(card.district),
+        addressDetails: cleanField(card.addressDetails),
+        photoUrl: cleanField(card.rawPhotoUrl || card.photoUrl),
       });
+      void handleSearchCitizenForRenew(card.nationalNumber, true);
     } else {
       setRenewForm(createEmptyRenewForm());
     }
@@ -524,25 +596,43 @@ function IdCardsContent() {
     setModalError(null);
     setExistingPersonLookup(null);
     try {
-      const [statusRes, historyCards] = await Promise.all([
-        apiGetCitizenAccountStatus(q),
+      const [statusRes, historyCards, citizenRecord] = await Promise.all([
+        apiGetCitizenAccountStatus(q).catch(() => null),
         civilRegistryService.getNationalIdCardHistory(q).catch(() => []),
+        civilRegistryService.searchCitizenByNationalId(q).catch(() => null),
       ]);
 
-      if (!statusRes.isSuccess || !statusRes.data) {
-        showNotification("error", statusRes.message || "لم يتم العثور على قيد مدني بهذا الرقم الوطني.");
+      const acc = statusRes && statusRes.isSuccess && statusRes.data ? statusRes.data : null;
+      if (!acc && !citizenRecord) {
+        showNotification("error", statusRes?.message || "لم يتم العثور على قيد مدني بهذا الرقم الوطني.");
         return;
       }
 
+      const personId = acc?.personId || citizenRecord?.id || "";
+      const fullName = acc?.personFullName || citizenRecord?.fullName || "";
       const hasActiveCard = historyCards.some((c) => c.status === "Active");
       setExistingPersonLookup({
-        personId: statusRes.data.personId,
-        fullName: statusRes.data.personFullName,
-        nationalNumber: statusRes.data.nationalNumber,
+        personId,
+        fullName,
+        nationalNumber: acc?.nationalNumber || citizenRecord?.nationalNumber || q,
         hasActiveCard,
-        hasAccount: statusRes.data.hasRegisteredAccount,
-        accountStatus: statusRes.data.status,
+        hasAccount: Boolean(acc?.hasRegisteredAccount),
+        accountStatus: acc?.status,
+        dateOfBirth: citizenRecord?.dateOfBirth || undefined,
+        placeOfBirth: citizenRecord?.placeOfBirth || undefined,
+        bloodType: citizenRecord?.bloodType || undefined,
+        governorate: citizenRecord?.governorate || undefined,
+        district: citizenRecord?.district || undefined,
+        addressDetails: citizenRecord?.addressDetails || undefined,
       });
+
+      const existingPhoto = cleanField(citizenRecord?.rawPhotoUrl || citizenRecord?.photoUrl);
+      if (existingPhoto) {
+        setIssueForm((prev) => ({
+          ...prev,
+          photoUrl: prev.photoUrl || existingPhoto,
+        }));
+      }
 
       if (hasActiveCard) {
         setModalError(
@@ -1233,6 +1323,27 @@ function IdCardsContent() {
                             ? ` • حالة الحساب: ${existingPersonLookup.accountStatus}`
                             : " • غير مسجل بالتطبيق بعد"}
                         </p>
+                        {(existingPersonLookup.dateOfBirth ||
+                          existingPersonLookup.placeOfBirth ||
+                          existingPersonLookup.bloodType ||
+                          existingPersonLookup.governorate) && (
+                          <p className="text-[11px] mt-1 opacity-90">
+                            {existingPersonLookup.dateOfBirth && (
+                              <>
+                                الميلاد:{" "}
+                                <span dir="ltr" className="font-mono inline-block">
+                                  {formatDate(existingPersonLookup.dateOfBirth)}
+                                </span>
+                              </>
+                            )}
+                            {existingPersonLookup.placeOfBirth && ` (${existingPersonLookup.placeOfBirth})`}
+                            {existingPersonLookup.bloodType && ` • الفصيلة: ${existingPersonLookup.bloodType}`}
+                            {existingPersonLookup.governorate &&
+                              ` • السكن: ${existingPersonLookup.governorate}${
+                                existingPersonLookup.district ? ` - ${existingPersonLookup.district}` : ""
+                              }`}
+                          </p>
+                        )}
                       </div>
                     )}
                   </div>
@@ -1611,15 +1722,36 @@ function IdCardsContent() {
                   <label className="block text-xs font-bold text-[#163D42] dark:text-[#BFE5DF] mb-1">
                     الرقم الوطني للمواطن (11 خانة) *
                   </label>
-                  <input
-                    type="text"
-                    required
-                    maxLength={11}
-                    value={renewForm.nationalNumber}
-                    onChange={(e) => setRenewForm({ ...renewForm, nationalNumber: e.target.value })}
-                    placeholder="مثال: 01001000001"
-                    className={`${inputCls} font-mono`}
-                  />
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      required
+                      maxLength={11}
+                      value={renewForm.nationalNumber}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setRenewForm({ ...renewForm, nationalNumber: val });
+                        if (val.trim().length === 11) {
+                          void handleSearchCitizenForRenew(val, true);
+                        }
+                      }}
+                      placeholder="مثال: 01001000001"
+                      className={`${inputCls} flex-1 font-mono`}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => handleSearchCitizenForRenew(renewForm.nationalNumber)}
+                      disabled={searchingCitizenForRenew || renewForm.nationalNumber.trim().length !== 11}
+                      className="hw-coral-btn !px-3.5 !py-2 shrink-0"
+                    >
+                      {searchingCitizenForRenew ? (
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      ) : (
+                        <Search className="w-3.5 h-3.5" />
+                      )}
+                      <span>استرجاع البيانات</span>
+                    </button>
+                  </div>
                 </div>
 
                 <div>
@@ -2114,14 +2246,21 @@ function IdCardsContent() {
                       required
                       maxLength={11}
                       value={editForm.nationalNumber}
-                      onChange={(e) => setEditForm({ ...editForm, nationalNumber: e.target.value })}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        const prevTrimmed = editForm.nationalNumber.trim();
+                        setEditForm({ ...editForm, nationalNumber: val });
+                        if (val.trim().length === 11 && val.trim() !== prevTrimmed) {
+                          void handleSearchCitizenForEdit(val);
+                        }
+                      }}
                       placeholder="مثال: 01011135650"
                       className={`${inputCls} flex-1 font-mono font-bold`}
                     />
                     <button
                       type="button"
                       onClick={() => handleSearchCitizenForEdit(editForm.nationalNumber)}
-                      disabled={searchingCitizenForEdit || editForm.nationalNumber.length !== 11}
+                      disabled={searchingCitizenForEdit || editForm.nationalNumber.trim().length !== 11}
                       className="hw-coral-btn !px-4 !py-2"
                     >
                       {searchingCitizenForEdit ? (
@@ -2304,14 +2443,11 @@ function IdCardsContent() {
                       className={inputCls}
                     >
                       <option value="">اختر فصيلة الدم...</option>
-                      <option value="OPositive">O+</option>
-                      <option value="ONegative">O-</option>
-                      <option value="APositive">A+</option>
-                      <option value="ANegative">A-</option>
-                      <option value="BPositive">B+</option>
-                      <option value="BNegative">B-</option>
-                      <option value="ABPositive">AB+</option>
-                      <option value="ABNegative">AB-</option>
+                      {BLOOD_GROUP_OPTIONS.map((bg) => (
+                        <option key={bg.code} value={bg.code}>
+                          {bg.label}
+                        </option>
+                      ))}
                     </select>
                   </div>
                 </div>
