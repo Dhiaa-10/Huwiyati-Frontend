@@ -69,7 +69,6 @@ export interface PassportRequest {
   branchName: string;
   status: "Pending" | "UnderReview" | "Approved" | "Rejected" | "Printed" | "Cancelled";
   previousPassportNumber?: string;
-  urgentPriority: boolean; // المستعجل
   fee: number;
   isPaid: boolean;
   submissionDate: string;
@@ -167,7 +166,6 @@ export interface AddTravelRecordCommand {
 
 export interface PassportRequestFilterParams extends PaginationParams {
   status?: string;
-  urgentOnly?: boolean;
   branchId?: string;
 }
 

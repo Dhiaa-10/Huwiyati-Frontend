@@ -64,7 +64,6 @@ function mapBackendToPassportRequest(dto: ServiceRequestDto): PassportRequest {
     branchName: dto.branchName || "مصلحة الهجرة والجوازات",
     status,
     previousPassportNumber: parsed.previousPassportNumber || undefined,
-    urgentPriority: parsed.urgentPriority ?? false,
     fee: parsed.fee ? Number(parsed.fee) : 0,
     isPaid: parsed.isPaid ?? true,
     submissionDate: dto.submissionDate || dto.createdAt,
@@ -495,11 +494,7 @@ class LivePassportsService implements IPassportsService {
       });
 
       if (backendRes.items && backendRes.items.length > 0) {
-        let mapped = backendRes.items.map(mapBackendToPassportRequest);
-
-        if (params?.urgentOnly) {
-          mapped = mapped.filter((r) => r.urgentPriority);
-        }
+        const mapped = backendRes.items.map(mapBackendToPassportRequest);
 
         return {
           items: mapped,

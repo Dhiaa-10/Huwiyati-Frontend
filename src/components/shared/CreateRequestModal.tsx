@@ -108,7 +108,6 @@ export function CreateRequestModal({
   // 2. Passport Renewal
   const [passportType, setPassportType] = useState<string>("");
   const [previousPassportNumber, setPreviousPassportNumber] = useState("");
-  const [urgentPriority, setUrgentPriority] = useState(false);
 
   // 3. Family Card Renewal
   const [familyNumber, setFamilyNumber] = useState("");
@@ -149,7 +148,6 @@ export function CreateRequestModal({
     setAddressDetails("");
     setPassportType("");
     setPreviousPassportNumber("");
-    setUrgentPriority(false);
     setFamilyNumber("");
     setFatherNationalNumber("");
     setMotherNationalNumber("");
@@ -396,7 +394,6 @@ export function CreateRequestModal({
         previousPassportNumber: previousPassportNumber.trim() || undefined,
         photoUrl: photoUrl || undefined,
         documentUrl: documentUrl || undefined,
-        urgentPriority,
         issuingBranchId: selectedBranchId,
       };
     } else if (sCode === "FAMILY_CARD_RENEWAL") {
@@ -895,20 +892,6 @@ export function CreateRequestModal({
                       </p>
                     </div>
                   </div>
-                </div>
-
-                <div className="md:col-span-2 pt-2">
-                  <label className="flex items-center gap-2 cursor-pointer select-none">
-                    <input
-                      type="checkbox"
-                      checked={urgentPriority}
-                      onChange={(e) => setUrgentPriority(e.target.checked)}
-                      className="rounded border-rose-300 text-rose-600 focus:ring-rose-500"
-                    />
-                    <span className="font-bold text-rose-700">
-                      معاملة مستعجلة (تسريع إجراءات التدقيق والطباعة)
-                    </span>
-                  </label>
                 </div>
               </div>
             )}
