@@ -19,6 +19,8 @@
 
 import { apiClient } from "./client";
 import { translateBackendError } from "@/lib/utils/errorTranslator";
+import { filesService } from "./filesService";
+import { formatBloodGroupDisplay } from "./citizenMappers";
 import {
   MedicalRecord,
   HospitalDashboardMetrics,
@@ -27,6 +29,16 @@ import {
   AddChronicDiseaseDto,
   ToggleVisibilityDto,
 } from "@/types/hospitals";
+
+function normalizeMedicalRecord(rec: MedicalRecord): MedicalRecord {
+  return {
+    ...rec,
+    bloodGroup: formatBloodGroupDisplay(rec.bloodGroup) || rec.bloodGroup,
+    patientPhotoUrl: rec.patientPhotoUrl
+      ? filesService.getFullUrl(rec.patientPhotoUrl)
+      : undefined,
+  };
+}
 
 /** Thrown when a backend endpoint is not yet implemented or unavailable */
 export class ServiceUnavailableError extends Error {
@@ -65,7 +77,7 @@ class HttpHospitalService implements IHospitalService {
         "/api/hospitals/records",
         search ? { search } : undefined
       );
-      return res.data ?? [];
+      return (res.data ?? []).map(normalizeMedicalRecord);
     } catch (err: unknown) {
       const msg = translateBackendError(err instanceof Error ? err.message : String(err));
       throw new ServiceUnavailableError(`GET /api/hospitals/records — ${msg}`);
@@ -75,7 +87,7 @@ class HttpHospitalService implements IHospitalService {
   async getMedicalRecordByNationalNumber(nid: string): Promise<MedicalRecord | null> {
     try {
       const res = await apiClient.get<MedicalRecord>(`/api/hospitals/records/${nid}`);
-      return res.data ?? null;
+      return res.data ? normalizeMedicalRecord(res.data) : null;
     } catch (err: unknown) {
       const msg = translateBackendError(err instanceof Error ? err.message : String(err));
       throw new ServiceUnavailableError(`GET /api/hospitals/records/${nid} — ${msg}`);
@@ -85,7 +97,7 @@ class HttpHospitalService implements IHospitalService {
   async addDiagnosis(dto: AddDiagnosisDto): Promise<MedicalRecord> {
     try {
       const res = await apiClient.post<MedicalRecord>("/api/hospitals/records/diagnoses", dto);
-      return res.data;
+      return normalizeMedicalRecord(res.data);
     } catch (err: unknown) {
       const msg = translateBackendError(err instanceof Error ? err.message : String(err));
       throw new ServiceUnavailableError(`POST /api/hospitals/records/diagnoses — ${msg}`);
@@ -95,7 +107,7 @@ class HttpHospitalService implements IHospitalService {
   async addOperation(dto: AddOperationDto): Promise<MedicalRecord> {
     try {
       const res = await apiClient.post<MedicalRecord>("/api/hospitals/records/operations", dto);
-      return res.data;
+      return normalizeMedicalRecord(res.data);
     } catch (err: unknown) {
       const msg = translateBackendError(err instanceof Error ? err.message : String(err));
       throw new ServiceUnavailableError(`POST /api/hospitals/records/operations — ${msg}`);
@@ -105,7 +117,7 @@ class HttpHospitalService implements IHospitalService {
   async addChronicDisease(dto: AddChronicDiseaseDto): Promise<MedicalRecord> {
     try {
       const res = await apiClient.post<MedicalRecord>("/api/hospitals/records/chronic-diseases", dto);
-      return res.data;
+      return normalizeMedicalRecord(res.data);
     } catch (err: unknown) {
       const msg = translateBackendError(err instanceof Error ? err.message : String(err));
       throw new ServiceUnavailableError(`POST /api/hospitals/records/chronic-diseases — ${msg}`);
@@ -118,7 +130,7 @@ class HttpHospitalService implements IHospitalService {
         `/api/hospitals/records/${dto.recordId}/visibility`,
         dto
       );
-      return res.data;
+      return normalizeMedicalRecord(res.data);
     } catch (err: unknown) {
       const msg = translateBackendError(err instanceof Error ? err.message : String(err));
       throw new ServiceUnavailableError(

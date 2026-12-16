@@ -8,6 +8,8 @@
 
 import { apiClient } from "./client";
 import { translateBackendError } from "@/lib/utils/errorTranslator";
+import { filesService } from "./filesService";
+import { formatBloodGroupDisplay } from "./citizenMappers";
 import {
   Vehicle,
   DrivingLicense,
@@ -18,6 +20,25 @@ import {
   IssueDrivingLicenseDto,
   RegisterVehicleDto,
 } from "@/types/traffic";
+
+function normalizeDrivingLicense(lic: DrivingLicense): DrivingLicense {
+  const rawPhoto = lic.rawPhotoUrl || lic.photoUrl || "";
+  return {
+    ...lic,
+    bloodGroup: formatBloodGroupDisplay(lic.bloodGroup) || lic.bloodGroup,
+    photoUrl: rawPhoto ? filesService.getFullUrl(rawPhoto) : "",
+    rawPhotoUrl: rawPhoto || undefined,
+  };
+}
+
+function normalizeVehicle(v: Vehicle): Vehicle {
+  return {
+    ...v,
+    currentOwnerPhotoUrl: v.currentOwnerPhotoUrl
+      ? filesService.getFullUrl(v.currentOwnerPhotoUrl)
+      : undefined,
+  };
+}
 
 export class TrafficServiceUnavailableError extends Error {
   constructor(endpoint: string) {
@@ -63,7 +84,7 @@ class HttpTrafficService implements ITrafficService {
   async getVehicles(search?: string, governorate?: string): Promise<Vehicle[]> {
     try {
       const res = await apiClient.get<Vehicle[]>("/api/v1/traffic/vehicles", { search, governorate });
-      return res.data ?? [];
+      return (res.data ?? []).map(normalizeVehicle);
     } catch {
       return [];
     }
@@ -72,7 +93,7 @@ class HttpTrafficService implements ITrafficService {
   async getVehicleByPlate(plateNumber: string): Promise<Vehicle | null> {
     try {
       const res = await apiClient.get<Vehicle>(`/api/v1/traffic/vehicles/${plateNumber}`);
-      return res.data ?? null;
+      return res.data ? normalizeVehicle(res.data) : null;
     } catch {
       return null;
     }
@@ -81,7 +102,7 @@ class HttpTrafficService implements ITrafficService {
   async registerVehicle(dto: RegisterVehicleDto): Promise<Vehicle> {
     try {
       const res = await apiClient.post<Vehicle>("/api/v1/traffic/vehicles", dto);
-      return res.data;
+      return normalizeVehicle(res.data);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
       throw new Error(translateBackendError(msg));
@@ -91,7 +112,7 @@ class HttpTrafficService implements ITrafficService {
   async getDrivingLicenses(search?: string): Promise<DrivingLicense[]> {
     try {
       const res = await apiClient.get<DrivingLicense[]>("/api/v1/traffic/licenses", { search });
-      return res.data ?? [];
+      return (res.data ?? []).map(normalizeDrivingLicense);
     } catch {
       return [];
     }
@@ -100,7 +121,7 @@ class HttpTrafficService implements ITrafficService {
   async getDrivingLicenseByNationalNumber(nid: string): Promise<DrivingLicense | null> {
     try {
       const res = await apiClient.get<DrivingLicense>(`/api/v1/traffic/licenses/${nid}`);
-      return res.data ?? null;
+      return res.data ? normalizeDrivingLicense(res.data) : null;
     } catch {
       return null;
     }
@@ -109,7 +130,7 @@ class HttpTrafficService implements ITrafficService {
   async issueDrivingLicense(dto: IssueDrivingLicenseDto): Promise<DrivingLicense> {
     try {
       const res = await apiClient.post<DrivingLicense>("/api/v1/traffic/licenses", dto);
-      return res.data;
+      return normalizeDrivingLicense(res.data);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
       throw new Error(translateBackendError(msg));

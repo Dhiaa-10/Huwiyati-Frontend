@@ -180,9 +180,22 @@ export interface PersonDto {
   fatherName: string;
   grandfatherName: string;
   familyName: string;
+  fullName?: string;
+  motherName?: string;
   dateOfBirth: string;
+  placeOfBirth?: string;
   governorate: string;
+  district?: string;
+  addressDetails?: string;
   gender: string;
+  bloodGroup?: string | number;
+  maritalStatus?: string | number;
+  nationality?: string;
+  personStatus?: string | number;
+  photoUrl?: string | null;
+  phoneNumber?: string;
+  email?: string;
+  createdAt?: string;
 }
 
 // ─── Branches ──────────────────────────────────────────────────────────────────

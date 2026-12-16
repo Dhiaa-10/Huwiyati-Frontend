@@ -56,6 +56,13 @@ export interface MedicalRecord {
   patientFullName: string;
   patientGender: string;
   patientDateOfBirth: string;
+  patientPlaceOfBirth?: string;
+  patientMaritalStatus?: string;
+  patientGovernorate?: string;
+  patientDistrict?: string;
+  patientAddressDetails?: string;
+  patientPhotoUrl?: string;
+  patientPhone?: string;
   bloodGroup: string;
   allergies?: string[];
   emergencyContactPhone?: string;

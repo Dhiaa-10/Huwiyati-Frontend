@@ -26,6 +26,10 @@ export interface Vehicle {
   currentOwnerNationalId: string;
   currentOwnerFullName: string;
   currentOwnerPhone: string;
+  currentOwnerGovernorate?: string;
+  currentOwnerDistrict?: string;
+  currentOwnerAddressDetails?: string;
+  currentOwnerPhotoUrl?: string;
   licenseNumber: string;
   licenseExpiryDate: string;
   isInspected: boolean; // الفحص الدوري
@@ -41,7 +45,15 @@ export interface DrivingLicense {
   nationalNumber: string;
   fullName: string;
   photoUrl: string;
+  rawPhotoUrl?: string;
   dateOfBirth: string;
+  placeOfBirth?: string;
+  gender?: string;
+  maritalStatus?: string;
+  governorate?: string;
+  district?: string;
+  addressDetails?: string;
+  phoneNumber?: string;
   bloodGroup: string; // e.g. "O+", "A+", "B+"
   licenseNumber: string; // e.g. "DL-2026-0891"
   category: LicenseCategory;

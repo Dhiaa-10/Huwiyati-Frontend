@@ -22,6 +22,8 @@ import {
 import { serviceRequestsService } from "./serviceRequestsService";
 import { filesService } from "./filesService";
 import { ServiceRequestDto, RequestStatus, CreateServiceRequestCommand } from "@/types/serviceRequests";
+import { extractRawPersonFields, toRelativeUploadPath } from "./citizenMappers";
+import { civilRegistryService } from "./civilRegistryService";
 
 function mapBackendToPassportRequest(dto: ServiceRequestDto): PassportRequest {
   const status: PassportRequest["status"] =
@@ -57,7 +59,13 @@ function mapBackendToPassportRequest(dto: ServiceRequestDto): PassportRequest {
     personId: dto.personId,
     nationalNumber: dto.nationalNumber || "",
     fullName: dto.personFullName || "مواطن يمني",
-    photoUrl: parsed.photoUrl ? filesService.getFullUrl(parsed.photoUrl) : "",
+    photoUrl: parsed.photoUrl
+      ? filesService.getFullUrl(parsed.photoUrl)
+      : (dto as any).personPhoto
+      ? filesService.getFullUrl((dto as any).personPhoto)
+      : (dto as any).photoUrl
+      ? filesService.getFullUrl((dto as any).photoUrl)
+      : "",
     serviceType: sType,
     serviceName: dto.serviceTypeName || "جواز سفر إلكتروني",
     branchId: dto.branchId,
@@ -103,15 +111,26 @@ function mapBackendPassportToRecord(dto: BackendPassportDto): PassportRecord {
     Special: "جواز سفر خاص / مهمة",
   };
 
+  const fields = extractRawPersonFields(dto);
+  const rawPhoto = fields.rawPhotoUrl || dto.photoUrl || "";
+
   return {
     id: dto.id,
-    personId: dto.personId,
-    nationalNumber: dto.nationalNumber,
-    fullName: dto.personFullName,
-    motherName: "مسجلة بالسجل المدني",
-    dateOfBirth: "",
-    gender: "Male",
-    photoUrl: filesService.getFullUrl(dto.photoUrl) || "",
+    personId: dto.personId || fields.personId,
+    nationalNumber: dto.nationalNumber || fields.nationalNumber,
+    fullName: dto.personFullName || fields.fullName,
+    motherName: fields.motherName,
+    dateOfBirth: fields.dateOfBirth,
+    placeOfBirth: fields.placeOfBirth || undefined,
+    gender: fields.gender,
+    nationality: fields.nationality || undefined,
+    maritalStatus: fields.maritalStatus || undefined,
+    bloodGroup: fields.bloodType || undefined,
+    governorate: fields.governorate || undefined,
+    district: fields.district || undefined,
+    addressDetails: fields.addressDetails || undefined,
+    photoUrl: rawPhoto ? filesService.getFullUrl(rawPhoto) : "",
+    rawPhotoUrl: rawPhoto || undefined,
     passportNumber: dto.passportNumber,
     passportType: pType,
     passportTypeLabel: typeLabels[pType],
@@ -123,6 +142,31 @@ function mapBackendPassportToRecord(dto: BackendPassportDto): PassportRecord {
     qrPayload: dto.qrCodePayload || `HWY-PASS-${dto.passportNumber}-${dto.nationalNumber}`,
     isWatchlistBanned: false,
     createdAt: dto.createdAt,
+  };
+}
+
+async function enrichPassportWithCitizen(record: PassportRecord): Promise<PassportRecord> {
+  if (!record.nationalNumber) return record;
+  if (record.dateOfBirth && record.gender && record.motherName) return record;
+  const citizen = await civilRegistryService
+    .searchCitizenByNationalId(record.nationalNumber)
+    .catch(() => null);
+  if (!citizen) return record;
+  return {
+    ...record,
+    fullName: record.fullName || citizen.fullName,
+    motherName: record.motherName || citizen.motherName,
+    dateOfBirth: record.dateOfBirth || citizen.dateOfBirth,
+    placeOfBirth: record.placeOfBirth || citizen.placeOfBirth || undefined,
+    gender: record.gender || citizen.gender,
+    nationality: record.nationality || citizen.nationality || undefined,
+    maritalStatus: record.maritalStatus || citizen.maritalStatus || undefined,
+    bloodGroup: record.bloodGroup || citizen.bloodType || undefined,
+    governorate: record.governorate || citizen.governorate || undefined,
+    district: record.district || citizen.district || undefined,
+    addressDetails: record.addressDetails || citizen.addressDetails || undefined,
+    photoUrl: record.photoUrl || citizen.photoUrl,
+    rawPhotoUrl: record.rawPhotoUrl || citizen.rawPhotoUrl,
   };
 }
 
@@ -196,7 +240,8 @@ class LivePassportsService implements IPassportsService {
   public async getPassportById(id: string): Promise<PassportRecord | null> {
     try {
       const res = await apiClient.get<BackendPassportDto>(`/api/v1/passports/${id}`);
-      return res.data ? mapBackendPassportToRecord(res.data) : null;
+      if (!res.data) return null;
+      return enrichPassportWithCitizen(mapBackendPassportToRecord(res.data));
     } catch {
       return null;
     }
@@ -204,17 +249,46 @@ class LivePassportsService implements IPassportsService {
 
   public async getPassportByNumber(passportNumber: string): Promise<PassportRecord | null> {
     const all = await this.getPassports();
-    return all.find((p) => p.passportNumber.toLowerCase() === passportNumber.trim().toLowerCase()) || null;
+    const match =
+      all.find((p) => p.passportNumber.toLowerCase() === passportNumber.trim().toLowerCase()) ||
+      null;
+    return match ? enrichPassportWithCitizen(match) : null;
   }
 
   public async getPassportHistory(nationalNumber: string): Promise<PassportRecord[]> {
-    const res = await apiClient.get<BackendPassportDto[]>(`/api/v1/passports/history/${nationalNumber}`);
-    return (res.data || []).map(mapBackendPassportToRecord);
+    const nid = nationalNumber.trim();
+    const res = await apiClient.get<BackendPassportDto[]>(
+      `/api/v1/passports/history/${encodeURIComponent(nid)}`
+    );
+    const records = (res.data || []).map(mapBackendPassportToRecord);
+    if (records.length === 0) return records;
+    const citizen = await civilRegistryService.searchCitizenByNationalId(nid).catch(() => null);
+    if (!citizen) return records;
+    return records.map((record) => ({
+      ...record,
+      fullName: record.fullName || citizen.fullName,
+      motherName: record.motherName || citizen.motherName,
+      dateOfBirth: record.dateOfBirth || citizen.dateOfBirth,
+      placeOfBirth: record.placeOfBirth || citizen.placeOfBirth || undefined,
+      gender: record.gender || citizen.gender,
+      nationality: record.nationality || citizen.nationality || undefined,
+      maritalStatus: record.maritalStatus || citizen.maritalStatus || undefined,
+      bloodGroup: record.bloodGroup || citizen.bloodType || undefined,
+      governorate: record.governorate || citizen.governorate || undefined,
+      district: record.district || citizen.district || undefined,
+      addressDetails: record.addressDetails || citizen.addressDetails || undefined,
+      photoUrl: record.photoUrl || citizen.photoUrl,
+      rawPhotoUrl: record.rawPhotoUrl || citizen.rawPhotoUrl,
+    }));
   }
 
   public async issuePassport(command: IssuePassportCommand): Promise<BackendPassportDto> {
     try {
-      const res = await apiClient.post<BackendPassportDto>("/api/v1/passports", command);
+      const payload: IssuePassportCommand = {
+        ...command,
+        photoUrl: toRelativeUploadPath(command.photoUrl) ?? null,
+      };
+      const res = await apiClient.post<BackendPassportDto>("/api/v1/passports", payload);
       return res.data!;
     } catch (err: unknown) {
       throw new Error(translateBackendError(err instanceof Error ? err.message : String(err)));
@@ -223,7 +297,11 @@ class LivePassportsService implements IPassportsService {
 
   public async renewPassport(command: RenewPassportCommand): Promise<BackendPassportDto> {
     try {
-      const res = await apiClient.post<BackendPassportDto>("/api/v1/passports/renew", command);
+      const payload: RenewPassportCommand = {
+        ...command,
+        photoUrl: toRelativeUploadPath(command.photoUrl) ?? null,
+      };
+      const res = await apiClient.post<BackendPassportDto>("/api/v1/passports/renew", payload);
       return res.data!;
     } catch (err: unknown) {
       throw new Error(translateBackendError(err instanceof Error ? err.message : String(err)));

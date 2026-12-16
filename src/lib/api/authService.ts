@@ -185,6 +185,7 @@ export interface CitizenAccountStatusDto {
   email?: string | null;
   phoneNumber?: string | null;
   status?: "PendingActivation" | "Active" | "Suspended" | "Deactivated" | string;
+  photoUrl?: string | null;
   createdAt?: string | null;
   activatedAt?: string | null;
 }
@@ -197,6 +198,7 @@ export interface RegisteredUserAccountDto {
   email?: string | null;
   phoneNumber?: string | null;
   status: "PendingActivation" | "Active" | "Suspended" | "Deactivated" | string;
+  photoUrl?: string | null;
   createdAt: string;
   activatedAt?: string | null;
 }
