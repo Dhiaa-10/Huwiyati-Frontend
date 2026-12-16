@@ -34,6 +34,17 @@ import { serviceRequestsService } from "./serviceRequestsService";
 import { ServiceRequestDto, RequestStatus, CreateServiceRequestCommand } from "@/types/serviceRequests";
 import { apiActivateCitizenAccount, apiGetCitizenAccountStatus } from "./authService";
 import { filesService } from "./filesService";
+import {
+  buildCitizenCivilRecordFromSources,
+  extractRawPersonFields,
+  formatBloodGroupDisplay,
+  mapNationalIdCardDto,
+  normalizeGender,
+  toRelativeUploadPath,
+  tryFetchAllPersons,
+  tryFetchBirthCertificates,
+  tryFetchPassportHistory,
+} from "./citizenMappers";
 
 function mapBackendToCivilRequest(dto: ServiceRequestDto): CivilServiceRequest {
   const status: CivilServiceRequest["status"] =
@@ -68,6 +79,8 @@ function mapBackendToCivilRequest(dto: ServiceRequestDto): CivilServiceRequest {
       ? filesService.getFullUrl(parsed.photoUrl)
       : (dto as any).personPhoto
       ? filesService.getFullUrl((dto as any).personPhoto)
+      : (dto as any).photoUrl
+      ? filesService.getFullUrl((dto as any).photoUrl)
       : "",
     serviceTypeId: dto.serviceTypeId,
     serviceName: dto.serviceTypeName || "خدمة السجل المدني",
@@ -184,25 +197,71 @@ class CivilRegistryService {
   // 3. National ID Cards (/api/v1/national-id-cards)
   // ==========================================
 
+  private buildPersonsIndex(persons: any[] | null): {
+    byId: Map<string, any>;
+    byNid: Map<string, any>;
+  } {
+    const byId = new Map<string, any>();
+    const byNid = new Map<string, any>();
+    if (!Array.isArray(persons)) return { byId, byNid };
+    for (const p of persons) {
+      if (p?.id) byId.set(String(p.id).toLowerCase(), p);
+      if (p?.nationalNumber) byNid.set(String(p.nationalNumber).trim(), p);
+    }
+    return { byId, byNid };
+  }
+
   public async getNationalIdCards(): Promise<NationalIdCardDto[]> {
-    const res = await apiClient.get<NationalIdCardDto[]>("/api/v1/national-id-cards");
-    return res.data ?? [];
+    const [cardsRes, persons] = await Promise.all([
+      apiClient.get<any[]>("/api/v1/national-id-cards"),
+      tryFetchAllPersons(),
+    ]);
+    const { byId, byNid } = this.buildPersonsIndex(persons);
+    return (cardsRes.data ?? []).map((raw) => {
+      const person =
+        (raw?.personId ? byId.get(String(raw.personId).toLowerCase()) : undefined) ||
+        (raw?.nationalNumber ? byNid.get(String(raw.nationalNumber).trim()) : undefined);
+      return mapNationalIdCardDto(raw, person);
+    });
   }
 
   public async getNationalIdCardById(id: string): Promise<NationalIdCardDto | null> {
-    const res = await apiClient.get<NationalIdCardDto>(`/api/v1/national-id-cards/${id}`);
-    return res.data ?? null;
+    const [cardRes, persons] = await Promise.all([
+      apiClient.get<any>(`/api/v1/national-id-cards/${encodeURIComponent(id)}`),
+      tryFetchAllPersons(),
+    ]);
+    if (!cardRes.data) return null;
+    const raw = cardRes.data;
+    const { byId, byNid } = this.buildPersonsIndex(persons);
+    const person =
+      (raw?.personId ? byId.get(String(raw.personId).toLowerCase()) : undefined) ||
+      (raw?.nationalNumber ? byNid.get(String(raw.nationalNumber).trim()) : undefined);
+    return mapNationalIdCardDto(raw, person);
   }
 
   public async getNationalIdCardHistory(nationalNumber: string): Promise<NationalIdCardDto[]> {
-    const res = await apiClient.get<NationalIdCardDto[]>(`/api/v1/national-id-cards/history/${nationalNumber}`);
-    return res.data ?? [];
+    const nid = nationalNumber.trim();
+    const [historyRes, persons] = await Promise.all([
+      apiClient.get<any[]>(`/api/v1/national-id-cards/history/${encodeURIComponent(nid)}`),
+      tryFetchAllPersons(),
+    ]);
+    const { byId, byNid } = this.buildPersonsIndex(persons);
+    return (historyRes.data ?? []).map((raw) => {
+      const person =
+        (raw?.personId ? byId.get(String(raw.personId).toLowerCase()) : undefined) ||
+        byNid.get(nid);
+      return mapNationalIdCardDto(raw, person);
+    });
   }
 
   public async issueNationalIdCard(command: IssueNationalIdCardCommand): Promise<NationalIdCardDto> {
     try {
-      const res = await apiClient.post<NationalIdCardDto>("/api/v1/national-id-cards", command);
-      return res.data!;
+      const payload: IssueNationalIdCardCommand = {
+        ...command,
+        photoUrl: toRelativeUploadPath(command.photoUrl),
+      };
+      const res = await apiClient.post<any>("/api/v1/national-id-cards", payload);
+      return mapNationalIdCardDto(res.data);
     } catch (err: unknown) {
       throw new Error(translateBackendError(err instanceof Error ? err.message : String(err)));
     }
@@ -210,8 +269,12 @@ class CivilRegistryService {
 
   public async renewNationalIdCard(command: RenewNationalIdCardCommand): Promise<NationalIdCardDto> {
     try {
-      const res = await apiClient.post<NationalIdCardDto>("/api/v1/national-id-cards/renew", command);
-      return res.data!;
+      const payload: RenewNationalIdCardCommand = {
+        ...command,
+        photoUrl: toRelativeUploadPath(command.photoUrl),
+      };
+      const res = await apiClient.post<any>("/api/v1/national-id-cards/renew", payload);
+      return mapNationalIdCardDto(res.data);
     } catch (err: unknown) {
       throw new Error(translateBackendError(err instanceof Error ? err.message : String(err)));
     }
@@ -219,8 +282,38 @@ class CivilRegistryService {
 
   public async updatePersonData(command: UpdatePersonDataCommand): Promise<NationalIdCardDto> {
     try {
-      const res = await apiClient.put<NationalIdCardDto>("/api/v1/national-id-cards/person-data", command);
-      return res.data!;
+      const payload: UpdatePersonDataCommand = {
+        ...command,
+        photoUrl: toRelativeUploadPath(command.photoUrl),
+      };
+      const res = await apiClient.put<any>("/api/v1/national-id-cards/person-data", payload);
+      if (res.data) {
+        return mapNationalIdCardDto(res.data);
+      }
+
+      // Backend PUT /api/v1/national-id-cards/person-data returns 204 No Content.
+      // Refresh the citizen's card history and merge updated fields so UI stays in sync.
+      const history = await this.getNationalIdCardHistory(payload.nationalNumber).catch(() => []);
+      const baseCard = history.find((c) => c.status === "Active") || history[0];
+      return mapNationalIdCardDto(
+        {
+          ...(baseCard || {}),
+          nationalNumber: payload.nationalNumber,
+          firstName: payload.firstName,
+          fatherName: payload.fatherName,
+          grandfatherName: payload.grandfatherName,
+          familyName: payload.familyName,
+          fullName: `${payload.firstName} ${payload.fatherName} ${payload.grandfatherName} ${payload.familyName}`.trim(),
+          dateOfBirth: payload.dateOfBirth,
+          placeOfBirth: payload.placeOfBirth,
+          maritalStatus: payload.maritalStatus,
+          bloodGroup: payload.bloodGroup,
+          governorate: payload.governorate,
+          district: payload.district,
+          addressDetails: payload.addressDetails,
+          photoUrl: payload.photoUrl ?? baseCard?.rawPhotoUrl ?? baseCard?.photoUrl,
+        }
+      );
     } catch (err: unknown) {
       throw new Error(translateBackendError(err instanceof Error ? err.message : String(err)));
     }
@@ -321,45 +414,79 @@ class CivilRegistryService {
     }
   }
 
+  /**
+   * Comprehensive multi-source citizen lookup by National ID.
+   * Combines `/api/v1/Person` (when accessible), `/api/v1/national-id-cards/history/{nid}`
+   * (plus `/national-id-cards/{id}` when details are missing), `/api/v1/users-management/citizen-status/{nid}`,
+   * `/api/v1/birth-certificates`, and `/api/v1/passports/history/{nid}` without injecting fake placeholders.
+   */
   public async searchCitizenByNationalId(nationalNumber: string): Promise<CitizenCivilRecord | null> {
+    const nid = nationalNumber?.trim();
+    if (!nid) return null;
+
     try {
-      const history = await this.getNationalIdCardHistory(nationalNumber);
-      if (history.length > 0) {
-        const card = history[0];
-        const names = card.fullName ? card.fullName.trim().split(/\s+/) : [];
-        return {
-          id: card.personId,
-          nationalNumber: card.nationalNumber,
-          firstName: names[0] || "",
-          fatherName: names[1] || "",
-          grandfatherName: names[2] || "",
-          familyName: names.length > 3 ? names.slice(3).join(" ") : names[names.length - 1] || "",
-          fullName: card.fullName,
-          motherName: "مسجل بالسجل المركزي",
-          dateOfBirth: card.dateOfBirth || "—",
-          placeOfBirth: card.placeOfBirth || "—",
-          gender: (card.gender as any) || "Male",
-          nationality: card.nationality || "يمني",
-          maritalStatus: (card.maritalStatus as any) || "Single",
-          bloodType: card.bloodGroup || "O+",
-          governorate: card.governorate || "—",
-          district: card.district || "—",
-          addressDetails: card.addressDetails || "",
-          photoUrl: card.photoUrl ? filesService.getFullUrl(card.photoUrl) : "",
-          personStatus: "Active",
-          accountStatus: "PendingActivation",
-          phoneNumber: "",
-          email: "",
-          biometricRegistered: true,
-          idCardIssueDate: card.issueDate,
-          idCardExpiryDate: card.expiryDate,
-          createdAt: card.createdAt,
-        };
+      const [persons, history, accountRes] = await Promise.all([
+        tryFetchAllPersons(),
+        this.getNationalIdCardHistory(nid).catch(() => []),
+        apiGetCitizenAccountStatus(nid).catch(() => null),
+      ]);
+
+      const personRaw = Array.isArray(persons)
+        ? persons.find((p) => String(p?.nationalNumber || "").trim() === nid) || null
+        : null;
+
+      let cardRaw: NationalIdCardDto | null =
+        history.find((c) => c.status === "Active") || history[0] || null;
+
+      const accountStatus =
+        accountRes && accountRes.isSuccess && accountRes.data ? accountRes.data : null;
+
+      // Secondary enrichment only when key demographic fields are still missing
+      const needsDemographics =
+        !personRaw &&
+        (!cardRaw?.dateOfBirth ||
+          !cardRaw?.placeOfBirth ||
+          !cardRaw?.governorate ||
+          !cardRaw?.bloodGroup ||
+          !cardRaw?.maritalStatus);
+
+      let birthCertRaw: any = null;
+      let passportRaw: any = null;
+
+      if (needsDemographics) {
+        const [cardDetail, births, passports] = await Promise.all([
+          cardRaw?.id ? this.getNationalIdCardById(cardRaw.id).catch(() => null) : Promise.resolve(null),
+          tryFetchBirthCertificates(),
+          !cardRaw?.photoUrl ? tryFetchPassportHistory(nid) : Promise.resolve(null),
+        ]);
+
+        if (cardDetail) {
+          cardRaw = mapNationalIdCardDto({ ...cardRaw, ...cardDetail }, personRaw);
+        }
+        if (Array.isArray(births)) {
+          birthCertRaw =
+            births.find((b) => String(b?.childNationalNumber || "").trim() === nid) || null;
+        }
+        if (Array.isArray(passports) && passports.length > 0) {
+          passportRaw = passports[0];
+        }
       }
-      return null;
+
+      return buildCitizenCivilRecordFromSources({
+        nationalNumber: nid,
+        personRaw,
+        cardRaw,
+        birthCertRaw,
+        passportRaw,
+        accountStatus,
+      });
     } catch {
       return null;
     }
+  }
+
+  public async lookupCitizenFull(nationalNumber: string): Promise<CitizenCivilRecord | null> {
+    return this.searchCitizenByNationalId(nationalNumber);
   }
 
   // ==========================================
@@ -367,44 +494,77 @@ class CivilRegistryService {
   // ==========================================
 
   public async getAllCitizens(params?: CitizenFilterParams): Promise<PaginatedResponse<CitizenCivilRecord>> {
-    const cards = await this.getNationalIdCards().catch(() => []);
-    const items: CitizenCivilRecord[] = cards.map((c) => ({
-      id: c.personId,
-      nationalNumber: c.nationalNumber,
-      firstName: c.fullName.split(" ")[0] || "",
-      fatherName: c.fullName.split(" ")[1] || "",
-      grandfatherName: c.fullName.split(" ")[2] || "",
-      familyName: c.fullName.split(" ")[3] || "",
-      fullName: c.fullName,
-      motherName: "مسجل بالسجل المركزي",
-      dateOfBirth: c.dateOfBirth || "—",
-      placeOfBirth: c.placeOfBirth || "—",
-      gender: (c.gender as any) || "Male",
-      nationality: c.nationality || "يمني",
-      maritalStatus: (c.maritalStatus as any) || "Single",
-      bloodType: c.bloodGroup || "O+",
-      governorate: c.governorate || "—",
-      district: c.district || "—",
-      addressDetails: c.addressDetails || "",
-      photoUrl: c.photoUrl ? filesService.getFullUrl(c.photoUrl) : "",
-      personStatus: "Active",
-      accountStatus: "Active",
-      phoneNumber: "",
-      email: "",
-      biometricRegistered: true,
-      idCardIssueDate: c.issueDate,
-      idCardExpiryDate: c.expiryDate,
-      createdAt: c.createdAt,
-    }));
+    const [cards, persons] = await Promise.all([
+      this.getNationalIdCards().catch(() => []),
+      tryFetchAllPersons(),
+    ]);
+
+    const personsByNid = new Map<string, any>();
+    if (Array.isArray(persons)) {
+      for (const p of persons) {
+        if (p?.nationalNumber) personsByNid.set(String(p.nationalNumber).trim(), p);
+      }
+    }
+
+    const seenNids = new Set<string>();
+    let items: CitizenCivilRecord[] = [];
+
+    for (const c of cards) {
+      const nid = c.nationalNumber.trim();
+      if (nid) seenNids.add(nid);
+      const record = buildCitizenCivilRecordFromSources({
+        nationalNumber: nid,
+        personRaw: personsByNid.get(nid) || null,
+        cardRaw: c,
+      });
+      if (record) items.push(record);
+    }
+
+    if (Array.isArray(persons)) {
+      for (const p of persons) {
+        const nid = String(p?.nationalNumber || "").trim();
+        if (nid && seenNids.has(nid)) continue;
+        const record = buildCitizenCivilRecordFromSources({
+          nationalNumber: nid,
+          personRaw: p,
+        });
+        if (record) items.push(record);
+      }
+    }
+
+    if (params?.search) {
+      const q = params.search.trim().toLowerCase();
+      items = items.filter(
+        (c) =>
+          c.nationalNumber.includes(q) ||
+          c.fullName.toLowerCase().includes(q) ||
+          c.governorate.toLowerCase().includes(q)
+      );
+    }
+    if (params?.governorate && params.governorate !== "all") {
+      items = items.filter((c) => c.governorate === params.governorate);
+    }
+    if (params?.gender && params.gender !== "all") {
+      items = items.filter((c) => c.gender === params.gender);
+    }
+    if (params?.accountStatus && params.accountStatus !== "all") {
+      items = items.filter((c) => c.accountStatus === params.accountStatus);
+    }
+
+    const totalCount = items.length;
+    const page = params?.page || 1;
+    const pageSize = params?.pageSize || items.length || 10;
+    const totalPages = Math.ceil(totalCount / pageSize) || 1;
+    const startIndex = (page - 1) * pageSize;
 
     return {
-      items,
-      totalCount: items.length,
-      page: 1,
-      pageSize: items.length || 10,
-      totalPages: 1,
-      hasNextPage: false,
-      hasPreviousPage: false,
+      items: items.slice(startIndex, startIndex + pageSize),
+      totalCount,
+      page,
+      pageSize,
+      totalPages,
+      hasNextPage: page < totalPages,
+      hasPreviousPage: page > 1,
     };
   }
 
@@ -544,42 +704,56 @@ class CivilRegistryService {
     ]);
 
     const items: VitalEvent[] = [
-      ...births.map((b) => ({
-        id: b.id,
-        eventType: "Birth" as const,
-        certificateNumber: b.certificateNumber,
-        registrationDate: b.issueDate,
-        eventDate: b.dateOfBirth,
-        subjectName: b.childFullName,
-        subjectNationalNumber: b.childNationalNumber,
-        fatherName: b.fatherFullName,
-        motherName: b.motherFullName,
-        hospitalName: b.hospitalName,
-        hospitalBranchId: b.hospitalBranchId,
-        placeOfEvent: b.placeOfBirth,
-        governorate: "—",
-        district: "—",
-        status: "Verified" as const,
-        approvedByOfficer: "معتمد إلكترونياً",
-      })),
-      ...deaths.map((d) => ({
-        id: d.id,
-        eventType: "Death" as const,
-        certificateNumber: d.certificateNumber,
-        registrationDate: d.issueDate,
-        eventDate: d.deathDate,
-        subjectName: d.fullName,
-        subjectNationalNumber: d.nationalNumber,
-        hospitalName: d.hospitalName,
-        hospitalBranchId: d.hospitalBranchId,
-        issuingBranchId: d.issuingBranchId,
-        placeOfEvent: d.placeOfDeath || "",
-        governorate: "—",
-        district: "—",
-        causeOfDeath: d.causeOfDeath,
-        status: "Verified" as const,
-        approvedByOfficer: d.issuingBranchName || "معتمد إلكترونياً",
-      })),
+      ...births.map((b) => {
+        const extra = extractRawPersonFields(b);
+        return {
+          id: b.id,
+          eventType: "Birth" as const,
+          certificateNumber: b.certificateNumber,
+          registrationDate: b.issueDate,
+          eventDate: b.dateOfBirth,
+          subjectName: b.childFullName,
+          subjectNationalNumber: b.childNationalNumber,
+          fatherName: b.fatherFullName,
+          motherName: b.motherFullName,
+          hospitalName: b.hospitalName,
+          hospitalBranchId: b.hospitalBranchId,
+          placeOfEvent: b.placeOfBirth,
+          governorate: b.governorate || extra.governorate || "",
+          district: b.district || extra.district || "",
+          addressDetails: b.addressDetails || extra.addressDetails || "",
+          gender: normalizeGender(b.gender),
+          dateOfBirth: b.dateOfBirth,
+          bloodType: formatBloodGroupDisplay(b.bloodGroup ?? b.bloodType),
+          status: "Verified" as const,
+          approvedByOfficer: "معتمد إلكترونياً",
+        };
+      }),
+      ...deaths.map((d) => {
+        const extra = extractRawPersonFields(d);
+        return {
+          id: d.id,
+          eventType: "Death" as const,
+          certificateNumber: d.certificateNumber,
+          registrationDate: d.issueDate,
+          eventDate: d.deathDate,
+          subjectName: d.fullName,
+          subjectNationalNumber: d.nationalNumber,
+          hospitalName: d.hospitalName,
+          hospitalBranchId: d.hospitalBranchId,
+          issuingBranchId: d.issuingBranchId,
+          placeOfEvent: d.placeOfDeath || "",
+          governorate: d.governorate || extra.governorate || "",
+          district: d.district || extra.district || "",
+          addressDetails: d.addressDetails || extra.addressDetails || "",
+          gender: normalizeGender(d.gender),
+          dateOfBirth: d.dateOfBirth,
+          bloodType: formatBloodGroupDisplay(d.bloodGroup ?? d.bloodType),
+          causeOfDeath: d.causeOfDeath,
+          status: "Verified" as const,
+          approvedByOfficer: d.issuingBranchName || "معتمد إلكترونياً",
+        };
+      }),
     ];
 
     return {
