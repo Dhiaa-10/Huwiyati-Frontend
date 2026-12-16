@@ -17,9 +17,9 @@ import {
   User,
   X,
   Plus,
-  Calendar,
   MapPin,
 } from "lucide-react";
+import { DateInput } from "@/components/ui";
 import { passportsService } from "@/lib/api/passportsService";
 import {
   PassportRecord,
@@ -424,7 +424,7 @@ export default function TravelRecordsAndPortsPage() {
       </AnimatePresence>
 
       {/* Primary View: Search, Filters & Live Travel Records Table */}
-      <BentoCard className="rounded-3xl overflow-hidden">
+      <BentoCard className="rounded-3xl">
         <div className="p-5 border-b border-[#0C4A4E]/10 dark:border-[#BFE5DF]/12 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
@@ -453,7 +453,7 @@ export default function TravelRecordsAndPortsPage() {
           {/* Search & Filters Bar */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
             {/* Search Input */}
-            <div className="relative md:col-span-4">
+            <div className="relative md:col-span-6 lg:col-span-4">
               <Search className="w-4 h-4 absolute right-3.5 top-1/2 -translate-y-1/2 text-[#6D898A]" />
               <input
                 type="text"
@@ -465,7 +465,7 @@ export default function TravelRecordsAndPortsPage() {
             </div>
 
             {/* Port Filter */}
-            <div className="relative md:col-span-3">
+            <div className="relative md:col-span-6 lg:col-span-2">
               <MapPin className="w-3.5 h-3.5 absolute right-3 top-1/2 -translate-y-1/2 text-[#6D898A] pointer-events-none" />
               <select
                 value={portFilter}
@@ -483,20 +483,17 @@ export default function TravelRecordsAndPortsPage() {
             </div>
 
             {/* Date Filter */}
-            <div className="relative md:col-span-2">
-              <Calendar className="w-3.5 h-3.5 absolute right-3 top-1/2 -translate-y-1/2 text-[#6D898A] pointer-events-none" />
-              <input
-                type="date"
-                dir="ltr"
+            <div className="md:col-span-5 lg:col-span-3">
+              <DateInput
                 value={dateFilter}
-                onChange={(e) => setDateFilter(e.target.value)}
+                onChange={setDateFilter}
                 aria-label="تصفية حسب التاريخ"
-                className="w-full pr-8 pl-3 py-2 rounded-full border border-[#0C4A4E]/15 dark:border-[#BFE5DF]/20 text-xs font-mono focus:outline-none focus:border-[#147A77] bg-white/80 dark:bg-[#07383B]/80 text-[#163D42] dark:text-white"
+                inputClassName="rounded-full py-1 text-xs"
               />
             </div>
 
             {/* Movement Type & Flagged Only */}
-            <div className="md:col-span-3 flex flex-wrap items-center justify-start md:justify-end gap-2">
+            <div className="md:col-span-7 lg:col-span-3 flex flex-wrap items-center justify-start md:justify-end gap-2">
               <div className="flex items-center gap-1 bg-white/60 dark:bg-[#052F31]/70 border border-[#0C4A4E]/12 dark:border-[#BFE5DF]/18 p-1 rounded-full">
                 {(
                   [
@@ -533,7 +530,7 @@ export default function TravelRecordsAndPortsPage() {
         </div>
 
         {/* Table */}
-        <div className="hw-table-wrap rounded-none border-0 shadow-none">
+        <div className="hw-table-wrap rounded-none rounded-b-3xl border-0 shadow-none">
           <table className="w-full text-right text-xs">
             <thead>
               <tr>
