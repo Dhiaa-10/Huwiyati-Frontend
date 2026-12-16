@@ -691,7 +691,7 @@ export function UnifiedServiceRequestsView({
 
   const selectedParsed = selectedRequest
     ? parsedById.get(selectedRequest.id) ??
-      parseRequestData(selectedRequest.requestDataJson, selectedRequest.serviceTypeCode)
+      parseRequestData(selectedRequest.requestDataJson)
     : null;
 
   const allAttachmentsVerified =
