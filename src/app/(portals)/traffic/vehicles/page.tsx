@@ -15,6 +15,16 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useAutoRefresh } from "@/context/SettingsContext";
+import { trafficService } from "@/lib/api/trafficService";
+import { civilRegistryService } from "@/lib/api/civilRegistryService";
+import { filesService } from "@/lib/api/filesService";
+import { formatDate } from "@/lib/utils";
+import { Vehicle } from "@/types/traffic";
+import {
+  CitizenCivilRecord,
+  GENDER_LABELS,
+  MARITAL_STATUS_LABELS,
+} from "@/types/civilRegistry";
 import {
   BentoCard,
   StaggerGrid,
@@ -30,23 +40,40 @@ export default function VehiclesPage() {
   const [plateType, setPlateType] = useState<"all" | "private" | "commercial">("all");
   const [searching, setSearching] = useState(false);
   const [searched, setSearched] = useState(false);
+  const [vehicleResult, setVehicleResult] = useState<Vehicle | null>(null);
+  const [ownerCitizen, setOwnerCitizen] = useState<CitizenCivilRecord | null>(null);
+
+  const runLookup = async (plateRaw: string) => {
+    const plate = plateRaw.trim();
+    if (!plate) return;
+    setSearching(true);
+    try {
+      const vehicle = await trafficService.getVehicleByPlate(plate).catch(() => null);
+      setVehicleResult(vehicle);
+      if (vehicle?.currentOwnerNationalId) {
+        const owner = await civilRegistryService
+          .searchCitizenByNationalId(vehicle.currentOwnerNationalId)
+          .catch(() => null);
+        setOwnerCitizen(owner);
+      } else {
+        setOwnerCitizen(null);
+      }
+      setSearched(true);
+    } finally {
+      setSearching(false);
+    }
+  };
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (!plateNumber.trim()) return;
-    setSearching(true);
-    setTimeout(() => {
-      setSearching(false);
-      setSearched(true);
-    }, 400);
+    void runLookup(plateNumber);
   };
 
   const handleRefresh = () => {
-    setSearching(true);
-    setTimeout(() => {
-      setSearching(false);
-      if (plateNumber.trim()) setSearched(true);
-    }, 400);
+    if (plateNumber.trim()) {
+      void runLookup(plateNumber);
+    }
   };
 
   useAutoRefresh(handleRefresh);
@@ -243,17 +270,104 @@ export default function VehiclesPage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 4 }}
               transition={{ duration: 0.22, ease: EASE_SMOOTH }}
-              className="hw-table-wrap rounded-2xl p-6 text-center space-y-2"
             >
-              <div className="w-10 h-10 rounded-2xl bg-[#0C4A4E]/10 dark:bg-[#BFE5DF]/12 text-[#0C4A4E] dark:text-[#BFE5DF] flex items-center justify-center mx-auto">
-                <Car className="w-5 h-5" />
-              </div>
-              <p className="text-xs sm:text-sm font-semibold text-[#163D42] dark:text-[#F1F6F4]">
-                لا توجد سجلات مركبات مسجلة في قاعدة البيانات لهذا الرقم.
-              </p>
-              <p className="text-xs text-[#6D898A] dark:text-[#93B4B1]">
-                سيتم تفعيل الخدمة فور اكتمال بناء وحدات المرور بالخادم.
-              </p>
+              {vehicleResult ? (
+                <div className="hw-mint-card rounded-2xl p-5 space-y-4 border border-[#147A77]/25">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#0C4A4E]/10 dark:border-[#BFE5DF]/15 pb-3">
+                    <div className="flex items-center gap-3">
+                      {(vehicleResult.currentOwnerPhotoUrl || ownerCitizen?.photoUrl) && (
+                        <img
+                          src={filesService.getFullUrl(
+                            vehicleResult.currentOwnerPhotoUrl || ownerCitizen?.photoUrl
+                          )}
+                          alt={vehicleResult.currentOwnerFullName}
+                          className="w-12 h-14 rounded-xl object-cover border border-[#0C4A4E]/15 shrink-0"
+                        />
+                      )}
+                      <div>
+                        <h4 className="font-bold text-sm text-[#052F31] dark:text-white">
+                          {vehicleResult.manufacturer} {vehicleResult.model} ({vehicleResult.manufactureYear})
+                        </h4>
+                        <p className="text-xs font-mono font-bold text-[#0C4A4E] dark:text-[#BFE5DF]">
+                          لوحة: {vehicleResult.plateNumber} — {vehicleResult.plateGovernorate}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 border border-emerald-500/25">
+                      {vehicleResult.isInspected ? "مفحوصة فنياً" : "بانتظار الفحص"}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                    <div>
+                      <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/70 block">المالك الحالي</span>
+                      <span className="font-bold text-[#163D42] dark:text-white">
+                        {ownerCitizen?.fullName || vehicleResult.currentOwnerFullName || "—"}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/70 block">الرقم الوطني للمالك</span>
+                      <span className="font-mono font-bold text-[#163D42] dark:text-white" dir="ltr">
+                        {vehicleResult.currentOwnerNationalId || "—"}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/70 block">هاتف المالك</span>
+                      <span className="font-mono font-semibold text-[#163D42] dark:text-white" dir="ltr">
+                        {vehicleResult.currentOwnerPhone || ownerCitizen?.phoneNumber || "—"}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/70 block">تاريخ ميلاد المالك</span>
+                      <span className="font-mono font-semibold text-[#163D42] dark:text-white" dir="ltr">
+                        {formatDate(ownerCitizen?.dateOfBirth)}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/70 block">الجنس / الحالة / الفصيلة</span>
+                      <span className="font-semibold text-[#163D42] dark:text-white">
+                        {[
+                          ownerCitizen?.gender ? GENDER_LABELS[ownerCitizen.gender] : "",
+                          ownerCitizen?.maritalStatus ? MARITAL_STATUS_LABELS[ownerCitizen.maritalStatus] : "",
+                          ownerCitizen?.bloodType,
+                        ]
+                          .filter(Boolean)
+                          .join(" • ") || "—"}
+                      </span>
+                    </div>
+                    <div className="col-span-2">
+                      <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/70 block">سكن المالك</span>
+                      <span className="font-semibold text-[#163D42] dark:text-white">
+                        {[
+                          vehicleResult.currentOwnerGovernorate || ownerCitizen?.governorate,
+                          vehicleResult.currentOwnerDistrict || ownerCitizen?.district,
+                          vehicleResult.currentOwnerAddressDetails || ownerCitizen?.addressDetails,
+                        ]
+                          .filter(Boolean)
+                          .join(" - ") || "—"}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/70 block">انتهاء التسيير</span>
+                      <span className="font-mono font-semibold text-[#163D42] dark:text-white" dir="ltr">
+                        {formatDate(vehicleResult.licenseExpiryDate)}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="hw-table-wrap rounded-2xl p-6 text-center space-y-2">
+                  <div className="w-10 h-10 rounded-2xl bg-[#0C4A4E]/10 dark:bg-[#BFE5DF]/12 text-[#0C4A4E] dark:text-[#BFE5DF] flex items-center justify-center mx-auto">
+                    <Car className="w-5 h-5" />
+                  </div>
+                  <p className="text-xs sm:text-sm font-semibold text-[#163D42] dark:text-[#F1F6F4]">
+                    لا توجد سجلات مركبات مسجلة في قاعدة البيانات لهذا الرقم.
+                  </p>
+                  <p className="text-xs text-[#6D898A] dark:text-[#93B4B1]">
+                    سيتم تفعيل الخدمة فور اكتمال بناء وحدات المرور بالخادم.
+                  </p>
+                </div>
+              )}
             </motion.div>
           )}
         </AnimatePresence>

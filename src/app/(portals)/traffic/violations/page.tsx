@@ -16,6 +16,11 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useAutoRefresh } from "@/context/SettingsContext";
+import { trafficService } from "@/lib/api/trafficService";
+import { civilRegistryService } from "@/lib/api/civilRegistryService";
+import { formatDate } from "@/lib/utils";
+import { TrafficViolation } from "@/types/traffic";
+import { CitizenCivilRecord, GENDER_LABELS } from "@/types/civilRegistry";
 import {
   BentoCard,
   StaggerGrid,
@@ -31,23 +36,62 @@ export default function TrafficViolationsPage() {
   const [searchMode, setSearchMode] = useState<"all" | "notice" | "plate">("all");
   const [searching, setSearching] = useState(false);
   const [searched, setSearched] = useState(false);
+  const [violations, setViolations] = useState<TrafficViolation[]>([]);
+  const [ownerProfiles, setOwnerProfiles] = useState<Record<string, CitizenCivilRecord>>({});
+
+  const runLookup = async (queryRaw: string) => {
+    const q = queryRaw.trim();
+    if (!q) return;
+    setSearching(true);
+    try {
+      const list = await trafficService
+        .getTrafficViolations(searchMode === "plate" ? { plateNumber: q } : undefined)
+        .catch(() => []);
+      const qLower = q.toLowerCase();
+      const matched = list.filter(
+        (v) =>
+          v.id.toLowerCase().includes(qLower) ||
+          v.plateNumber.toLowerCase().includes(qLower) ||
+          v.ownerNationalNumber.includes(q)
+      );
+      setViolations(matched);
+
+      const nids = Array.from(
+        new Set(matched.map((v) => v.ownerNationalNumber).filter((nid) => nid && nid.length === 11))
+      );
+      if (nids.length > 0) {
+        const profiles = await Promise.all(
+          nids.map((nid) =>
+            civilRegistryService
+              .searchCitizenByNationalId(nid)
+              .then((c) => [nid, c] as const)
+              .catch(() => [nid, null] as const)
+          )
+        );
+        const map: Record<string, CitizenCivilRecord> = {};
+        for (const [nid, c] of profiles) {
+          if (c) map[nid] = c;
+        }
+        setOwnerProfiles(map);
+      } else {
+        setOwnerProfiles({});
+      }
+      setSearched(true);
+    } finally {
+      setSearching(false);
+    }
+  };
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (!violationNumber.trim()) return;
-    setSearching(true);
-    setTimeout(() => {
-      setSearching(false);
-      setSearched(true);
-    }, 400);
+    void runLookup(violationNumber);
   };
 
   const handleRefresh = () => {
-    setSearching(true);
-    setTimeout(() => {
-      setSearching(false);
-      if (violationNumber.trim()) setSearched(true);
-    }, 400);
+    if (violationNumber.trim()) {
+      void runLookup(violationNumber);
+    }
   };
 
   useAutoRefresh(handleRefresh);
@@ -251,17 +295,81 @@ export default function TrafficViolationsPage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 4 }}
               transition={{ duration: 0.22, ease: EASE_SMOOTH }}
-              className="hw-table-wrap rounded-2xl p-6 text-center space-y-2"
             >
-              <div className="w-10 h-10 rounded-2xl bg-[#0C4A4E]/10 dark:bg-[#BFE5DF]/12 text-[#0C4A4E] dark:text-[#BFE5DF] flex items-center justify-center mx-auto">
-                <AlertCircle className="w-5 h-5" />
-              </div>
-              <p className="text-xs sm:text-sm font-semibold text-[#163D42] dark:text-[#F1F6F4]">
-                لا توجد سجلات مخالفات مسجلة في قاعدة البيانات لهذا الرقم.
-              </p>
-              <p className="text-xs text-[#6D898A] dark:text-[#93B4B1]">
-                سيتم تفعيل الخدمة فور اكتمال بناء وحدات المرور بالخادم.
-              </p>
+              {violations.length > 0 ? (
+                <div className="space-y-3">
+                  {violations.map((v) => {
+                    const owner = ownerProfiles[v.ownerNationalNumber];
+                    return (
+                      <div
+                        key={v.id}
+                        className="hw-glass-subtle rounded-2xl p-4 border border-[#0C4A4E]/15 dark:border-[#BFE5DF]/20 space-y-2.5 text-xs"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#0C4A4E]/10 dark:border-[#BFE5DF]/12 pb-2">
+                          <div>
+                            <span className="font-bold text-[#163D42] dark:text-white text-sm">
+                              {v.violationType}
+                            </span>
+                            <span className="mx-2 text-[#6D898A]">•</span>
+                            <span className="font-mono font-bold text-[#0C4A4E] dark:text-[#BFE5DF]">
+                              {v.plateNumber}
+                            </span>
+                          </div>
+                          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/12 text-amber-800 dark:text-amber-200 border border-amber-500/25">
+                            {v.fineAmount.toLocaleString("en-US")} ر.ي ({v.paymentStatus === "Paid" ? "مسددة" : v.paymentStatus === "Disputed" ? "معترض عليها" : "غير مسددة"})
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+                          <div>
+                            <span className="text-[10px] text-[#6D898A] block">المالك / السائق</span>
+                            <span className="font-semibold text-[#163D42] dark:text-white">
+                              {owner?.fullName || v.ownerFullName || "—"}
+                            </span>
+                          </div>
+                          <div>
+                            <span className="text-[10px] text-[#6D898A] block">الرقم الوطني</span>
+                            <span className="font-mono font-semibold text-[#163D42] dark:text-white" dir="ltr">
+                              {v.ownerNationalNumber || "—"}
+                            </span>
+                          </div>
+                          <div>
+                            <span className="text-[10px] text-[#6D898A] block">تاريخ المخالفة</span>
+                            <span className="font-mono text-[#163D42] dark:text-white" dir="ltr">
+                              {formatDate(v.violationDate)} {v.violationTime}
+                            </span>
+                          </div>
+                          <div>
+                            <span className="text-[10px] text-[#6D898A] block">الموقع</span>
+                            <span className="text-[#163D42] dark:text-white">
+                              {v.governorate} - {v.location}
+                            </span>
+                          </div>
+                          {owner && (
+                            <div className="col-span-2 sm:col-span-4 text-[10px] text-[#456A6D] dark:text-[#BFE5DF]/80">
+                              بيانات السجل المدني: {owner.gender ? GENDER_LABELS[owner.gender] : ""} •{" "}
+                              {formatDate(owner.dateOfBirth)} •{" "}
+                              {[owner.governorate, owner.district].filter(Boolean).join(" - ")} •{" "}
+                              {owner.phoneNumber || "—"}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="hw-table-wrap rounded-2xl p-6 text-center space-y-2">
+                  <div className="w-10 h-10 rounded-2xl bg-[#0C4A4E]/10 dark:bg-[#BFE5DF]/12 text-[#0C4A4E] dark:text-[#BFE5DF] flex items-center justify-center mx-auto">
+                    <AlertCircle className="w-5 h-5" />
+                  </div>
+                  <p className="text-xs sm:text-sm font-semibold text-[#163D42] dark:text-[#F1F6F4]">
+                    لا توجد سجلات مخالفات مسجلة في قاعدة البيانات لهذا الرقم.
+                  </p>
+                  <p className="text-xs text-[#6D898A] dark:text-[#93B4B1]">
+                    سيتم تفعيل الخدمة فور اكتمال بناء وحدات المرور بالخادم.
+                  </p>
+                </div>
+              )}
             </motion.div>
           )}
         </AnimatePresence>
