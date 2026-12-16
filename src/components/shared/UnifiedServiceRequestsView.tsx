@@ -40,6 +40,12 @@ import {
   REQUEST_STATUS_LABELS,
   REQUEST_STATUS_COLORS,
 } from "@/types/serviceRequests";
+import {
+  BLOOD_GROUP_BY_NUMBER,
+  BLOOD_GROUP_CODE_TO_DISPLAY,
+  MARITAL_STATUS_LABELS,
+  GENDER_LABELS,
+} from "@/types/civilRegistry";
 import { CreateRequestModal } from "@/components/shared/CreateRequestModal";
 import { useNotification } from "@/context/NotificationContext";
 import { formatDate, formatDateTime } from "@/lib/utils";
@@ -85,51 +91,67 @@ interface ParsedRequestData {
   details: ParsedDetailField[];
 }
 
-const MARITAL_STATUS_MAP: Record<number, string> = {
-  1: "أعزب / عزباء",
-  2: "متزوج / متزوجة",
-  3: "مطلق / مطلقة",
-  4: "أرمل / أرملة",
+const MARITAL_STATUS_MAP: Record<string | number, string> = {
+  1: MARITAL_STATUS_LABELS.Single,
+  Single: MARITAL_STATUS_LABELS.Single,
+  2: MARITAL_STATUS_LABELS.Married,
+  Married: MARITAL_STATUS_LABELS.Married,
+  3: MARITAL_STATUS_LABELS.Divorced,
+  Divorced: MARITAL_STATUS_LABELS.Divorced,
+  4: MARITAL_STATUS_LABELS.Widowed,
+  Widowed: MARITAL_STATUS_LABELS.Widowed,
 };
 
-const PASSPORT_TYPE_MAP: Record<number, string> = {
+const PASSPORT_TYPE_MAP: Record<string | number, string> = {
   1: "جواز سفر عادي",
+  Regular: "جواز سفر عادي",
   2: "جواز سفر دبلوماسي",
+  Diplomatic: "جواز سفر دبلوماسي",
   3: "جواز سفر خاص",
+  Special: "جواز سفر خاص",
 };
 
-const GENDER_MAP: Record<number, string> = {
-  1: "ذكر",
-  2: "أنثى",
+const GENDER_MAP: Record<string | number, string> = {
+  1: GENDER_LABELS.Male,
+  Male: GENDER_LABELS.Male,
+  2: GENDER_LABELS.Female,
+  Female: GENDER_LABELS.Female,
 };
 
-const BLOOD_GROUP_MAP: Record<number, string> = {
-  1: "A+",
-  2: "A-",
-  3: "B+",
-  4: "B-",
-  5: "AB+",
-  6: "AB-",
-  7: "O+",
-  8: "O-",
+const BLOOD_GROUP_MAP: Record<string | number, string> = {
+  ...BLOOD_GROUP_BY_NUMBER,
+  ...BLOOD_GROUP_CODE_TO_DISPLAY,
 };
 
 const DETAIL_LABELS: Record<string, string> = {
   nationalNumber: "الرقم الوطني",
   maritalStatus: "الحالة الاجتماعية",
   governorate: "المحافظة",
+  residenceGovernorate: "محافظة السكن الحالي",
   district: "المديرية",
+  residenceDirectorate: "مديرية السكن الحالي",
   addressDetails: "العنوان التفصيلي",
+  residenceDetails: "تفاصيل العنوان الحالي",
   passportType: "نوع الجواز",
   previousPassportNumber: "رقم الجواز السابق",
   familyNumber: "رقم البطاقة العائلية",
   fatherNationalNumber: "الرقم الوطني للأب",
   motherNationalNumber: "الرقم الوطني للأم",
-  firstName: "اسم المولود",
+  firstName: "الاسم الأول",
+  fatherName: "اسم الأب",
+  grandfatherName: "اسم الجد",
+  familyName: "اللقب",
+  motherName: "اسم الأم",
   dateOfBirth: "تاريخ الميلاد",
+  birthDate: "تاريخ الميلاد",
   placeOfBirth: "مكان الميلاد",
+  birthPlace: "محل الميلاد",
   gender: "الجنس",
   bloodGroup: "فصيلة الدم",
+  bloodType: "فصيلة الدم",
+  nationality: "الجنسية",
+  phoneNumber: "رقم الهاتف",
+  email: "البريد الإلكتروني",
   deceasedNationalNumber: "الرقم الوطني للمتوفى",
   deathDate: "تاريخ الوفاة",
   placeOfDeath: "مكان الوفاة",
@@ -291,15 +313,16 @@ function parseRequestData(
     if (typeof rawVal === "object") continue;
 
     let formattedVal = String(rawVal);
-    if (key === "maritalStatus" && typeof rawVal === "number") {
-      formattedVal = MARITAL_STATUS_MAP[rawVal] || formattedVal;
-    } else if (key === "passportType" && typeof rawVal === "number") {
-      formattedVal = PASSPORT_TYPE_MAP[rawVal] || formattedVal;
-    } else if (key === "gender" && typeof rawVal === "number") {
-      formattedVal = GENDER_MAP[rawVal] || formattedVal;
-    } else if (key === "bloodGroup" && typeof rawVal === "number") {
-      formattedVal = BLOOD_GROUP_MAP[rawVal] || formattedVal;
-    } else if (key === "dateOfBirth" || key === "deathDate") {
+    const lookupKey = typeof rawVal === "number" || typeof rawVal === "string" ? String(rawVal).trim() : formattedVal;
+    if (key === "maritalStatus") {
+      formattedVal = MARITAL_STATUS_MAP[lookupKey] || formattedVal;
+    } else if (key === "passportType") {
+      formattedVal = PASSPORT_TYPE_MAP[lookupKey] || formattedVal;
+    } else if (key === "gender") {
+      formattedVal = GENDER_MAP[lookupKey] || formattedVal;
+    } else if (key === "bloodGroup" || key === "bloodType") {
+      formattedVal = BLOOD_GROUP_MAP[lookupKey] || formattedVal;
+    } else if (key === "dateOfBirth" || key === "birthDate" || key === "deathDate") {
       formattedVal = formatDate(String(rawVal));
     } else if (typeof rawVal === "boolean") {
       formattedVal = rawVal ? "نعم" : "لا";
