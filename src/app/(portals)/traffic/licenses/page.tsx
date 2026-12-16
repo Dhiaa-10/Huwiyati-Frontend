@@ -16,6 +16,16 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useAutoRefresh } from "@/context/SettingsContext";
+import { trafficService } from "@/lib/api/trafficService";
+import { civilRegistryService } from "@/lib/api/civilRegistryService";
+import { filesService } from "@/lib/api/filesService";
+import { formatDate } from "@/lib/utils";
+import { DrivingLicense } from "@/types/traffic";
+import {
+  CitizenCivilRecord,
+  GENDER_LABELS,
+  MARITAL_STATUS_LABELS,
+} from "@/types/civilRegistry";
 import {
   BentoCard,
   StaggerGrid,
@@ -31,23 +41,38 @@ export default function DrivingLicensesPage() {
   const [licenseCategory, setLicenseCategory] = useState<"all" | "private" | "commercial">("all");
   const [searching, setSearching] = useState(false);
   const [searched, setSearched] = useState(false);
+  const [licenseResult, setLicenseResult] = useState<DrivingLicense | null>(null);
+  const [citizenResult, setCitizenResult] = useState<CitizenCivilRecord | null>(null);
+
+  const runLookup = async (nidRaw: string) => {
+    const nid = nidRaw.trim();
+    if (!nid) return;
+    setSearching(true);
+    try {
+      const [license, citizen] = await Promise.all([
+        trafficService.getDrivingLicenseByNationalNumber(nid).catch(() => null),
+        nid.length === 11
+          ? civilRegistryService.searchCitizenByNationalId(nid).catch(() => null)
+          : Promise.resolve(null),
+      ]);
+      setLicenseResult(license);
+      setCitizenResult(citizen);
+      setSearched(true);
+    } finally {
+      setSearching(false);
+    }
+  };
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (!nationalNumber.trim()) return;
-    setSearching(true);
-    setTimeout(() => {
-      setSearching(false);
-      setSearched(true);
-    }, 400);
+    void runLookup(nationalNumber);
   };
 
   const handleRefresh = () => {
-    setSearching(true);
-    setTimeout(() => {
-      setSearching(false);
-      if (nationalNumber.trim()) setSearched(true);
-    }, 400);
+    if (nationalNumber.trim()) {
+      void runLookup(nationalNumber);
+    }
   };
 
   useAutoRefresh(handleRefresh);
@@ -245,17 +270,118 @@ export default function DrivingLicensesPage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 4 }}
               transition={{ duration: 0.22, ease: EASE_SMOOTH }}
-              className="hw-table-wrap rounded-2xl p-6 text-center space-y-2"
+              className="space-y-4"
             >
-              <div className="w-10 h-10 rounded-2xl bg-[#0C4A4E]/10 dark:bg-[#BFE5DF]/12 text-[#0C4A4E] dark:text-[#BFE5DF] flex items-center justify-center mx-auto">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <p className="text-xs sm:text-sm font-semibold text-[#163D42] dark:text-[#F1F6F4]">
-                لا توجد سجلات رخص مصدرة في قاعدة البيانات لهذا الرقم الوطني.
-              </p>
-              <p className="text-xs text-[#6D898A] dark:text-[#93B4B1]">
-                سيتم تفعيل الخدمة فور اكتمال بناء وحدات المرور بالخادم.
-              </p>
+              {(licenseResult || citizenResult) && (
+                <div className="hw-mint-card rounded-2xl p-5 space-y-4 border border-[#147A77]/25">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#0C4A4E]/10 dark:border-[#BFE5DF]/15 pb-3">
+                    <div className="flex items-center gap-3">
+                      {(licenseResult?.photoUrl || citizenResult?.photoUrl) && (
+                        <img
+                          src={filesService.getFullUrl(licenseResult?.photoUrl || citizenResult?.photoUrl)}
+                          alt={licenseResult?.fullName || citizenResult?.fullName || ""}
+                          className="w-12 h-14 rounded-xl object-cover border border-[#0C4A4E]/15 shrink-0"
+                        />
+                      )}
+                      <div>
+                        <h4 className="font-bold text-sm text-[#052F31] dark:text-white">
+                          {licenseResult?.fullName || citizenResult?.fullName || nationalNumber}
+                        </h4>
+                        <p className="text-[11px] font-mono text-[#0C4A4E] dark:text-[#BFE5DF]">
+                          الرقم الوطني: {licenseResult?.nationalNumber || citizenResult?.nationalNumber || nationalNumber}
+                        </p>
+                      </div>
+                    </div>
+                    {licenseResult ? (
+                      <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 border border-emerald-500/25">
+                        رخصة رقم: {licenseResult.licenseNumber} ({licenseResult.categoryLabel})
+                      </span>
+                    ) : (
+                      <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-sky-500/12 text-sky-800 dark:text-sky-200 border border-sky-500/25">
+                        سجل مدني موثق — لا توجد رخصة مسجلة
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                    <div>
+                      <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/70 block">تاريخ الميلاد</span>
+                      <span className="font-mono font-bold text-[#163D42] dark:text-white" dir="ltr">
+                        {formatDate(licenseResult?.dateOfBirth || citizenResult?.dateOfBirth)}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/70 block">محل الميلاد</span>
+                      <span className="font-semibold text-[#163D42] dark:text-white">
+                        {licenseResult?.placeOfBirth || citizenResult?.placeOfBirth || "—"}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/70 block">الجنس / فصيلة الدم</span>
+                      <span className="font-semibold text-[#163D42] dark:text-white">
+                        {[
+                          citizenResult?.gender
+                            ? GENDER_LABELS[citizenResult.gender]
+                            : licenseResult?.gender || "",
+                          licenseResult?.bloodGroup || citizenResult?.bloodType || "",
+                        ]
+                          .filter(Boolean)
+                          .join(" • ") || "—"}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/70 block">الحالة الاجتماعية</span>
+                      <span className="font-semibold text-[#163D42] dark:text-white">
+                        {citizenResult?.maritalStatus
+                          ? MARITAL_STATUS_LABELS[citizenResult.maritalStatus]
+                          : licenseResult?.maritalStatus || "—"}
+                      </span>
+                    </div>
+                    <div className="col-span-2">
+                      <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/70 block">محل السكن والعنوان</span>
+                      <span className="font-semibold text-[#163D42] dark:text-white">
+                        {[
+                          licenseResult?.governorate || citizenResult?.governorate,
+                          licenseResult?.district || citizenResult?.district,
+                          licenseResult?.addressDetails || citizenResult?.addressDetails,
+                        ]
+                          .filter(Boolean)
+                          .join(" - ") || "—"}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/70 block">رقم الهاتف</span>
+                      <span className="font-mono font-semibold text-[#163D42] dark:text-white" dir="ltr">
+                        {licenseResult?.phoneNumber || citizenResult?.phoneNumber || "—"}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/70 block">
+                        {licenseResult ? "انتهاء الرخصة / النقاط" : "البريد الإلكتروني"}
+                      </span>
+                      <span className="font-mono font-semibold text-[#163D42] dark:text-white">
+                        {licenseResult
+                          ? `${formatDate(licenseResult.expiryDate)} • ${licenseResult.pointsCount} نقطة`
+                          : citizenResult?.email || "—"}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {!licenseResult && (
+                <div className="hw-table-wrap rounded-2xl p-6 text-center space-y-2">
+                  <div className="w-10 h-10 rounded-2xl bg-[#0C4A4E]/10 dark:bg-[#BFE5DF]/12 text-[#0C4A4E] dark:text-[#BFE5DF] flex items-center justify-center mx-auto">
+                    <ShieldCheck className="w-5 h-5" />
+                  </div>
+                  <p className="text-xs sm:text-sm font-semibold text-[#163D42] dark:text-[#F1F6F4]">
+                    لا توجد سجلات رخص مصدرة في قاعدة البيانات لهذا الرقم الوطني.
+                  </p>
+                  <p className="text-xs text-[#6D898A] dark:text-[#93B4B1]">
+                    سيتم تفعيل الخدمة فور اكتمال بناء وحدات المرور بالخادم.
+                  </p>
+                </div>
+              )}
             </motion.div>
           )}
         </AnimatePresence>

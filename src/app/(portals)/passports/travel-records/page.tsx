@@ -21,6 +21,8 @@ import {
 } from "lucide-react";
 import { DateInput } from "@/components/ui";
 import { passportsService } from "@/lib/api/passportsService";
+import { filesService } from "@/lib/api/filesService";
+import { GENDER_LABELS } from "@/types/civilRegistry";
 import {
   PassportRecord,
   TravelRecord,
@@ -782,11 +784,11 @@ export default function TravelRecordsAndPortsPage() {
                     </div>
                   )}
 
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-start gap-4">
                     <div className="w-16 h-20 rounded-xl border border-[#0C4A4E]/15 dark:border-[#BFE5DF]/20 overflow-hidden bg-[#F1F6F4] dark:bg-[#07383B] shrink-0 flex items-center justify-center">
                       {activePassport.photoUrl ? (
                         <img
-                          src={activePassport.photoUrl}
+                          src={filesService.getFullUrl(activePassport.photoUrl)}
                           alt={activePassport.fullName}
                           className="w-full h-full object-cover"
                         />
@@ -826,6 +828,54 @@ export default function TravelRecordsAndPortsPage() {
                         </span>
                         <p className="font-mono font-bold text-[#163D42] dark:text-white" dir="ltr">
                           {formatDate(activePassport.expiryDate)}
+                        </p>
+                      </div>
+                      <div>
+                        <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/65">
+                          تاريخ الميلاد:
+                        </span>
+                        <p className="font-mono font-semibold text-[#163D42] dark:text-white" dir="ltr">
+                          {formatDate(activePassport.dateOfBirth)}
+                        </p>
+                      </div>
+                      <div>
+                        <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/65">
+                          محل الميلاد:
+                        </span>
+                        <p className="font-semibold text-[#163D42] dark:text-white">
+                          {activePassport.placeOfBirth || "—"}
+                        </p>
+                      </div>
+                      <div>
+                        <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/65">
+                          الجنس:
+                        </span>
+                        <p className="font-semibold text-[#163D42] dark:text-white">
+                          {activePassport.gender ? GENDER_LABELS[activePassport.gender] : "—"}
+                        </p>
+                      </div>
+                      <div>
+                        <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/65">
+                          اسم الأم:
+                        </span>
+                        <p className="font-semibold text-[#163D42] dark:text-white">
+                          {activePassport.motherName || "—"}
+                        </p>
+                      </div>
+                      <div>
+                        <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/65">
+                          نوع الجواز وفرع الإصدار:
+                        </span>
+                        <p className="font-semibold text-[#163D42] dark:text-white">
+                          {activePassport.passportTypeLabel} • {activePassport.issuingBranchName}
+                        </p>
+                      </div>
+                      <div>
+                        <span className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/65">
+                          محل السكن:
+                        </span>
+                        <p className="font-semibold text-[#163D42] dark:text-white">
+                          {[activePassport.governorate, activePassport.district].filter(Boolean).join(" - ") || "—"}
                         </p>
                       </div>
                     </div>
