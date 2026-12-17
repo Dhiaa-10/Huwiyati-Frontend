@@ -47,8 +47,9 @@ import { useAuth } from "@/context/AuthContext";
 import { useNotification } from "@/context/NotificationContext";
 import { useAutoRefresh } from "@/context/SettingsContext";
 import { QrCodeModal } from "@/components/shared/QrCodeModal";
+import { RemainingDurationBadge } from "@/components/shared/RemainingDurationBadge";
 import { DateInput } from "@/components/ui";
-import { formatDate } from "@/lib/utils";
+import { formatDate, getDaysRemaining } from "@/lib/utils";
 import {
   BentoCard,
   StaggerGrid,
@@ -298,17 +299,6 @@ function IdCardsContent() {
     setModalError(null);
     setUploadingEditPhoto(false);
     setSearchingCitizenForEdit(false);
-  };
-
-  // Helper: Calculate Days Remaining until card expiry
-  const getDaysRemaining = (expiryDateStr?: string): number => {
-    if (!expiryDateStr) return 0;
-    const expiry = new Date(expiryDateStr);
-    const today = new Date();
-    expiry.setHours(0, 0, 0, 0);
-    today.setHours(0, 0, 0, 0);
-    const diffMs = expiry.getTime() - today.getTime();
-    return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
   };
 
   const handleEditPhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -1055,6 +1045,7 @@ function IdCardsContent() {
                   <th className="py-3.5 px-4">فرع الإصدار</th>
                   <th className="py-3.5 px-4">تاريخ الإصدار</th>
                   <th className="py-3.5 px-4">تاريخ الانتهاء</th>
+                  <th className="py-3.5 px-4">المدة المتبقية</th>
                   <th className="py-3.5 px-4">الحالة</th>
                   <th className="py-3.5 px-4 text-center">إجراءات</th>
                 </tr>
@@ -1108,20 +1099,39 @@ function IdCardsContent() {
                         <div dir="ltr" className="inline-block">
                           {formatDate(card.expiryDate)}
                         </div>
-                        <div className="text-[10px] text-[#6D898A] dark:text-[#BFE5DF]/65">
-                          {daysRemaining > 0 ? `متبقي ${daysRemaining} يوماً` : "منتهية الصلاحية"}
-                        </div>
+                      </td>
+                      <td className="py-3.5 px-4">
+                        <RemainingDurationBadge
+                          expiryDate={card.expiryDate}
+                          status={card.status}
+                        />
                       </td>
                       <td className="py-3.5 px-4">
                         <span
                           className={`px-2.5 py-1 rounded-full text-[10px] font-bold flex items-center gap-1 w-fit border ${
                             isActive
                               ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-700/40"
+                              : card.status === "Expired" || card.status === "Lost"
+                              ? "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-700/40"
                               : "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-700/40"
                           }`}
                         >
-                          <CheckCircle2 className="w-3 h-3" />
-                          <span>{isActive ? "نشطة وسارية" : card.status}</span>
+                          {isActive ? (
+                            <CheckCircle2 className="w-3 h-3" />
+                          ) : (
+                            <AlertCircle className="w-3 h-3" />
+                          )}
+                          <span>
+                            {isActive
+                              ? "نشطة وسارية"
+                              : card.status === "Suspended"
+                              ? "موقوفة"
+                              : card.status === "Expired"
+                              ? "منتهية"
+                              : card.status === "Lost"
+                              ? "مفقودة"
+                              : card.status}
+                          </span>
                         </span>
                       </td>
                       <td className="py-3.5 px-4 text-center">
@@ -1138,7 +1148,7 @@ function IdCardsContent() {
                           </button>
 
                           {/* Renew Card */}
-                          {isEligibleForRenewal ? (
+                          {isEligibleForRenewal && (
                             <button
                               type="button"
                               onClick={() => handleOpenRenew(card)}
@@ -1147,21 +1157,6 @@ function IdCardsContent() {
                             >
                               <RotateCcw className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
                               <span>تجديد</span>
-                            </button>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={() => {
-                                showNotification(
-                                  "info",
-                                  `البطاقة سارية حتى ${formatDate(card.expiryDate)} (متبقي ${daysRemaining} يوماً). التجديد متاح فقط خلال 90 يوماً قبل الانتهاء. لتحديث الحالة أو العنوان استخدم زر (تعديل البيانات).`
-                                );
-                              }}
-                              className="hw-pill-btn !px-2.5 !py-1.5 text-[11px]"
-                              title={`سارية (متبقي ${daysRemaining} يوماً) - انقر للمعلومات`}
-                            >
-                              <Clock className="w-3 h-3 opacity-70" />
-                              <span>سارية ({daysRemaining} ي)</span>
                             </button>
                           )}
 

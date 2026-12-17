@@ -32,7 +32,12 @@ import {
 } from "@/types/civilRegistry";
 import { serviceRequestsService } from "./serviceRequestsService";
 import { ServiceRequestDto, RequestStatus, CreateServiceRequestCommand } from "@/types/serviceRequests";
-import { apiActivateCitizenAccount, apiGetCitizenAccountStatus } from "./authService";
+import {
+  apiActivateCitizenAccount,
+  apiGetCitizenAccountStatus,
+  apiSuspendCitizenAccount,
+  apiUnsuspendCitizenAccount,
+} from "./authService";
 import { filesService } from "./filesService";
 import {
   buildCitizenCivilRecordFromSources,
@@ -585,6 +590,27 @@ class CivilRegistryService {
 
   public async getCitizenAccountStatus(nationalNumber: string) {
     return apiGetCitizenAccountStatus(nationalNumber);
+  }
+
+  private async unwrapVoidAccountAction(
+    action: () => Promise<{ isSuccess: boolean; message?: string }>
+  ): Promise<void> {
+    try {
+      const apiRes = await action();
+      if (!apiRes.isSuccess) {
+        throw new Error(translateBackendError(apiRes.message));
+      }
+    } catch (err: unknown) {
+      throw new Error(translateBackendError(err instanceof Error ? err.message : String(err)));
+    }
+  }
+
+  public async suspendAccount(nationalNumber: string, reason?: string): Promise<void> {
+    return this.unwrapVoidAccountAction(() => apiSuspendCitizenAccount(nationalNumber, reason));
+  }
+
+  public async unsuspendAccount(nationalNumber: string): Promise<void> {
+    return this.unwrapVoidAccountAction(() => apiUnsuspendCitizenAccount(nationalNumber));
   }
 
   public async rejectActivation(_nationalNumber: string, _reason: string): Promise<{ success: boolean; message: string }> {

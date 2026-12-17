@@ -15,6 +15,10 @@ import {
   RefreshCw,
   Smartphone,
   ShieldCheck,
+  ShieldAlert,
+  Ban,
+  RotateCcw,
+  Loader2,
 } from "lucide-react";
 import { civilRegistryService } from "@/lib/api/civilRegistryService";
 import { filesService } from "@/lib/api/filesService";
@@ -24,9 +28,10 @@ import {
   apiGetCitizenAccountStatus,
   CitizenAccountStatusDto,
 } from "@/lib/api/authService";
-import { useAuth } from "@/context/AuthContext";
+import { useAuth, canManageCitizenAccountSuspension } from "@/context/AuthContext";
 import { useNotification } from "@/context/NotificationContext";
 import { useAutoRefresh } from "@/context/SettingsContext";
+import { CitizenAccountSuspendModal } from "@/components/shared/CitizenAccountSuspendModal";
 import { formatDate } from "@/lib/utils";
 import { BentoCard } from "@/components/motion";
 
@@ -36,6 +41,7 @@ function ActivationsContent() {
   const searchParams = useSearchParams();
   const initialNid = searchParams.get("nid") || "";
   const { user } = useAuth();
+  const canManageSuspension = canManageCitizenAccountSuspension(user);
   const { toast } = useNotification();
   const prefersReduced = useReducedMotion();
 
@@ -46,8 +52,11 @@ function ActivationsContent() {
   const [accountInfo, setAccountInfo] = useState<CitizenAccountStatusDto | null>(null);
   const [notFound, setNotFound] = useState(false);
 
-  // Activation state
+  // Activation & Suspension state
   const [activating, setActivating] = useState(false);
+  const [suspendModalOpen, setSuspendModalOpen] = useState(false);
+  const [suspending, setSuspending] = useState(false);
+  const [unsuspending, setUnsuspending] = useState(false);
 
   useAutoRefresh(() => {
     if (citizen?.nationalNumber) {
@@ -186,6 +195,55 @@ function ActivationsContent() {
     }
   };
 
+  const refreshAccountStatus = async (nid: string) => {
+    const accountRes = await apiGetCitizenAccountStatus(nid).catch(() => null);
+    const acc = accountRes && accountRes.isSuccess && accountRes.data ? accountRes.data : null;
+    if (acc) {
+      setAccountInfo(acc);
+      setCitizen((prev) =>
+        prev
+          ? {
+              ...prev,
+              accountStatus: acc.hasRegisteredAccount
+                ? ((acc.status as CitizenCivilRecord["accountStatus"]) || "PendingActivation")
+                : ("PendingActivation" as const),
+            }
+          : prev
+      );
+    }
+  };
+
+  const handleConfirmSuspend = async (reason?: string) => {
+    if (!citizen || suspending) return;
+    setSuspending(true);
+    try {
+      await civilRegistryService.suspendAccount(citizen.nationalNumber, reason);
+      await refreshAccountStatus(citizen.nationalNumber);
+      setSuspendModalOpen(false);
+      showNotification("success", "تم توقيف الحساب الرقمي للمواطن في تطبيق هويتي بنجاح.");
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "فشلت عملية توقيف الحساب الرقمي.";
+      showNotification("error", msg);
+    } finally {
+      setSuspending(false);
+    }
+  };
+
+  const handleUnsuspendCitizen = async () => {
+    if (!citizen || unsuspending) return;
+    setUnsuspending(true);
+    try {
+      await civilRegistryService.unsuspendAccount(citizen.nationalNumber);
+      await refreshAccountStatus(citizen.nationalNumber);
+      showNotification("success", "تمت إعادة تفعيل الحساب الرقمي للمواطن بنجاح.");
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "فشلت عملية إعادة تفعيل الحساب الرقمي.";
+      showNotification("error", msg);
+    } finally {
+      setUnsuspending(false);
+    }
+  };
+
   return (
     <div className="max-w-7xl mx-auto space-y-6">
       {/* Hero Header */}
@@ -307,6 +365,16 @@ function ActivationsContent() {
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>الحساب مفعل ونشط</span>
                   </span>
+                ) : accountInfo.status === "Suspended" ? (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-700/40 font-bold text-xs">
+                    <ShieldAlert className="w-3.5 h-3.5" />
+                    <span>موقوف إدارياً</span>
+                  </span>
+                ) : accountInfo.status === "Deactivated" ? (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-bold text-xs">
+                    <XCircle className="w-3.5 h-3.5" />
+                    <span>معطل</span>
+                  </span>
                 ) : (
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-700/40 font-bold text-xs animate-pulse">
                     <Clock className="w-3.5 h-3.5" />
@@ -420,6 +488,16 @@ function ActivationsContent() {
                       <Clock className="w-3.5 h-3.5" />
                       <span>بانتظار التفعيل الحضوري</span>
                     </span>
+                  ) : accountInfo.status === "Suspended" ? (
+                    <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-700/40 text-xs font-bold">
+                      <ShieldAlert className="w-3.5 h-3.5" />
+                      <span>موقوف إدارياً</span>
+                    </span>
+                  ) : accountInfo.status === "Deactivated" ? (
+                    <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                      <XCircle className="w-3.5 h-3.5" />
+                      <span>معطل</span>
+                    </span>
                   ) : (
                     <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-700/40 text-xs font-bold">
                       <XCircle className="w-3.5 h-3.5" />
@@ -514,7 +592,7 @@ function ActivationsContent() {
                     يجب على المواطن أولاً التسجيل برقم هويته ({citizen.nationalNumber}) عبر تطبيق هويتي، ثم تفعيله هنا.
                   </span>
                 </div>
-              ) : accountInfo.status !== "Active" ? (
+              ) : accountInfo.status === "PendingActivation" ? (
                 <button
                   type="button"
                   onClick={handleActivateCitizen}
@@ -528,12 +606,62 @@ function ActivationsContent() {
                   )}
                   <span>تفعيل الحساب الرقمي للمواطن (موافق)</span>
                 </button>
+              ) : accountInfo.status === "Active" ? (
+                <div className="w-full flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                  <div className="flex-1 p-4 bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-700/40 rounded-2xl flex items-center gap-3 text-emerald-800 dark:text-emerald-200 text-xs font-bold">
+                    <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <span>
+                      هذا الحساب مفعل بالفعل ومصرح له بالدخول لخدمات تطبيق هويتي.
+                    </span>
+                  </div>
+                  {canManageSuspension && (
+                    <button
+                      type="button"
+                      onClick={() => setSuspendModalOpen(true)}
+                      className="px-5 py-3.5 rounded-2xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-200 border border-rose-200 dark:border-rose-700/40 font-bold text-xs inline-flex items-center justify-center gap-2 transition-all cursor-pointer shrink-0"
+                    >
+                      <Ban className="w-4 h-4" />
+                      <span>توقيف الحساب الرقمي</span>
+                    </button>
+                  )}
+                </div>
+              ) : accountInfo.status === "Suspended" ? (
+                <div className="w-full flex flex-col gap-3">
+                  <div className="w-full p-4 bg-rose-50/90 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-700/40 rounded-2xl flex items-center gap-3 text-rose-800 dark:text-rose-200 text-xs font-bold">
+                    <ShieldAlert className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
+                    <span>
+                      هذا الحساب الرقمي موقوف إدارياً (الحساب الرقمي فقط ولا يؤثر على البطاقة الشخصية)
+                    </span>
+                  </div>
+                  {canManageSuspension ? (
+                    <button
+                      type="button"
+                      onClick={handleUnsuspendCitizen}
+                      disabled={unsuspending}
+                      className="px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs inline-flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60 self-start"
+                    >
+                      {unsuspending ? (
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                      ) : (
+                        <RotateCcw className="w-4 h-4" />
+                      )}
+                      <span>إعادة تفعيل الحساب الرقمي</span>
+                    </button>
+                  ) : (
+                    <div className="p-3.5 hw-glass-subtle rounded-2xl text-xs text-[#6D898A] dark:text-[#BFE5DF]/75 font-medium">
+                      يمكن لمدير فرع الأحوال المدنية أو المشرف العام فقط إعادة تفعيل الحساب الموقوف.
+                    </div>
+                  )}
+                </div>
+              ) : accountInfo.status === "Deactivated" ? (
+                <div className="w-full p-4 bg-slate-100/90 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl flex items-center gap-3 text-slate-700 dark:text-slate-200 text-xs font-bold">
+                  <XCircle className="w-5 h-5 text-slate-500 dark:text-slate-400 shrink-0" />
+                  <span>هذا الحساب معطل من قبل المواطن</span>
+                </div>
               ) : (
-                <div className="w-full p-4 bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-700/40 rounded-2xl flex items-center gap-3 text-emerald-800 dark:text-emerald-200 text-xs font-bold">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-                  <span>
-                    هذا الحساب مفعل بالفعل ومصرح له بالدخول لخدمات تطبيق هويتي.
-                  </span>
+                <div className="w-full p-4 hw-glass-subtle flex items-center gap-3 text-[#456A6D] dark:text-[#BFE5DF] text-xs font-bold">
+                  <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0" />
+                  <span>حالة الحساب الحالية: {accountInfo.status}</span>
                 </div>
               )}
             </div>
@@ -558,6 +686,17 @@ function ActivationsContent() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <CitizenAccountSuspendModal
+        isOpen={suspendModalOpen}
+        onClose={() => {
+          if (!suspending) setSuspendModalOpen(false);
+        }}
+        citizenName={citizen?.fullName || ""}
+        nationalNumber={citizen?.nationalNumber || ""}
+        submitting={suspending}
+        onConfirm={handleConfirmSuspend}
+      />
     </div>
   );
 }

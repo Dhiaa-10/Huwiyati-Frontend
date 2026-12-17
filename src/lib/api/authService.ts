@@ -328,6 +328,31 @@ export async function apiActivateCitizenAccount(nationalNumber: string) {
 }
 
 /**
+ * POST /api/v1/users-management/suspend-citizen
+ * Suspends a registered citizen account (Civil Registry Admin or SuperAdmin).
+ */
+export async function apiSuspendCitizenAccount(nationalNumber: string, reason?: string) {
+  return apiClient.post<void>(
+    "/api/v1/users-management/suspend-citizen",
+    {
+      nationalNumber: nationalNumber.trim(),
+      reason: reason?.trim() || null,
+    }
+  );
+}
+
+/**
+ * POST /api/v1/users-management/unsuspend-citizen
+ * Unsuspends a suspended citizen account (Civil Registry Admin or SuperAdmin).
+ */
+export async function apiUnsuspendCitizenAccount(nationalNumber: string) {
+  return apiClient.post<void>(
+    "/api/v1/users-management/unsuspend-citizen",
+    { nationalNumber: nationalNumber.trim() }
+  );
+}
+
+/**
  * GET /api/v1/users-management/all-users
  * Retrieves all platform user accounts for SuperAdmin administration.
  */

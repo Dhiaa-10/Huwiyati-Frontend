@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, Suspense } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { QRCodeSVG } from "qrcode.react";
 import {
   Users,
   Search,
@@ -28,6 +29,7 @@ import { civilRegistryService } from "@/lib/api/civilRegistryService";
 import { filesService } from "@/lib/api/filesService";
 import { formatMaritalStatusArabic } from "@/lib/api/citizenMappers";
 import { QrCodeModal } from "@/components/shared/QrCodeModal";
+import { RemainingDurationBadge } from "@/components/shared/RemainingDurationBadge";
 import {
   FamilySummaryDto,
   FamilyDto,
@@ -77,6 +79,54 @@ function normalizeDateForInput(val?: string | null): string {
   return formatted === "—" ? "" : formatted;
 }
 
+const getFamilyVerificationUrl = (family: FamilyDto) => {
+  const payload = family.qrCodePayload || family.familyNumber;
+  const verifyPath = `/verify/${encodeURIComponent(payload)}`;
+  const baseUrl = typeof window !== "undefined" ? window.location.origin : "";
+  return baseUrl ? `${baseUrl}${verifyPath}` : verifyPath;
+};
+
+const FAMILY_MEMBER_STATUS_LABELS: Record<
+  FamilyMemberStatus,
+  { female: string; male: string }
+> = {
+  Active: { female: "نشطة", male: "نشط" },
+  Divorced: { female: "مطلقة", male: "مطلق" },
+  Deceased: { female: "متوفاة", male: "متوفى" },
+  Separated: {
+    female: "منفصلة عن الأسرة",
+    male: "منفصل عن الأسرة",
+  },
+};
+
+const getFamilyMemberStatusLabel = (status: string, relationshipType?: string): string => {
+  const entry = FAMILY_MEMBER_STATUS_LABELS[status as FamilyMemberStatus];
+  if (!entry) return status;
+  if (relationshipType === "Wife" || relationshipType === "Daughter") return entry.female;
+  return entry.male;
+};
+
+const getMemberStatusOptions = (
+  relationshipType: string,
+  currentStatus: string
+): Array<{ value: FamilyMemberStatus; label: string }> => {
+  const isWife = relationshipType === "Wife";
+  const baseStatuses: FamilyMemberStatus[] = isWife
+    ? ["Active", "Divorced", "Deceased"]
+    : ["Active", "Separated", "Deceased"];
+
+  if (isWife && currentStatus === "Separated" && !baseStatuses.includes("Separated")) {
+    baseStatuses.push("Separated");
+  } else if (!isWife && currentStatus === "Divorced" && !baseStatuses.includes("Divorced")) {
+    baseStatuses.push("Divorced");
+  }
+
+  return baseStatuses.map((value) => ({
+    value,
+    label: `${getFamilyMemberStatusLabel(value, relationshipType)} (${value})`,
+  }));
+};
+
 function FamiliesContent() {
   const { user } = useAuth();
   const { toast } = useNotification();
@@ -109,6 +159,7 @@ function FamiliesContent() {
     familyMemberId: string;
     personName: string;
     currentStatus: string;
+    relationshipType: string;
   } | null>(null);
   const [newMemberStatus, setNewMemberStatus] = useState<FamilyMemberStatus>("Active");
   const [leftAtDate, setLeftAtDate] = useState("");
@@ -480,7 +531,10 @@ function FamiliesContent() {
       const cmd: UpdateFamilyMemberStatusCommand = {
         familyMemberId: statusUpdateModal.familyMemberId,
         newStatus: newMemberStatus,
-        leftAt: leftAtDate ? new Date(leftAtDate).toISOString() : undefined,
+        leftAt:
+          newMemberStatus !== "Active" && leftAtDate
+            ? new Date(leftAtDate).toISOString()
+            : undefined,
       };
 
       await civilRegistryService.updateFamilyMemberStatus(cmd);
@@ -725,6 +779,7 @@ function FamiliesContent() {
                   <th className="py-3.5 px-4">عدد الأفراد</th>
                   <th className="py-3.5 px-4">فرع الإصدار</th>
                   <th className="py-3.5 px-4">سريان البطاقة</th>
+                  <th className="py-3.5 px-4">المدة المتبقية</th>
                   <th className="py-3.5 px-4">الحالة</th>
                   <th className="py-3.5 px-4 text-center">إجراءات البطاقة</th>
                 </tr>
@@ -787,15 +842,37 @@ function FamiliesContent() {
                         </span>
                       </td>
                       <td className="py-3.5 px-4">
+                        <RemainingDurationBadge
+                          expiryDate={fam.expiryDate}
+                          status={fam.status}
+                        />
+                      </td>
+                      <td className="py-3.5 px-4">
                         <span
                           className={`px-2.5 py-1 rounded-full text-[10px] font-bold flex items-center gap-1 w-fit border ${
                             isActive
                               ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-700/40"
+                              : fam.status === "Expired" || fam.status === "Lost"
+                              ? "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-700/40"
                               : "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-700/40"
                           }`}
                         >
-                          <CheckCircle2 className="w-3 h-3" />
-                          <span>{isActive ? "سارية" : fam.status}</span>
+                          {isActive ? (
+                            <CheckCircle2 className="w-3 h-3" />
+                          ) : (
+                            <AlertCircle className="w-3 h-3" />
+                          )}
+                          <span>
+                            {isActive
+                              ? "سارية"
+                              : fam.status === "Suspended"
+                              ? "موقوفة"
+                              : fam.status === "Expired"
+                              ? "منتهية"
+                              : fam.status === "Lost"
+                              ? "مفقودة"
+                              : fam.status}
+                          </span>
                         </span>
                       </td>
                       <td className="py-3.5 px-4 text-center">
@@ -1510,7 +1587,7 @@ function FamiliesContent() {
                                     : "bg-rose-500/30 text-rose-200 border border-rose-400/40"
                                 }`}
                               >
-                                {wife.status === "Active" ? "عصمة نشطة" : wife.status}
+                                {getFamilyMemberStatusLabel(wife.status, wife.relationshipType)}
                               </span>
                             </div>
                           </div>
@@ -1592,9 +1669,21 @@ function FamiliesContent() {
                       <span className="block font-bold">وثيقة رقمية معتمدة</span>
                       <span>OFFICIAL YEMEN RECORD</span>
                     </div>
-                    <div className="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shrink-0">
-                      <QrCode className="w-8 h-8 text-slate-900" />
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setQrModalFamily(viewCardFamily)}
+                      title="عرض رمز QR للبطاقة"
+                      aria-label="عرض رمز QR للبطاقة"
+                      className="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shrink-0 cursor-pointer shadow-sm ring-1 ring-white/40 transition-all duration-150 hover:scale-105 hover:shadow-md hover:ring-2 hover:ring-emerald-300 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#052F31]"
+                    >
+                      <QRCodeSVG
+                        value={getFamilyVerificationUrl(viewCardFamily)}
+                        size={36}
+                        level="L"
+                        includeMargin={false}
+                        aria-hidden="true"
+                      />
+                    </button>
                   </div>
                 </div>
               </div>
@@ -1768,10 +1857,12 @@ function FamiliesContent() {
                                       ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
                                       : m.status === "Divorced"
                                       ? "bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300"
-                                      : "bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                                      : m.status === "Deceased"
+                                      ? "bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                                      : "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
                                   }`}
                                 >
-                                  {m.status === "Active" ? "نشط" : m.status === "Divorced" ? "مطلق" : m.status}
+                                  {getFamilyMemberStatusLabel(m.status, m.relationshipType)}
                                 </span>
                               </div>
                               <div className="text-[11px] text-[#6D898A] dark:text-[#BFE5DF]/70 font-mono mt-0.5">
@@ -1791,6 +1882,7 @@ function FamiliesContent() {
                                   familyMemberId: m.id,
                                   personName: m.fullName,
                                   currentStatus: m.status,
+                                  relationshipType: m.relationshipType,
                                 });
                                 setNewMemberStatus(
                                   m.status === "Divorced" || m.status === "Deceased" || m.status === "Separated"
@@ -1889,25 +1981,37 @@ function FamiliesContent() {
                   </label>
                   <select
                     value={newMemberStatus}
-                    onChange={(e) => setNewMemberStatus(e.target.value as FamilyMemberStatus)}
+                    onChange={(e) => {
+                      const next = e.target.value as FamilyMemberStatus;
+                      setNewMemberStatus(next);
+                      if (next === "Active") {
+                        setLeftAtDate("");
+                      }
+                    }}
                     className={inputCls}
                   >
-                    <option value="Active">نشط (Active)</option>
-                    <option value="Divorced">مطلق / مطلقة (Divorced)</option>
-                    <option value="Deceased">متوفى (Deceased)</option>
-                    <option value="Separated">منفصل عن الأسرة (Separated)</option>
+                    {getMemberStatusOptions(
+                      statusUpdateModal.relationshipType,
+                      statusUpdateModal.currentStatus
+                    ).map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
                   </select>
                 </div>
 
-                <div>
-                  <label className="block text-xs font-bold text-[#163D42] dark:text-[#BFE5DF] mb-1">
-                    تاريخ الانفصال / الوفاة / المغادرة (اختياري)
-                  </label>
-                  <DateInput
-                    value={leftAtDate}
-                    onChange={(val) => setLeftAtDate(val)}
-                  />
-                </div>
+                {newMemberStatus !== "Active" && (
+                  <div>
+                    <label className="block text-xs font-bold text-[#163D42] dark:text-[#BFE5DF] mb-1">
+                      تاريخ الانفصال / الوفاة / المغادرة (اختياري)
+                    </label>
+                    <DateInput
+                      value={leftAtDate}
+                      onChange={(val) => setLeftAtDate(val)}
+                    />
+                  </div>
+                )}
 
                 {modalError && (
                   <div className="p-3 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-700/40 rounded-2xl flex items-center gap-2 text-xs text-rose-800 dark:text-rose-200">

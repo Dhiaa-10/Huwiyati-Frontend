@@ -38,6 +38,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useNotification } from "@/context/NotificationContext";
 import { useAutoRefresh } from "@/context/SettingsContext";
 import { QrCodeModal } from "@/components/shared/QrCodeModal";
+import { RemainingDurationBadge } from "@/components/shared/RemainingDurationBadge";
 import { formatDate } from "@/lib/utils";
 import {
   BentoCard,
@@ -928,6 +929,15 @@ export default function IssuedPassportsPage() {
                       <span className="font-mono text-[#163D42] dark:text-white" dir="ltr">
                         {formatDate(pass.expiryDate)}
                       </span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-[#6D898A] dark:text-[#BFE5DF]/65 text-[11px]">
+                        المدة المتبقية:
+                      </span>
+                      <RemainingDurationBadge
+                        expiryDate={pass.expiryDate}
+                        status={pass.status}
+                      />
                     </div>
 
                     {pass.isWatchlistBanned && (

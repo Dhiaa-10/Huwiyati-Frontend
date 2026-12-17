@@ -474,7 +474,7 @@ export interface FamilyMemberDto {
   fullName: string;
   dateOfBirth: string;
   relationshipType: "Head" | "Wife" | "Son" | "Daughter" | string;
-  status: "Active" | "Divorced" | "Deceased" | "Left" | string;
+  status: FamilyMemberStatus | string;
   marriageContractId?: string;
   joinedAt: string;
   leftAt?: string;

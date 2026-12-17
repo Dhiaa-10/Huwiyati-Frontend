@@ -13,13 +13,19 @@ import {
   UserCheck,
   ShieldAlert,
   Loader2,
+  Ban,
+  RotateCcw,
 } from "lucide-react";
 import {
   apiGetAllUserAccounts,
   apiActivateCitizenAccount,
+  apiSuspendCitizenAccount,
+  apiUnsuspendCitizenAccount,
   RegisteredUserAccountDto,
 } from "@/lib/api/authService";
+import { useAuth, canManageCitizenAccountSuspension } from "@/context/AuthContext";
 import { useNotification } from "@/context/NotificationContext";
+import { CitizenAccountSuspendModal } from "@/components/shared/CitizenAccountSuspendModal";
 import { formatDate } from "@/lib/utils";
 import {
   BentoCard,
@@ -29,6 +35,8 @@ import {
 } from "@/components/motion";
 
 export default function AdminUsersManagementPage() {
+  const { user } = useAuth();
+  const canManageSuspension = canManageCitizenAccountSuspension(user);
   const { toast } = useNotification();
   const toastRef = useRef(toast);
   toastRef.current = toast;
@@ -40,8 +48,11 @@ export default function AdminUsersManagementPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedStatusFilter, setSelectedStatusFilter] = useState<string>("all");
 
-  // Activation Action State
+  // Activation & Suspension Action State
   const [activatingNid, setActivatingNid] = useState<string | null>(null);
+  const [suspendTarget, setSuspendTarget] = useState<RegisteredUserAccountDto | null>(null);
+  const [suspending, setSuspending] = useState(false);
+  const [unsuspendingNid, setUnsuspendingNid] = useState<string | null>(null);
 
   const showNotification = useCallback(
     (type: "success" | "error" | "info", message: string) => {
@@ -108,6 +119,53 @@ export default function AdminUsersManagementPage() {
       showNotification("error", err.message || "فشلت عملية التفعيل.");
     } finally {
       setActivatingNid(null);
+    }
+  };
+
+  const handleConfirmSuspend = async (reason?: string) => {
+    if (!suspendTarget || suspending) return;
+    setSuspending(true);
+
+    try {
+      const res = await apiSuspendCitizenAccount(suspendTarget.nationalNumber, reason);
+      if (res.isSuccess) {
+        showNotification(
+          "success",
+          `تم توقيف الحساب الرقمي للمواطن (${suspendTarget.fullName}) بنجاح.`
+        );
+        setSuspendTarget(null);
+        await loadUsers(true);
+      } else {
+        showNotification("error", res.message || "فشلت عملية توقيف الحساب.");
+      }
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "فشلت عملية توقيف الحساب.";
+      showNotification("error", msg);
+    } finally {
+      setSuspending(false);
+    }
+  };
+
+  const handleUnsuspendUser = async (targetUser: RegisteredUserAccountDto) => {
+    if (unsuspendingNid) return;
+    setUnsuspendingNid(targetUser.nationalNumber);
+
+    try {
+      const res = await apiUnsuspendCitizenAccount(targetUser.nationalNumber);
+      if (res.isSuccess) {
+        showNotification(
+          "success",
+          `تمت إعادة تفعيل الحساب الرقمي للمواطن (${targetUser.fullName}) بنجاح.`
+        );
+        await loadUsers(true);
+      } else {
+        showNotification("error", res.message || "فشلت عملية إعادة تفعيل الحساب.");
+      }
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "فشلت عملية إعادة تفعيل الحساب.";
+      showNotification("error", msg);
+    } finally {
+      setUnsuspendingNid(null);
     }
   };
 
@@ -313,8 +371,11 @@ export default function AdminUsersManagementPage() {
               <tbody className="text-xs">
                 {filteredUsers.map((u) => {
                   const isActivating = activatingNid === u.nationalNumber;
+                  const isUnsuspending = unsuspendingNid === u.nationalNumber;
                   const isPending = u.status === "PendingActivation";
                   const isActive = u.status === "Active";
+                  const isSuspended = u.status === "Suspended";
+                  const isDeactivated = u.status === "Deactivated";
 
                   return (
                     <tr key={u.userId}>
@@ -371,6 +432,16 @@ export default function AdminUsersManagementPage() {
                             <Clock className="w-3 h-3" />
                             <span>قيد التفعيل</span>
                           </span>
+                        ) : isSuspended ? (
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/20 font-bold text-[11px]">
+                            <ShieldAlert className="w-3 h-3" />
+                            <span>موقوف إدارياً</span>
+                          </span>
+                        ) : isDeactivated ? (
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-500/10 text-slate-600 dark:text-slate-300 border border-slate-500/20 font-bold text-[11px]">
+                            <XCircle className="w-3 h-3" />
+                            <span>معطل</span>
+                          </span>
                         ) : (
                           <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/20 font-bold text-[11px]">
                             <XCircle className="w-3 h-3" />
@@ -401,9 +472,39 @@ export default function AdminUsersManagementPage() {
                             <span>تفعيل فوري</span>
                           </button>
                         ) : isActive ? (
-                          <span className="text-[11px] text-emerald-700 dark:text-emerald-300 font-semibold">
-                            تم التوثيق
-                          </span>
+                          <div className="flex items-center justify-center gap-2 flex-wrap">
+                            <span className="text-[11px] text-emerald-700 dark:text-emerald-300 font-semibold">
+                              تم التوثيق
+                            </span>
+                            {canManageSuspension && (
+                              <button
+                                type="button"
+                                onClick={() => setSuspendTarget(u)}
+                                className="px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-700/40 font-bold text-[11px] inline-flex items-center gap-1 transition-all cursor-pointer"
+                              >
+                                <Ban className="w-3 h-3" />
+                                <span>توقيف الحساب</span>
+                              </button>
+                            )}
+                          </div>
+                        ) : isSuspended ? (
+                          canManageSuspension ? (
+                            <button
+                              type="button"
+                              onClick={() => handleUnsuspendUser(u)}
+                              disabled={isUnsuspending}
+                              className="px-2.5 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700/40 font-bold text-[11px] inline-flex items-center gap-1 transition-all cursor-pointer disabled:opacity-50 mx-auto"
+                            >
+                              {isUnsuspending ? (
+                                <Loader2 className="w-3 h-3 animate-spin" />
+                              ) : (
+                                <RotateCcw className="w-3 h-3" />
+                              )}
+                              <span>إعادة تفعيل الحساب</span>
+                            </button>
+                          ) : (
+                            <span className="text-[11px] text-[#6D898A] dark:text-[#93B4B1]">—</span>
+                          )
                         ) : (
                           <span className="text-[11px] text-[#6D898A] dark:text-[#93B4B1]">—</span>
                         )}
@@ -416,6 +517,17 @@ export default function AdminUsersManagementPage() {
           </div>
         )}
       </div>
+
+      <CitizenAccountSuspendModal
+        isOpen={Boolean(suspendTarget)}
+        onClose={() => {
+          if (!suspending) setSuspendTarget(null);
+        }}
+        citizenName={suspendTarget?.fullName || ""}
+        nationalNumber={suspendTarget?.nationalNumber || ""}
+        submitting={suspending}
+        onConfirm={handleConfirmSuspend}
+      />
     </div>
   );
 }
